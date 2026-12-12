@@ -1,0 +1,10 @@
+# Cache and temporary files
+/cache/
+/upgrade/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
