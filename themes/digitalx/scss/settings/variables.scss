@@ -6,9 +6,13 @@
   --default-lh: 1.625;
   --default-color: #F1F7F8;
   --page-bc: #090D10;
-  --grid-padding: 15px;
+  --grid-padding: 40px;
+  @media (max-width: 480px) {
+    --grid-padding: 24px;
+  }
 
-  --grid-max-width: 1440px;
+  --grid-max-width: calc(1440px + var(--grid-padding) * 2);
+  --header-height: 81px;
 
   /* Background */
   --background-base: #090D10;
@@ -45,15 +49,43 @@
   /* Typography — Display & Headings (size / unitless line-height) */
   --fz-display-h1: 60px;
   --lh-display-h1: 1.13;
+  @media (max-width: 768px) {
+    --fz-display-h1: 52px;
+    --lh-display-h1: 1.15;
+  }
+  @media (max-width: 480px) {
+    --fz-display-h1: 36px;
+    --lh-display-h1: 1.22;
+  }
 
   --fz-h2: 44px;
   --lh-h2: 1.18;
+  @media (max-width: 768px) {
+    --fz-h2: 40px;
+    --lh-h2: 1.2;
+  }
+  @media (max-width: 480px) {
+    --fz-h2: 30px;
+    --lh-h2: 1.2;
+  }
 
   --fz-h3: 28px;
   --lh-h3: 1.29;
+  @media (max-width: 768px) {
+    --fz-h3: 26px;
+    --lh-h3: 1.23;
+  }
+  @media (max-width: 480px) {
+    --fz-h3: 24px;
+    --lh-h3: 1.33;
+  }
 
   --fz-h4: 22px;
   --lh-h4: 1.36;
+  @media (max-width: 480px) {
+    --fz-h4: 20px;
+    --lh-h4: 1.4;
+  }
 
   --fz-h5: 18px;
   --lh-h5: 1.44;
@@ -61,6 +93,10 @@
   /* Typography — Body */
   --fz-body-lg: 18px;
   --lh-body-lg: 1.56;
+  @media (max-width: 480px) {
+    --fz-body-lg: 16px;
+    --lh-body-lg: 1.5;
+  }
 
   --fz-body-md: 16px;
   --lh-body-md: 1.625;
