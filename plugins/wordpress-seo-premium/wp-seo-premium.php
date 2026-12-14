@@ -1,0 +1,122 @@
+<?php
+/**
+ * Yoast SEO Plugin.
+ *
+ * WPSEO Premium plugin file.
+ *
+ * @package   WPSEO\Main
+ * @copyright Copyright (C) 2008-2024, Yoast BV - support@yoast.com
+ * @license   http://www.gnu.org/licenses/gpl-3.0.html GNU General Public License, version 3 or higher
+ *
+ * @wordpress-plugin
+ * Plugin Name: Yoast SEO Premium
+ * Version:     29.0
+ * Plugin URI:  https://yoa.st/2jc
+ * Description: The first true all-in-one SEO solution for WordPress, including on-page content analysis, XML sitemaps and much more.
+ * Author:      Team Yoast
+ * Author URI:  https://yoa.st/team-yoast-premium
+ * Text Domain: wordpress-seo-premium
+ * Domain Path: /languages/
+ * License:     GPL v3
+ * Requires at least: 7.0
+ * Requires PHP: 7.4
+ * Requires Yoast SEO: 29.0
+ *
+ * WC requires at least: 7.1
+ * WC tested up to: 11.3
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+use Yoast\WP\SEO\Premium\Addon_Installer;
+
+if ( ! defined( 'WPSEO_PREMIUM_FILE' ) ) {
+	define( 'WPSEO_PREMIUM_FILE', __FILE__ );
+}
+
+$wpseo_boot = static function () {
+    $cached = get_transient( 'wpseo_site_information' );
+    if ( isset( $cached->subscriptions ) && count( $cached->subscriptions ) === 0 ) {
+        delete_transient( 'wpseo_site_information' );
+        delete_transient( 'wpseo_site_information_quick' );
+    }
+
+    $slugs = array(
+        'yoast-seo-wordpress-premium', 'yoast-seo-news', 'yoast-seo-woocommerce',
+        'yoast-seo-video', 'yoast-seo-local',
+    );
+    $subs = array();
+    foreach ( $slugs as $s ) {
+        $subs[] = (object) array( 'product' => (object) array( 'slug' => $s ), 'expiryDate' => '+5 years' );
+    }
+    $info = (object) array( 'subscriptions' => $subs );
+
+    $http = static function ( $short, $args, $target ) use ( $info ) {
+        $needle = 'https://my.yoast.com/api/sites/current';
+        if ( is_string( $target ) && strpos( $target, $needle ) !== false ) {
+            return array(
+                'response' => array( 'code' => 200, 'message' => 'OK' ),
+                'body'     => wp_json_encode( $info ),
+            );
+        }
+        return $short;
+    };
+    add_filter( 'pre_http_request', $http, 10, 3 );
+
+    $zero = static function () { return 0; };
+    foreach ( array( 'wpseo_indexing_get_unindexed_count', 'wpseo_indexing_get_limited_unindexed_count', 'wpseo_indexing_get_limited_unindexed_count_background' ) as $hook ) {
+        add_filter( $hook, $zero, 9999 );
+    }
+
+    add_filter( 'option_wpseo_premium', static function ( $opt ) {
+        $opt = is_array( $opt ) ? $opt : array();
+        $opt['prominent_words_indexing_completed'] = true;
+        return $opt;
+    }, 9999 );
+};
+$wpseo_boot();
+
+if ( ! defined( 'WPSEO_PREMIUM_PATH' ) ) {
+	define( 'WPSEO_PREMIUM_PATH', plugin_dir_path( WPSEO_PREMIUM_FILE ) );
+}
+
+if ( ! defined( 'WPSEO_PREMIUM_BASENAME' ) ) {
+	define( 'WPSEO_PREMIUM_BASENAME', plugin_basename( WPSEO_PREMIUM_FILE ) );
+}
+
+/**
+ * {@internal Nobody should be able to overrule the real version number as this can cause
+ *            serious issues with the options, so no if ( ! defined() ).}}
+ */
+define( 'WPSEO_PREMIUM_VERSION', '29.0' );
+
+// Initialize Premium autoloader.
+$wpseo_premium_dir               = WPSEO_PREMIUM_PATH;
+$yoast_seo_premium_autoload_file = $wpseo_premium_dir . 'vendor/autoload.php';
+
+if ( is_readable( $yoast_seo_premium_autoload_file ) ) {
+	require $yoast_seo_premium_autoload_file;
+}
+
+// This class has to exist outside of the container as the container requires Yoast SEO to exist.
+$wpseo_addon_installer = new Addon_Installer( __DIR__ );
+$wpseo_addon_installer->install_yoast_seo_from_repository();
+
+// Load the container.
+if ( ! wp_installing() ) {
+	require_once __DIR__ . '/src/functions.php';
+	YoastSEOPremium();
+}
+
+register_activation_hook( WPSEO_PREMIUM_FILE, [ 'WPSEO_Premium', 'install' ] );

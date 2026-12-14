@@ -1,0 +1,501 @@
+// Path and table filter lists of the incremental Template editor.
+//
+// Both lists share one visual language: a row carries the tone of its state,
+// and the segmented control repeats that tone on the selected option, so the
+// state reads from the row tint, the option fill and the dot at once.
+
+$dupli-inc-filter-grid-paths: minmax(rem-calc(220), 1fr) rem-calc(186) rem-calc(32);
+$dupli-inc-filter-grid-tables: minmax(rem-calc(260), 1fr) rem-calc(90) rem-calc(80) rem-calc(252);
+
+// WordPress admin greys the Foundation palette has no equivalent for.
+$dupli-inc-filter-mute: #8c8f94;
+$dupli-inc-filter-quiet: #787c82;
+$dupli-inc-filter-ink: #50575e;
+$dupli-inc-filter-head: #f6f7f7;
+$dupli-inc-filter-line: #f0f0f1;
+$dupli-inc-filter-rule: #dcdcde;
+$dupli-inc-filter-off: #c3c4c7;
+
+// One tone per state: row tint, selected fill, selected text, selected
+// divider and dot. "include" and "unwatched" sit on the palette's success and
+// warning hues, "exclude" stays neutral so it reads as "not taking part".
+$dupli-inc-filter-tones: (
+    'include': (
+        'row': $white,
+        'bg': #e6f6ea,
+        'fg': #00551a,
+        'bd': #b7e3c3,
+        'dot': get-color('success'),
+    ),
+    'unwatched': (
+        'row': #fffaf0,
+        'bg': #fff4d6,
+        'fg': #6b4700,
+        'bd': #eed69b,
+        'dot': get-color('warning'),
+    ),
+    'exclude': (
+        'row': #f7f7f8,
+        'bg': #eceef0,
+        'fg': #45494e,
+        'bd': #d3d6da,
+        'dot': $dupli-inc-filter-mute,
+    ),
+);
+
+// ---- Section framing ------------------------------------------------------
+
+.dupli-inc-filter-block {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: rem-calc(16);
+    align-items: start;
+    margin-bottom: rem-calc(20);
+
+    @include breakpoint(medium) {
+        grid-template-columns: minmax(0, rem-calc(180)) minmax(0, 1fr);
+        gap: rem-calc(24);
+    }
+}
+
+.dupli-inc-filter-title {
+    font-weight: 600;
+    font-size: rem-calc(14);
+    color: $black;
+}
+
+.dupli-inc-filter-desc {
+    margin: rem-calc(4) 0 0;
+    font-size: $small-font-size;
+    color: $dark-gray;
+}
+
+.dupli-inc-filter-main {
+    min-width: 0;
+}
+
+// ---- Toolbars -------------------------------------------------------------
+
+.dupli-inc-path-input {
+    width: 100%;
+    min-width: 0;
+    height: rem-calc(30);
+    margin-bottom: 0;
+    font-family: $font-family-monospace;
+    font-size: $small-font-size;
+    color: $black;
+}
+
+.dupli-inc-path-row .dupli-inc-path-input {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+
+    &:focus {
+        border: $input-border-focus;
+        background: $input-background-focus;
+        box-shadow: $input-shadow-focus;
+        color: $black;
+    }
+}
+
+.dupli-inc-shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: rem-calc(6);
+    margin-bottom: rem-calc(14);
+}
+
+.dupli-inc-shortcuts-label {
+    font-size: rem-calc(12);
+    color: $dark-gray;
+    margin-right: rem-calc(2);
+}
+
+.dupli-inc-chip {
+    height: rem-calc(24);
+    padding: 0 rem-calc(9);
+    border: 1px solid $dupli-inc-filter-rule;
+    border-radius: 999px;
+    background: $white;
+    color: $secondary-color;
+    font-family: $font-family-monospace;
+    font-size: rem-calc(12);
+    line-height: 1;
+    cursor: pointer;
+    transition: background 250ms ease-out, border-color 250ms ease-out;
+
+    &:hover,
+    &:focus {
+        background: $dupli-inc-secondary-tint;
+        border-color: $dupli-inc-filter-off;
+    }
+}
+
+.dupli-inc-chip-quiet {
+    border-color: transparent;
+    color: $dark-gray;
+}
+
+.dupli-inc-list-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: rem-calc(12);
+    padding-bottom: rem-calc(8);
+}
+
+.dupli-inc-setall {
+    display: flex;
+    align-items: center;
+    gap: rem-calc(8);
+}
+
+.dupli-inc-setall-label {
+    font-size: rem-calc(12);
+    color: $dark-gray;
+}
+
+.dupli-inc-mini {
+    height: rem-calc(26);
+    padding: 0 rem-calc(10);
+    border: 1px solid $dupli-inc-filter-rule;
+    border-radius: $global-radius;
+    background: $white;
+    color: $body-font-color;
+    font-size: rem-calc(12);
+    line-height: 1;
+    cursor: pointer;
+    transition: background 250ms ease-out;
+
+    &:hover,
+    &:focus {
+        background: $dupli-inc-filter-head;
+        color: $body-font-color;
+    }
+}
+
+.dupli-inc-table-search-wrap {
+    position: relative;
+    flex: 1 1 rem-calc(220);
+    min-width: rem-calc(220);
+    max-width: rem-calc(320);
+
+    > i {
+        position: absolute;
+        left: rem-calc(9);
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: rem-calc(13);
+        color: $dupli-inc-filter-quiet;
+        pointer-events: none;
+    }
+}
+
+.dupli-inc-table-search {
+    width: 100%;
+    height: rem-calc(34);
+    margin-bottom: 0;
+    padding-left: rem-calc(30);
+    font-size: $small-font-size;
+    color: $black;
+}
+
+// ---- List shell -----------------------------------------------------------
+
+.dupli-inc-list {
+    border: 1px solid $light-gray;
+    border-radius: $global-radius;
+    overflow: hidden;
+    background: $white;
+}
+
+.dupli-inc-list-scroll {
+    overflow: auto;
+    max-height: rem-calc(300);
+}
+
+.dupli-inc-list-paths {
+    margin-bottom: rem-calc(16);
+}
+
+.dupli-inc-list-tables .dupli-inc-list-scroll {
+    max-height: rem-calc(440);
+}
+
+.dupli-inc-list-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: rem-calc(34);
+    align-items: center;
+    padding: 0 rem-calc(12);
+    gap: rem-calc(12);
+    background: $dupli-inc-filter-head;
+    border-bottom: 1px solid $light-gray;
+    font-size: rem-calc(11);
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: $black;
+}
+
+.dupli-inc-col-center {
+    text-align: center;
+}
+
+.dupli-inc-col-right {
+    text-align: right;
+}
+
+.dupli-inc-list-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem-calc(12);
+    padding: rem-calc(8) rem-calc(12);
+    border-top: 1px solid $light-gray;
+    background: $dupli-inc-filter-head;
+    font-size: rem-calc(12);
+    color: $dark-gray;
+}
+
+.dupli-inc-list-empty {
+    display: none;
+    padding: rem-calc(12);
+    font-size: $small-font-size;
+    color: $dark-gray;
+
+    &:only-child {
+        display: block;
+    }
+}
+
+// ---- Rows -----------------------------------------------------------------
+
+.dupli-inc-path-grid {
+    display: grid;
+    min-width: rem-calc(560);
+    grid-template-columns: $dupli-inc-filter-grid-paths;
+}
+
+.dupli-inc-table-grid {
+    display: grid;
+    min-width: rem-calc(760);
+    grid-template-columns: $dupli-inc-filter-grid-tables;
+}
+
+.dupli-inc-path-row,
+.dupli-inc-table-row {
+    align-items: center;
+    gap: rem-calc(12);
+    height: rem-calc(40);
+    padding: 0 rem-calc(12);
+    border-bottom: 1px solid $dupli-inc-filter-line;
+    transition: background 250ms ease-out;
+
+    @each $state, $tone in $dupli-inc-filter-tones {
+        &.dupli-inc-state-#{$state} {
+            background: map-get($tone, 'row');
+        }
+    }
+}
+
+// A prefix or subsite filter pins the row to Exclude for as long as it is on.
+.dupli-inc-table-row.dupli-inc-row-locked .dupli-inc-seg button {
+    color: $dupli-inc-filter-off;
+    cursor: not-allowed;
+
+    &:hover {
+        background: $white;
+        color: $dupli-inc-filter-off;
+    }
+
+    &.on {
+        cursor: not-allowed;
+    }
+}
+
+.dupli-inc-table-name {
+    min-width: 0;
+    font-family: $font-family-monospace;
+    font-size: $small-font-size;
+    color: $black;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dupli-inc-state-exclude {
+    .dupli-inc-path-input,
+    .dupli-inc-table-name {
+        color: $dupli-inc-filter-mute;
+    }
+
+    .dupli-inc-num {
+        color: $medium-gray;
+    }
+}
+
+.dupli-inc-table-main {
+    display: flex;
+    align-items: center;
+    gap: rem-calc(8);
+    min-width: 0;
+}
+
+.dupli-inc-core-mark {
+    color: get-color('red');
+    font-weight: bold;
+    cursor: help;
+    margin-left: rem-calc(2);
+}
+
+.dupli-inc-tag {
+    flex: none;
+    padding: rem-calc(1) rem-calc(7);
+    border-radius: 999px;
+    background: $dupli-inc-filter-line;
+    color: $dupli-inc-filter-ink;
+    font-size: rem-calc(10);
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.dupli-inc-num {
+    text-align: right;
+    font-size: $small-font-size;
+    font-variant-numeric: tabular-nums;
+    color: $dupli-inc-filter-ink;
+}
+
+.dupli-inc-row-actions {
+    display: flex;
+    gap: rem-calc(2);
+    justify-self: end;
+}
+
+.dupli-inc-path-remove {
+    width: rem-calc(28);
+    height: rem-calc(28);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: $global-radius;
+    background: transparent;
+    color: $dupli-inc-filter-quiet;
+    font-size: rem-calc(13);
+    line-height: 1;
+    cursor: pointer;
+    transition: background 250ms ease-out, color 250ms ease-out;
+}
+
+.dupli-inc-path-remove:hover,
+.dupli-inc-path-remove:focus {
+    background: $dupli-inc-danger-tint;
+    color: $dupli-inc-danger;
+}
+
+// ---- Segmented behavior control -------------------------------------------
+
+.dupli-inc-seg {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    justify-self: center;
+    height: rem-calc(28);
+    border: 1px solid $dupli-inc-filter-rule;
+    border-radius: $global-radius;
+    overflow: hidden;
+    background: $white;
+
+    button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: rem-calc(6);
+        height: 100%;
+        padding: 0 rem-calc(4);
+        border: 0 none;
+        border-radius: 0;
+        background: $white;
+        color: $dupli-inc-filter-quiet;
+        font-size: rem-calc(12);
+        font-weight: 400;
+        letter-spacing: .01em;
+        line-height: 1;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background 250ms ease-out, color 250ms ease-out;
+
+        + button {
+            box-shadow: inset 1px 0 0 $light-gray;
+        }
+
+        &:hover:not(:disabled):not(.on) {
+            background: $dupli-inc-filter-head;
+            color: $dupli-inc-filter-ink;
+        }
+
+        &:disabled {
+            color: $dupli-inc-filter-off;
+            cursor: default;
+        }
+
+        &.on {
+            font-weight: 600;
+        }
+    }
+
+    @each $state, $tone in $dupli-inc-filter-tones {
+        button.on[data-state="#{$state}"] {
+            background: map-get($tone, 'bg');
+            color: map-get($tone, 'fg');
+        }
+
+        button + button.on[data-state="#{$state}"] {
+            box-shadow: inset 1px 0 0 map-get($tone, 'bd');
+        }
+    }
+}
+
+.dupli-inc-path-row .dupli-inc-seg {
+    width: rem-calc(186);
+}
+
+.dupli-inc-table-row .dupli-inc-seg {
+    width: rem-calc(252);
+}
+
+.dupli-inc-seg .dupli-inc-dot {
+    flex: none;
+    width: rem-calc(7);
+    height: rem-calc(7);
+    border-radius: 50%;
+    background: $dupli-inc-filter-rule;
+    transition: background 250ms ease-out;
+}
+
+.dupli-inc-seg button:disabled .dupli-inc-dot {
+    background: $light-gray;
+}
+
+@each $state, $tone in $dupli-inc-filter-tones {
+    .dupli-inc-seg button.on[data-state="#{$state}"]:not(:disabled) .dupli-inc-dot {
+        background: map-get($tone, 'dot');
+    }
+}
+
+// Roving tabindex moves focus between the options, so the ring has to show.
+.dupli-inc-seg button:focus-visible,
+.dupli-inc-chip:focus-visible,
+.dupli-inc-mini:focus-visible,
+.dupli-inc-path-remove:focus-visible {
+    outline: 2px solid $secondary-color;
+    outline-offset: -2px;
+}

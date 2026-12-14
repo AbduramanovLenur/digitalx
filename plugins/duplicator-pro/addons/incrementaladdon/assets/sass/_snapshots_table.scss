@@ -1,0 +1,31 @@
+.dupli-inc-snapshots-table {
+    .dup-check-column {
+        width: 10px;
+    }
+
+    .dup-download-column {
+        width: 75px;
+    }
+
+    .dup-restore-column {
+        width: 25px;
+    }
+
+    .dup-size-column {
+        width: 135px;
+    }
+
+    .dupli-inc-local-column {
+        width: 120px;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    th.dup-size-column {
+        white-space: nowrap;
+    }
+
+    .dup-cell-btns .full-cell-button {
+        width: 100%;
+    }
+}

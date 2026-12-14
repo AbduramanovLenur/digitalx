@@ -1,0 +1,90 @@
+:root {
+  /* Defaults & Grid */
+  --default-ff: "Google Sans", sans-serif;
+  --default-fz: 16px;
+  --default-fw: 400;
+  --default-lh: 1.625;
+  --default-color: #F1F7F8;
+  --page-bc: #090D10;
+  --grid-padding: 15px;
+
+  --grid-max-width: 1440px;
+
+  /* Background */
+  --background-base: #090D10;
+  --background-surface: #0E161A;
+  --background-surface-accent: #0C1E25;
+  --background-icon-container: #103039;
+
+  /* Border */
+  --border-default: #19292E;
+  --border-divider: #1B262B;
+
+  /* Primary */
+  --primary-500: #30C7DF;
+  --primary-400: #35D9E8;
+  --primary-300: #85EAF5;
+  --primary-logo: #2FBDE1;
+
+  /* Text */
+  --text-primary: #F1F7F8;
+  --text-secondary: #B9CBD0;
+  --text-tertiary: #94A4AA;
+  --text-muted: #859399;
+  --text-on-primary: #07171C;
+
+  /* Gradients */
+  --gradient-hero-glow: radial-gradient(50% 50% at 50% 50%, rgba(15, 74, 85, 0.9) 0%, rgba(9, 13, 16, 0) 100%);
+  --gradient-cta-banner: linear-gradient(90deg, #0C1E25 0%, #0E3641 100%);
+
+  /* Font Weights */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+
+  /* Typography — Display & Headings (size / unitless line-height) */
+  --fz-display-h1: 60px;
+  --lh-display-h1: 1.13;
+
+  --fz-h2: 44px;
+  --lh-h2: 1.18;
+
+  --fz-h3: 28px;
+  --lh-h3: 1.29;
+
+  --fz-h4: 22px;
+  --lh-h4: 1.36;
+
+  --fz-h5: 18px;
+  --lh-h5: 1.44;
+
+  /* Typography — Body */
+  --fz-body-lg: 18px;
+  --lh-body-lg: 1.56;
+
+  --fz-body-md: 16px;
+  --lh-body-md: 1.625;
+
+  --fz-body-sm: 14px;
+  --lh-body-sm: 1.57;
+
+  /* Typography — Caption, Overline & Labels */
+  --fz-caption: 12px;
+  --lh-caption: 1.5;
+
+  --fz-overline: 12px;
+  --lh-overline: 1.33;
+
+  --fz-label-btn: 15px;
+  --lh-label-btn: 1.33;
+
+  --fz-label-link: 14px;
+  --lh-label-link: 1.43;
+
+  --fz-label-nav: 14px;
+  --lh-label-nav: 1.43;
+
+  /* Icons */
+  --icon-size: 24px;
+  --icon-stroke: 1.75px;
+}

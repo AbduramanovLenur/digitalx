@@ -1,0 +1,1814 @@
+# Copyright (C) 2026 WPDeveloper
+# This file is distributed under the GPL-3.0+.
+msgid ""
+msgstr ""
+"Project-Id-Version: Disable Comments 2.9.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/disable-comments\n"
+"POT-Creation-Date: 2026-12-09 12:05:37+00:00\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: 2026-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Poedit-Country: United States\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: "
+"__;_e;_x:1,2c;_ex:1,2c;_n:1,2;_nx:1,2,4c;_n_noop:1,2;_nx_noop:1,2,3c;esc_"
+"attr__;esc_html__;esc_attr_e;esc_html_e;esc_attr_x:1,2c;esc_html_x:1,2c;\n"
+"X-Poedit-Basepath: ../\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-Bookmarks: \n"
+"X-Textdomain-Support: yes\n"
+"X-Generator: grunt-wp-i18n 1.0.4\n"
+
+#: views/partials/_sites.php:65
+msgid "20"
+msgstr ""
+
+#: views/partials/_sites.php:66
+msgid "50"
+msgstr ""
+
+#: views/partials/_sites.php:67
+msgid "100"
+msgstr ""
+
+#: views/partials/_sites.php:68
+msgid "200"
+msgstr ""
+
+#: disable-comments.php:332
+msgid "Want to help make Disable Comments even better?"
+msgstr ""
+
+#: disable-comments.php:335
+#. translators: 1: service host name, 2: privacy policy URL.
+msgid ""
+"If you agree, the plugin sends this to WPInsight (%1$s), WPDeveloper's "
+"usage-analytics service: your site URL and site name, WordPress version, "
+"site language and charset, PHP version, server software, whether it is a "
+"multisite, text direction, the server path of the plugin, your active and "
+"inactive plugins, your active theme and its version, the Disable Comments "
+"version, and your user account's email address so we can send you the "
+"discount coupon. It is sent once when you agree, then about once a day "
+"(only what changed). A daily report can also include the current logged-in "
+"user account email; a background report without a logged-in user omits "
+"email. Reports also include the plugin name and identifier, tracker "
+"version, activation status and marketing flag, service-assigned site "
+"identifier, and original site URL when available. When you deactivate the "
+"plugin, these details are sent again with your email address, deactivation "
+"time, and the reason and note you enter. Like any web request, it also "
+"reveals your server's IP address. No other service is contacted. This data "
+"lets us make sure this plugin always stays compatible with the most popular "
+"plugins and themes. No spam, I promise. <a href=\"%2$s\" target=\"_blank\" "
+"rel=\"noopener noreferrer\">Privacy Policy</a>"
+msgstr ""
+
+#: disable-comments.php:353
+#. translators: %s: WordPress version no.
+msgid "Disable Comments requires WordPress version %s or greater."
+msgstr ""
+
+#: disable-comments.php:1422
+msgid "Comment form submissions"
+msgstr ""
+
+#: disable-comments.php:1423
+msgid "Trackbacks"
+msgstr ""
+
+#: disable-comments.php:1424
+msgid "REST API comment requests"
+msgstr ""
+
+#: disable-comments.php:1525 disable-comments.php:3427
+#: disable-comments.php:3688 disable-comments.php:4198
+#: disable-comments.php:4657 disable-comments.php:4687
+#: disable-comments.php:6023 disable-comments.php:6044
+#: includes/class-xspeed-tips.php:261 includes/class-xspeed-tips.php:376
+msgid "Invalid request."
+msgstr ""
+
+#: disable-comments.php:1529 disable-comments.php:3431
+#: disable-comments.php:3692 disable-comments.php:4207
+#: disable-comments.php:4210 disable-comments.php:4668
+#: disable-comments.php:4695 disable-comments.php:6029
+#: disable-comments.php:6050 includes/class-xspeed-tips.php:265
+#: includes/class-xspeed-tips.php:380
+msgid "Insufficient permissions."
+msgstr ""
+
+#. Plugin Name of the plugin/theme
+msgid "Disable Comments"
+msgstr ""
+
+#: disable-comments.php:2108 disable-comments.php:2145
+msgid "Sorry, this kind of comment is no longer being accepted on this item."
+msgstr ""
+
+#: disable-comments.php:2109
+msgid "Comment Type Closed"
+msgstr ""
+
+#: disable-comments.php:2274
+msgid "Sorry, trackbacks and pingbacks are closed for this item."
+msgstr ""
+
+#: disable-comments.php:2275 disable-comments.php:2315
+msgid "Sorry, comments are closed for this item."
+msgstr ""
+
+#: disable-comments.php:2427
+#. translators: %s: plugin folder or file name.
+msgid "plugin: %s"
+msgstr ""
+
+#: disable-comments.php:2429
+#. translators: %s: must-use plugin file name.
+msgid "mu-plugin: %s"
+msgstr ""
+
+#: disable-comments.php:2431
+#. translators: %s: theme folder name.
+msgid "theme: %s"
+msgstr ""
+
+#: disable-comments.php:2602
+msgid "Notes and their reactions - WordPress 6.9+ (note, reaction)"
+msgstr ""
+
+#: disable-comments.php:2609 disable-comments.php:3289
+msgid "Product reviews - WooCommerce (review)"
+msgstr ""
+
+#: disable-comments.php:2717 disable-comments.php:3073
+#: disable-comments.php:3081
+msgid "Comments are closed."
+msgstr ""
+
+#: disable-comments.php:2895
+msgid "Comments are disabled."
+msgstr ""
+
+#: disable-comments.php:3029
+#. translators: %s: disabled post types.
+msgid ""
+"Note: The <em>Disable Comments</em> plugin is currently active, and "
+"comments are completely disabled on: %s. Many of the settings below will "
+"not be applicable for those post types."
+msgstr ""
+
+#: disable-comments.php:3029
+msgid ", "
+msgstr ""
+
+#: disable-comments.php:3062
+#. translators: %s: URL to Disabled Comment settings page.
+msgid ""
+"The <strong>Disable Comments</strong> plugin is active, but isn't "
+"configured to do anything yet. Visit the <a href=\"%s\">configuration "
+"page</a> to choose which post types to disable comments on."
+msgstr ""
+
+#: disable-comments.php:3201 views/partials/_disable.php:7
+msgid "Settings"
+msgstr ""
+
+#: disable-comments.php:3202
+msgid "Tools"
+msgstr ""
+
+#: disable-comments.php:3219 views/partials/_delete.php:14
+#: views/partials/_delete.php:258
+msgid "Delete Comments"
+msgstr ""
+
+#: disable-comments.php:3285
+msgid "Default (no type)"
+msgstr ""
+
+#: disable-comments.php:3316 disable-comments.php:6480
+msgid "Logged out users"
+msgstr ""
+
+#: disable-comments.php:3340
+msgid "You do not have sufficient permissions to access this page."
+msgstr ""
+
+#: disable-comments.php:3659
+#. translators: %s: number of comments deleted.
+msgid "Disable Comments just cleared %s comment for you."
+msgid_plural "Disable Comments just cleared %s comments for you."
+msgstr[0] ""
+msgstr[1] ""
+
+#: disable-comments.php:3663
+msgid "If it saved you some time, a quick review helps other people find it."
+msgstr ""
+
+#: disable-comments.php:3671
+msgid "Leave a review"
+msgstr ""
+
+#: disable-comments.php:3674
+msgid "No thanks, don't ask again"
+msgstr ""
+
+#: disable-comments.php:3869
+#. translators: %s: error message from the HTTP request.
+msgid ""
+"Could not load the front end to check it (%s). Some hosts block a site from "
+"requesting its own pages; that is not a problem with your theme."
+msgstr ""
+
+#: disable-comments.php:3882
+#. translators: %d: HTTP status code.
+msgid "The front end returned HTTP %d, so there was nothing to check."
+msgstr ""
+
+#: disable-comments.php:3970
+msgid ""
+"The page loaded, but this plugin could not report from inside it. That "
+"usually means a page cache served an older copy. Try again, or clear your "
+"cache first."
+msgstr ""
+
+#: disable-comments.php:3977
+msgid ""
+"Comments are off on this page and your theme is respecting that. Nothing to "
+"fix."
+msgstr ""
+
+#: disable-comments.php:3992
+#. translators: %s: comma-separated list of callbacks, e.g.
+#. "My_Forum::open_comments (plugin: my-forum)".
+msgid ""
+"Your settings close comments on this page, but other code reopens them "
+"after this plugin runs: %s. Visitors can see the comment form, but Disable "
+"Comments refuses anything submitted through it. Deactivate or reconfigure "
+"that code, or, if it should reopen comments here, let it through with the "
+"disable_comments_allow_submission filter."
+msgstr ""
+
+#: disable-comments.php:3996
+msgid ""
+"Your settings close comments on this page, but other code reopens them "
+"after this plugin runs. Visitors can see the comment form, but Disable "
+"Comments refuses anything submitted through it. Look for a plugin or theme "
+"that filters comments_open or pings_open."
+msgstr ""
+
+#: disable-comments.php:4009
+msgid ""
+"Comments are off on this page, but you have chosen to keep existing "
+"comments (or certain comment types) visible — so the comment area is still "
+"rendered on purpose. If you did not expect that, check \"Show Existing "
+"Comments\" and \"Enable Certain Comment Types\" in the settings."
+msgstr ""
+
+#: disable-comments.php:4016
+msgid ""
+"Comments are still open on this page, so there is nothing for the theme to "
+"hide yet. Check the settings above before reading anything into this."
+msgstr ""
+
+#: disable-comments.php:4026
+#. translators: 1: theme name, 2: template file path.
+msgid ""
+"%1$s never calls comments_template(), so this plugin has no way to replace "
+"what it renders. The comment markup is being output directly by the theme. "
+"Look in %2$s, or in the single-post template that draws the comment area."
+msgstr ""
+
+#: disable-comments.php:4038
+#. translators: 1: theme name, 2: resolved template path.
+msgid ""
+"%1$s calls comments_template(), but something is overriding the empty "
+"template this plugin substitutes. The template actually rendered was %2$s."
+msgstr ""
+
+#: disable-comments.php:4049
+#. translators: %s: theme name.
+msgid ""
+"This plugin replaced the comments template successfully, but comment markup "
+"is still on the page — so %s is drawing part of the comment area outside "
+"comments_template(). That part has to be removed in the theme."
+msgstr ""
+
+#: disable-comments.php:4217
+msgid ""
+"There is no published content with comments disabled to check yet. Disable "
+"comments on a post type that has published content, then run this again."
+msgstr ""
+
+#: disable-comments.php:4383
+msgid "That file is not valid JSON."
+msgstr ""
+
+#: disable-comments.php:4387
+msgid "That file does not contain Disable Comments settings."
+msgstr ""
+
+#: disable-comments.php:4397
+#. translators: 1: schema version in the file, 2: schema version this plugin
+#. understands.
+msgid ""
+"That file was written by a newer version of Disable Comments (format %1$d; "
+"this site understands %2$d). Update the plugin first."
+msgstr ""
+
+#: disable-comments.php:4421
+msgid "That file contains no settings this version recognises."
+msgstr ""
+
+#: disable-comments.php:4776
+msgid "Settings saved. Usage data sharing is on."
+msgstr ""
+
+#: disable-comments.php:4777
+msgid "Settings saved. Usage data sharing is off."
+msgstr ""
+
+#: disable-comments.php:4783
+msgid "Saved"
+msgstr ""
+
+#: disable-comments.php:5204
+msgid "All comments"
+msgstr ""
+
+#: disable-comments.php:5258
+msgid "Spam comments"
+msgstr ""
+
+#: disable-comments.php:5443
+msgid "Anonymous"
+msgstr ""
+
+#: disable-comments.php:6219
+msgid "All spam comments have been deleted."
+msgstr ""
+
+#: disable-comments.php:6220
+msgid "All comments have been deleted"
+msgstr ""
+
+#: disable-comments.php:6558
+msgid "Comments are disabled site-wide for all content types"
+msgstr ""
+
+#: disable-comments.php:6559
+msgid "Comments are disabled only for blog posts"
+msgstr ""
+
+#: disable-comments.php:6560
+msgid "Comments are disabled only for pages"
+msgstr ""
+
+#: disable-comments.php:6561
+msgid "Comments are disabled for both posts and pages"
+msgstr ""
+
+#: disable-comments.php:6562
+msgid "Comments are disabled for multiple specific content types"
+msgstr ""
+
+#: disable-comments.php:6563
+msgid "Comments are enabled everywhere"
+msgstr ""
+
+#: disable-comments.php:6567
+#. translators: %s: disabled post types.
+msgid "Comments are disabled for: %s"
+msgstr ""
+
+#: disable-comments.php:6580
+#. translators: %s: sentence describing the global and post-type settings.
+msgid "%s. Conditional rules then close or reopen comments on individual posts"
+msgstr ""
+
+#: disable-comments.php:6597
+#. translators: %s: sentence describing the comment settings.
+msgid ""
+"%s, but other code can reopen them (see Overridden By). Submissions to "
+"closed posts are still refused"
+msgstr ""
+
+#: disable-comments.php:6604 disable-comments.php:6646
+#: disable-comments.php:6650 disable-comments.php:6666
+#: disable-comments.php:6681
+msgid "Enabled"
+msgstr ""
+
+#: disable-comments.php:6605 disable-comments.php:6646
+#: disable-comments.php:6650 disable-comments.php:6666
+#: disable-comments.php:6682
+msgid "Disabled"
+msgstr ""
+
+#: disable-comments.php:6606
+msgid "Not applicable"
+msgstr ""
+
+#: disable-comments.php:6612
+msgid "Comment Status"
+msgstr ""
+
+#: disable-comments.php:6616
+msgid "Overridden By"
+msgstr ""
+
+#: disable-comments.php:6619 disable-comments.php:6642
+#: disable-comments.php:6672
+msgid "None"
+msgstr ""
+
+#: disable-comments.php:6623
+msgid "Plugin Configured"
+msgstr ""
+
+#: disable-comments.php:6624 disable-comments.php:6632
+#: disable-comments.php:6654 disable-comments.php:6658
+msgid "Yes"
+msgstr ""
+
+#: disable-comments.php:6624 disable-comments.php:6632
+#: disable-comments.php:6654 disable-comments.php:6658
+msgid "No"
+msgstr ""
+
+#: disable-comments.php:6627
+msgid "Total Comments"
+msgstr ""
+
+#: disable-comments.php:6631
+msgid "Global Disable Active"
+msgstr ""
+
+#: disable-comments.php:6635
+msgid "Disabled Post Types Count"
+msgstr ""
+
+#: disable-comments.php:6639
+msgid "Disabled Post Types"
+msgstr ""
+
+#: disable-comments.php:6645
+msgid "XML-RPC Comments"
+msgstr ""
+
+#: disable-comments.php:6649
+msgid "REST API Comments"
+msgstr ""
+
+#: disable-comments.php:6653 views/partials/_disable.php:194
+msgid "Show Existing Comments"
+msgstr ""
+
+#: disable-comments.php:6657
+msgid "Network Active"
+msgstr ""
+
+#: disable-comments.php:6661
+msgid "Site-wide Settings"
+msgstr ""
+
+#: disable-comments.php:6665
+msgid "Role-based Exclusions"
+msgstr ""
+
+#: disable-comments.php:6669
+msgid "Excluded Roles"
+msgstr ""
+
+#: disable-comments.php:6679 views/partials/_settings.php:59
+msgid "Conditional Rules"
+msgstr ""
+
+#: disable-comments.php:6685
+msgid "Conditional Rules Configured"
+msgstr ""
+
+#: disable-comments.php:6689
+msgid "Auto-close Comments After"
+msgstr ""
+
+#: disable-comments.php:6693
+#. translators: %s: number of days.
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: disable-comments.php:6696
+msgid "No age limit"
+msgstr ""
+
+#: disable-comments.php:6707
+msgid "Counting Blocked Attempts Since"
+msgstr ""
+
+#: disable-comments.php:6714
+#. translators: %s: name of the blocked request type.
+msgid "Blocked: %s"
+msgstr ""
+
+#: disable-comments.php:6723
+msgid "Complete overview of comment disable settings and configuration."
+msgstr ""
+
+#: includes/abilities.php:43
+msgid "Abilities for inspecting how comments are disabled on this site."
+msgstr ""
+
+#: includes/abilities.php:66
+msgid "Get comment status"
+msgstr ""
+
+#: includes/abilities.php:67
+msgid ""
+"Reports where comments are currently disabled on this site: the overall "
+"status, which post types have comments turned off, and whether the setting "
+"applies across a multisite network. Use this to answer questions about "
+"whether comments are enabled before changing content or settings."
+msgstr ""
+
+#: includes/abilities.php:98
+msgid "Set comment status"
+msgstr ""
+
+#: includes/abilities.php:99
+msgid ""
+"Changes where comments are disabled on this site. Either turns comments off "
+"everywhere, or replaces the list of post types that have comments disabled. "
+"This writes the site configuration and takes effect immediately for every "
+"visitor. Call disable-comments/get-status first to see the current state, "
+"and pass confirm=true to proceed."
+msgstr ""
+
+#: includes/abilities.php:126
+msgid "Delete comments"
+msgstr ""
+
+#: includes/abilities.php:127
+msgid ""
+"Permanently deletes comments from the database. This cannot be undone and "
+"there is no trash to recover from. Always call this with dry_run=true first "
+"to see how many comments match, show that number to the person you are "
+"helping, and only then call it again with dry_run=false and confirm=true. "
+"On a multisite network this only ever affects the site the request is made "
+"against, never other sites in the network."
+msgstr ""
+
+#: includes/abilities.php:226
+msgid ""
+"This site is part of a network where each site is configured from the "
+"network admin screen. Changing comment settings through this ability is not "
+"supported here - use the network admin screen or WP-CLI instead."
+msgstr ""
+
+#: includes/abilities.php:258
+msgid ""
+"This changes the site and was not confirmed. Re-send the same call with "
+"confirm set to true."
+msgstr ""
+
+#: includes/abilities.php:300
+msgid ""
+"\"everywhere\" disables comments on every post type. \"post_types\" "
+"disables them only on the slugs given in post_types. \"off\" re-enables "
+"comments everywhere."
+msgstr ""
+
+#: includes/abilities.php:305
+msgid ""
+"Post type slugs to disable comments on. Only used when mode is "
+"\"post_types\". Slugs this site does not register are reported back in "
+"unknown_post_types and ignored."
+msgstr ""
+
+#: includes/abilities.php:309
+msgid ""
+"Must be true. Guards against an unintended call changing the site "
+"configuration."
+msgstr ""
+
+#: includes/abilities.php:326
+msgid ""
+"True when the stored configuration actually changed. False means the site "
+"was already in the requested state."
+msgstr ""
+
+#: includes/abilities.php:330
+msgid ""
+"The status string before this call, in the same vocabulary as "
+"disable-comments/get-status. This is a human-readable summary and is NOT a "
+"valid \"mode\" - to undo, use \"previous_mode\" and "
+"\"previous_disabled_post_types\" instead."
+msgstr ""
+
+#: includes/abilities.php:335
+msgid ""
+"The mode this site was in before the call. Send it back with "
+"\"previous_disabled_post_types\" as \"post_types\" to restore exactly what "
+"was there."
+msgstr ""
+
+#: includes/abilities.php:340
+msgid ""
+"The post types that had comments disabled before the call. Together with "
+"\"previous_mode\" this is everything needed to undo it."
+msgstr ""
+
+#: includes/abilities.php:344
+msgid "The status string after this call."
+msgstr ""
+
+#: includes/abilities.php:349
+msgid "Post type slugs with comments disabled after this call."
+msgstr ""
+
+#: includes/abilities.php:354
+msgid ""
+"Slugs that were requested but are not registered on this site, so they were "
+"ignored. An empty list means everything requested was applied."
+msgstr ""
+
+#: includes/abilities.php:378
+msgid ""
+"What to delete: every comment, everything on given post types, everything "
+"of given comment types, or only spam."
+msgstr ""
+
+#: includes/abilities.php:383
+msgid "Post type slugs, when mode is \"post_types\"."
+msgstr ""
+
+#: includes/abilities.php:388
+msgid ""
+"Comment type slugs, when mode is \"comment_types\". Types on the site's "
+"allowlist cannot be deleted this way."
+msgstr ""
+
+#: includes/abilities.php:392
+msgid ""
+"When true, report how many comments match and delete nothing. Call this way "
+"first, every time."
+msgstr ""
+
+#: includes/abilities.php:396
+msgid "Must be true for a real deletion. Ignored when dry_run is true."
+msgstr ""
+
+#: includes/abilities.php:413
+msgid "True when nothing was deleted and this is a count only."
+msgstr ""
+
+#: includes/abilities.php:417
+msgid "How many comments were deleted. Zero on a dry run."
+msgstr ""
+
+#: includes/abilities.php:421
+msgid ""
+"How many comments the request matches. On a dry run this is what would be "
+"deleted."
+msgstr ""
+
+#: includes/abilities.php:485
+msgid "Unknown mode. Use \"everywhere\", \"post_types\" or \"off\"."
+msgstr ""
+
+#: includes/abilities.php:560
+msgid ""
+"Unknown mode. Use \"everywhere\", \"post_types\", \"comment_types\" or "
+"\"spam\"."
+msgstr ""
+
+#: includes/abilities.php:703
+msgid ""
+"Summary of where comments are disabled: \"all\" (everywhere), \"none\" "
+"(nowhere), \"posts\", \"pages\", \"posts,pages\", \"multiple\" (several "
+"specific types), or a single custom post type slug. If "
+"\"excluded_for_current_user\" is true, comments are still open for the "
+"requesting user regardless of this value."
+msgstr ""
+
+#: includes/abilities.php:707
+msgid ""
+"True when no post type on this site is left accepting comments, including "
+"non-public ones the settings screen does not list. Stricter than a "
+"\"status\" of \"all\", which only means every post type the settings screen "
+"offers is switched off — a non-public post type that supports comments can "
+"still be open in that case. Comment types listed in "
+"\"allowed_comment_types\" are permitted regardless, so this is not absolute "
+"when that list is non-empty. False whenever a conditional \"enable\" rule "
+"exists, since such a rule reopens the posts it matches."
+msgstr ""
+
+#: includes/abilities.php:712
+msgid ""
+"Comment types that remain enabled even where comments are disabled, such as "
+"\"note\" for WordPress 6.9+ editor notes. These are preserved in comment "
+"queries and permitted through the REST API, so they can still be read and "
+"created."
+msgstr ""
+
+#: includes/abilities.php:717
+msgid ""
+"The mirror image of \"allowed_comment_types\": comment types that are "
+"closed even where comments are open, such as \"review\" for a WooCommerce "
+"store that closes product reviews while other comments on products stay "
+"open. Creating one of these is rejected with a 403 on both the comment form "
+"and the REST API, so check this before submitting — the post-type fields "
+"and \"comments_disabled_everywhere\" will not tell you. Existing comments "
+"of these types are untouched and still readable. A type appearing here is "
+"never also listed in \"allowed_comment_types\"."
+msgstr ""
+
+#: includes/abilities.php:722
+msgid ""
+"Post type slugs that currently have comments disabled. When comments are "
+"disabled everywhere this lists every comment-capable post type, since the "
+"global setting also covers post types registered after the settings were "
+"saved."
+msgstr ""
+
+#: includes/abilities.php:727
+msgid "Post type slugs on this site that support comments and can be toggled."
+msgstr ""
+
+#: includes/abilities.php:731
+msgid "True when the plugin is activated network-wide on a multisite install."
+msgstr ""
+
+#: includes/abilities.php:735
+msgid ""
+"True when a super admin has chosen to apply one set of settings to every "
+"site in the network."
+msgstr ""
+
+#: includes/abilities.php:739
+msgid ""
+"True when the site blocks comment endpoints in the REST API, either through "
+"the dedicated REST setting or because comments are disabled everywhere. "
+"Non-allowlisted requests to /wp/v2/comments are rejected with a 403. This "
+"is not implied by the post-type fields — comments can be open on every post "
+"type while REST is blocked — so check it before reading or creating "
+"comments over REST. Types in \"allowed_comment_types\" are still permitted."
+msgstr ""
+
+#: includes/abilities.php:743
+msgid ""
+"True when the site blocks posting new comments over XML-RPC. Narrower than "
+"\"rest_api_comments_blocked\": only the \"wp.newComment\" method is "
+"removed, so reading and moderating comments over XML-RPC "
+"(\"wp.getComments\", \"wp.editComment\", \"wp.deleteComment\", "
+"\"wp.getCommentCount\" and similar) still work. Do not skip XML-RPC "
+"moderation because this is true. Independent of the post-type settings, "
+"like the REST setting."
+msgstr ""
+
+#: includes/abilities.php:747
+msgid "True when the site exempts one or more user roles from comment disabling."
+msgstr ""
+
+#: includes/abilities.php:751
+msgid ""
+"True when the user making this request is exempt by role, meaning comments "
+"remain open for them even though the site disables them. Treat the other "
+"fields as the site configuration, not as what this user sees."
+msgstr ""
+
+#: includes/abilities.php:755
+msgid ""
+"True when per-post conditional rules are active. The post-type fields then "
+"describe only the starting point: individual posts may differ based on "
+"their taxonomy terms, page template or age. Do not infer a single post's "
+"comment status from \"disabled_post_types\" alone while this is true."
+msgstr ""
+
+#: includes/abilities.php:759
+msgid ""
+"How many taxonomy or template rules are configured. Zero while "
+"\"conditional_rules_enabled\" is false."
+msgstr ""
+
+#: includes/abilities.php:763
+msgid ""
+"Comments close automatically on posts older than this many days. Zero means "
+"no age limit. A post kept open by an explicit exception rule stays open "
+"past this window."
+msgstr ""
+
+#: includes/abilities.php:767
+msgid ""
+"True when WooCommerce is running on this site. The review fields below only "
+"mean anything while it is."
+msgstr ""
+
+#: includes/abilities.php:771
+msgid ""
+"True when customers cannot leave a WooCommerce product review. Reviews are "
+"usually just comments on the \"product\" post type, so this is mostly the "
+"answer for reviews specifically, which \"disabled_post_types\" does not "
+"give you in a form a store owner would recognise. It can also be true on "
+"its own: \"review\" appearing in \"blocked_comment_types\" closes reviews "
+"while comments on products stay open, and WooCommerce's own review setting "
+"being off closes them regardless of this plugin. False whenever WooCommerce "
+"is not active. This describes the site, not the caller: a role exemption "
+"does not change it."
+msgstr ""
+
+#: includes/abilities.php:775
+msgid ""
+"What is blocking reviews: \"disable-comments\" for this plugin's settings, "
+"\"woocommerce\" for WooCommerce's own review switch, or an empty string "
+"when reviews are enabled. Tells an agent which setting to point the user at."
+msgstr ""
+
+#: includes/abilities.php:779
+msgid "Version of the Disable Comments plugin answering this request."
+msgstr ""
+
+#: includes/abilities.php:823
+msgid "The Disable Comments plugin is not available on this site."
+msgstr ""
+
+#: includes/class-plugin-usage-tracker.php:441
+msgid ""
+"We can't detect any plugin information. This is most probably because you "
+"have not included the code in the plugin main file."
+msgstr ""
+
+#: includes/class-plugin-usage-tracker.php:733
+msgid "Your preference has been saved. Usage data sharing is off."
+msgstr ""
+
+#: includes/class-plugin-usage-tracker.php:738
+#. translators: %s: link to the Disable Comments Settings tab.
+msgid "You can change this any time under %s."
+msgstr ""
+
+#: includes/class-plugin-usage-tracker.php:739 views/settings.php:68
+msgid "Disable Comments Settings"
+msgstr ""
+
+#: includes/class-plugin-usage-tracker.php:756
+msgid "What we collect."
+msgstr ""
+
+#: includes/class-plugin-usage-tracker.php:757
+msgid "Sure, I'd like to help"
+msgstr ""
+
+#: includes/class-plugin-usage-tracker.php:758
+msgid "No Thanks."
+msgstr ""
+
+#: includes/class-plugin-usage-tracker.php:862
+msgid "Sorry to see you go"
+msgstr ""
+
+#: includes/class-plugin-usage-tracker.php:863
+msgid ""
+"Before you deactivate the plugin, would you quickly give us your reason for "
+"doing so?"
+msgstr ""
+
+#: includes/class-plugin-usage-tracker.php:866
+msgid "I no longer need the plugin"
+msgstr ""
+
+#: includes/class-plugin-usage-tracker.php:868
+msgid "I found a better plugin"
+msgstr ""
+
+#: includes/class-plugin-usage-tracker.php:869
+msgid "Please share which plugin"
+msgstr ""
+
+#: includes/class-plugin-usage-tracker.php:871
+msgid "I couldn't get the plugin to work"
+msgstr ""
+
+#: includes/class-plugin-usage-tracker.php:872
+msgid "It's a temporary deactivation"
+msgstr ""
+
+#: includes/class-plugin-usage-tracker.php:874
+msgid "Other"
+msgstr ""
+
+#: includes/class-plugin-usage-tracker.php:875
+msgid "Please share the reason"
+msgstr ""
+
+#: includes/class-plugin-usage-tracker.php:954
+msgid "Submitting form"
+msgstr ""
+
+#: includes/class-plugin-usage-tracker.php:1013
+msgid "Submit and Deactivate"
+msgstr ""
+
+#: includes/class-plugin-usage-tracker.php:1013
+msgid "Just Deactivate"
+msgstr ""
+
+#: includes/class-xspeed-tips.php:237
+msgid "Starting scan…"
+msgstr ""
+
+#: includes/class-xspeed-tips.php:238
+msgid "Starting your speed scan…"
+msgstr ""
+
+#: includes/class-xspeed-tips.php:271
+msgid "Unknown tip."
+msgstr ""
+
+#: includes/class-xspeed-tips.php:329
+msgid "xSpeed Scan could not be reached, so it opens without starting a scan."
+msgstr ""
+
+#: includes/class-xspeed-tips.php:345
+msgid "xSpeed Scan could not start a scan of this site, so it opens without one."
+msgstr ""
+
+#: includes/class-xspeed-tips.php:347
+msgid ""
+"This site is not reachable from the internet (for example a local or "
+"staging site), so xSpeed Scan opens without starting a scan."
+msgstr ""
+
+#: includes/class-xspeed-tips.php:407
+#. translators: %s: link to a free speed scan.
+msgid ""
+"Your comment settings are live. Want to see how fast these pages load for "
+"visitors? %s"
+msgstr ""
+
+#: includes/class-xspeed-tips.php:408
+msgid "Run a free speed scan"
+msgstr ""
+
+#: includes/class-xspeed-tips.php:417
+#. translators: 1: number of comments removed, 2: link to xSpeed's database
+#. docs.
+msgid ""
+"Your database is %1$s rows lighter. xSpeed's Database Clean can also remove "
+"old revisions, expired transients and orphaned metadata, and shows you the "
+"list before deleting. %2$s"
+msgstr ""
+
+#: includes/class-xspeed-tips.php:419
+msgid "See what xSpeed cleans"
+msgstr ""
+
+#: includes/class-xspeed-tips.php:424
+msgid "Free Speed Test"
+msgstr ""
+
+#: includes/class-xspeed-tips.php:436
+msgid ""
+"xSpeed Cache is active. Disable Comments refreshes its page cache whenever "
+"you save."
+msgstr ""
+
+#: includes/class-xspeed-tips.php:445 includes/class-xspeed-tips.php:510
+msgid "Dismiss this tip"
+msgstr ""
+
+#: includes/class-xspeed-tips.php:454
+msgid "How fast is your site?"
+msgstr ""
+
+#: includes/class-xspeed-tips.php:456
+msgid ""
+"Run a free speed scan. No sign-up and nothing to install. You get a score "
+"and a fix for each slow spot."
+msgstr ""
+
+#: includes/class-xspeed-tips.php:462
+#. translators: 1: name of the active cache plugin, 2: link to the migration
+#. docs.
+msgid "Using %1$s? xSpeed Cache can import its settings in one click! %2$s"
+msgstr ""
+
+#: includes/class-xspeed-tips.php:464
+msgid "How it works"
+msgstr ""
+
+#: includes/class-xspeed-tips.php:469
+msgid "Scan my site free"
+msgstr ""
+
+#: includes/class-xspeed-tips.php:475
+#. translators: %s: link to xSpeed Cache on WordPress.org.
+msgid "Fix what it finds with %s, free on WordPress.org."
+msgstr ""
+
+#: includes/class-xspeed-tips.php:476
+msgid "xSpeed Cache"
+msgstr ""
+
+#: includes/class-xspeed-tips.php:489
+#. translators: %s: WPDeveloper, the team name.
+msgid "Backed by your trusted %s team"
+msgstr ""
+
+#: includes/cli.php:303
+msgid "Comments is disabled everywhere. "
+msgstr ""
+
+#: includes/cli.php:309 includes/cli.php:313
+#. translators: %s: post types to be disabled
+msgid "Comments disabled for %s. "
+msgstr ""
+
+#: includes/cli.php:318
+#. translators: %s: post types to be enabled
+msgid "Comments enabled for %s. "
+msgstr ""
+
+#: includes/cli.php:329
+#. translators: %s: post types to be disabled in network
+msgid "Custom post types: %s. "
+msgstr ""
+
+#: includes/cli.php:335
+msgid "Disable Comments via XML-RPC. "
+msgstr ""
+
+#: includes/cli.php:338
+msgid "Enabled Comments via XML-RPC. "
+msgstr ""
+
+#: includes/cli.php:344
+msgid "Disable Comments via REST API. "
+msgstr ""
+
+#: includes/cli.php:347
+msgid "Enabled Comments via REST API. "
+msgstr ""
+
+#: includes/cli.php:353
+msgid "Disabled Avatar on your entire site. "
+msgstr ""
+
+#: includes/cli.php:356
+msgid "Enabled Avatar on your entire site. "
+msgstr ""
+
+#: views/partials/_delete.php:23
+msgid "Delete comments in the following sites:"
+msgstr ""
+
+#: views/partials/_delete.php:30 views/partials/_delete.php:37
+#: views/partials/_disable.php:32 views/partials/_disable.php:54
+#: views/partials/_disable.php:67 views/partials/_disable.php:170
+#: views/partials/_disable.php:264 views/partials/_disable.php:330
+#: views/partials/_disable.php:432 views/partials/_disable.php:467
+#: views/partials/_disable.php:522 views/partials/_settings.php:240
+msgid "Note:"
+msgstr ""
+
+#: views/partials/_delete.php:31
+msgid "Select your sub-sites where you want to delete comments."
+msgstr ""
+
+#: views/partials/_delete.php:38
+msgid ""
+"These settings will permanently delete comments for your entire website, or "
+"for specific posts and comment types."
+msgstr ""
+
+#: views/partials/_delete.php:43
+msgid "Select where to delete comments"
+msgstr ""
+
+#: views/partials/_delete.php:55 views/partials/_disable.php:89
+msgid "Everywhere:"
+msgstr ""
+
+#: views/partials/_delete.php:57
+msgid "Permanently delete all comments on your WordPress website"
+msgstr ""
+
+#: views/partials/_delete.php:59 views/partials/_delete.php:129
+#: views/partials/_delete.php:173 views/partials/_delete.php:199
+#: views/partials/_disable.php:97
+msgid "Warning:"
+msgstr ""
+
+#: views/partials/_delete.php:60
+msgid ""
+"This action will permanently delete all comments and comment types from "
+"your Posts, Pages, and Custom Post Types. If you have WooCommerce "
+"installed, your order notes will also be deleted."
+msgstr ""
+
+#: views/partials/_delete.php:66
+msgid "Select Post Types for Comment Deletion"
+msgstr ""
+
+#: views/partials/_delete.php:79
+msgid "On Certain Post Types:"
+msgstr ""
+
+#: views/partials/_delete.php:86
+msgid "Available post types for deletion"
+msgstr ""
+
+#: views/partials/_delete.php:110 views/partials/_disable.php:150
+msgid ""
+"Only the built-in post types appear above. If you want to disable comments "
+"on other custom post types on the entire network, you can supply a "
+"comma-separated list of post types below (use the slug that identifies the "
+"post type)."
+msgstr ""
+
+#: views/partials/_delete.php:114 views/partials/_disable.php:155
+msgid "Custom post types:"
+msgstr ""
+
+#: views/partials/_delete.php:130
+msgid ""
+"This will remove existing comment entries for the selected post type(s) in "
+"the database and cannot be reverted without a database backup."
+msgstr ""
+
+#: views/partials/_delete.php:135
+msgid "Delete By Comment Types"
+msgstr ""
+
+#: views/partials/_delete.php:148
+msgid "Delete Certain Comment Types:"
+msgstr ""
+
+#: views/partials/_delete.php:154 views/partials/_disable.php:237
+msgid "Available comment types"
+msgstr ""
+
+#: views/partials/_delete.php:174
+msgid ""
+"Deleting comments by comment type will remove existing comment entries of "
+"the selected comment type(s) in the database and cannot be reverted without "
+"a database backup."
+msgstr ""
+
+#: views/partials/_delete.php:181
+msgid "Delete Spam Comments"
+msgstr ""
+
+#: views/partials/_delete.php:192
+msgid "Spam:"
+msgstr ""
+
+#: views/partials/_delete.php:195
+msgid "Permanently delete all spam comments on your WordPress website"
+msgstr ""
+
+#: views/partials/_delete.php:200
+msgid "This will permanently delete spam comments everywhere on your website."
+msgstr ""
+
+#: views/partials/_delete.php:221
+msgid "Comments across this network:"
+msgstr ""
+
+#: views/partials/_delete.php:223
+msgid "Comments on this site:"
+msgstr ""
+
+#: views/partials/_delete.php:230
+msgid ""
+"Counted whatever their status: approved, pending, spam and trash. The "
+"preview below counts only the ones the mode you picked would delete."
+msgstr ""
+
+#: views/partials/_delete.php:232
+msgid ""
+"Comment types you have allowed are left out of both: they cannot be deleted "
+"from here."
+msgstr ""
+
+#: views/partials/_delete.php:247
+msgid "Preview what will be deleted"
+msgstr ""
+
+#: views/partials/_delete.php:251
+msgid "Download a CSV backup first"
+msgstr ""
+
+#: views/partials/_delete.php:256
+msgid "Permanently delete all selected comments"
+msgstr ""
+
+#: views/partials/_delete.php:257
+msgid ""
+"Are you sure you want to delete the selected comments? This action cannot "
+"be undone."
+msgstr ""
+
+#: views/partials/_delete.php:406
+msgid "No comments are available for deletion."
+msgstr ""
+
+#: views/partials/_disable.php:8
+msgid ""
+"Configure the settings below to disable comments globally or on specific "
+"types of posts."
+msgstr ""
+
+#: views/partials/_disable.php:12
+msgid "Site-wide Settings Control"
+msgstr ""
+
+#: views/partials/_disable.php:25 views/partials/_disable.php:191
+#: views/partials/_disable.php:227 views/partials/_disable.php:293
+#: views/partials/_disable.php:397 views/partials/_disable.php:458
+#: views/partials/_disable.php:547 views/partials/_disable.php:563
+#: views/partials/_settings.php:78 views/partials/_settings.php:396
+msgid "On"
+msgstr ""
+
+#: views/partials/_disable.php:26 views/partials/_disable.php:192
+#: views/partials/_disable.php:228 views/partials/_disable.php:294
+#: views/partials/_disable.php:398 views/partials/_disable.php:459
+#: views/partials/_disable.php:548 views/partials/_disable.php:564
+#: views/partials/_settings.php:79 views/partials/_settings.php:397
+msgid "Off"
+msgstr ""
+
+#: views/partials/_disable.php:28
+msgid "Enable Site Wise settings"
+msgstr ""
+
+#: views/partials/_disable.php:33
+msgid ""
+"If you enable Site Wise settings, you need to configure your \"Disable "
+"Comments\" settings individually on every website in the network."
+msgstr ""
+
+#: views/partials/_disable.php:43
+msgid "Disable comments in the following sites:"
+msgstr ""
+
+#: views/partials/_disable.php:56
+msgid ""
+"All the underneath settings (except Avatar settings) will be applied for "
+"these selected sub sites."
+msgstr ""
+
+#: views/partials/_disable.php:69
+msgid ""
+"This site will be controlled by the network admin until you click the "
+"\"Save Changes\" button."
+msgstr ""
+
+#: views/partials/_disable.php:76
+msgid "Global Comment Settings"
+msgstr ""
+
+#: views/partials/_disable.php:93
+msgid "Disable comments globally on your entire website"
+msgstr ""
+
+#: views/partials/_disable.php:98
+msgid ""
+"This will disable comments from every page and post on your website. Use "
+"this setting if you do not want to show comments anywhere."
+msgstr ""
+
+#: views/partials/_disable.php:104
+msgid "Select Specific Post Types"
+msgstr ""
+
+#: views/partials/_disable.php:118
+msgid "On Specific Post Types:"
+msgstr ""
+
+#: views/partials/_disable.php:125
+msgid "Available post types"
+msgstr ""
+
+#: views/partials/_disable.php:171
+msgid ""
+"Disabling comments will also disable trackbacks and pingbacks. All "
+"comment-related fields will also be hidden from the edit/quick-edit screens "
+"of the affected posts. These settings cannot be overridden for individual "
+"posts. Comments will be visible on all other post types."
+msgstr ""
+
+#: views/partials/_disable.php:177
+msgid "Existing Comments Display Settings"
+msgstr ""
+
+#: views/partials/_disable.php:198
+msgid ""
+"When enabled, existing approved comments will remain visible even when new "
+"comments are disabled. This allows you to stop spam while preserving your "
+"existing comment discussions."
+msgstr ""
+
+#: views/partials/_disable.php:209
+msgid "Allowed Comment Types Settings"
+msgstr ""
+
+#: views/partials/_disable.php:230
+msgid "Enable Certain Comment Types"
+msgstr ""
+
+#: views/partials/_disable.php:258
+msgid ""
+"Currently, we support WordPress 6.9+ block notes (note type). This option "
+"will allow block notes to function even when regular comments are disabled."
+msgstr ""
+
+#: views/partials/_disable.php:265
+msgid ""
+"Enabling specific comment types will allow these notes/comments to be added "
+"or displayed wherever they normally appear throughout your site, even when "
+"regular comments are disabled. These comment types will also be protected "
+"from deletion and will not appear in the \"Delete Comments\" interface."
+msgstr ""
+
+#: views/partials/_disable.php:275
+msgid "Closed Comment Types Settings"
+msgstr ""
+
+#: views/partials/_disable.php:296
+msgid "Close Certain Comment Types"
+msgstr ""
+
+#: views/partials/_disable.php:303
+msgid "Comment types that can be closed"
+msgstr ""
+
+#: views/partials/_disable.php:324
+msgid "No separately closeable comment types were found on this site."
+msgstr ""
+
+#: views/partials/_disable.php:331
+msgid ""
+"This is the reverse of the setting above. A comment type closed here stops "
+"being accepted even where comments are otherwise open, and everything else "
+"on the same posts keeps working — so a WooCommerce store can close product "
+"reviews while other comments on products stay open. Existing comments of "
+"that type are not deleted; on a product page WooCommerce's Reviews tab is "
+"hidden while the type is closed. A type ticked in both lists counts as "
+"closed."
+msgstr ""
+
+#: views/partials/_disable.php:346
+msgid "WooCommerce Product Reviews"
+msgstr ""
+
+#: views/partials/_disable.php:355
+msgid ""
+"Product reviews are turned off in WooCommerce's own settings, so customers "
+"cannot leave one regardless of what is set here."
+msgstr ""
+
+#: views/partials/_disable.php:357
+msgid "Product reviews are currently disabled."
+msgstr ""
+
+#: views/partials/_disable.php:359
+msgid "Product reviews are currently enabled."
+msgstr ""
+
+#: views/partials/_disable.php:366
+msgid ""
+"Reviews already on your products stay visible, and apps can still read them "
+"over the REST API — but no new ones can be submitted, because the review "
+"form needs comments to be open on the product."
+msgstr ""
+
+#: views/partials/_disable.php:371
+msgid ""
+"Reviews are stored as comments on the Products post type, so they follow "
+"the settings above: tick Products to turn reviews off. Allowing \"Product "
+"reviews\" under Enable Certain Comment Types keeps existing reviews "
+"readable while everything else stays hidden."
+msgstr ""
+
+#: views/partials/_disable.php:382
+msgid "Role-based Exclusion Settings"
+msgstr ""
+
+#: views/partials/_disable.php:400
+msgid "Exclude Disable Comments Settings Based On User Roles"
+msgstr ""
+
+#: views/partials/_disable.php:414
+msgid "Select user roles to exclude"
+msgstr ""
+
+#: views/partials/_disable.php:433
+msgid "This will exclude all the above settings for the selected user roles."
+msgstr ""
+
+#: views/partials/_disable.php:443
+msgid "Avatar Display Settings"
+msgstr ""
+
+#: views/partials/_disable.php:461 views/partials/_disable.php:516
+msgid "Disable Avatar"
+msgstr ""
+
+#: views/partials/_disable.php:468
+msgid "This will change Avatar state from your entire site."
+msgstr ""
+
+#: views/partials/_disable.php:477
+msgid "Avatar settings:"
+msgstr ""
+
+#: views/partials/_disable.php:490
+msgid "Don't Change"
+msgstr ""
+
+#: views/partials/_disable.php:503
+msgid "Enable Avatar"
+msgstr ""
+
+#: views/partials/_disable.php:523
+msgid ""
+"This will change Avatar state from your entire network. If you want to "
+"change the Avatar setting specifically on your subsites by enabling "
+"site-wise settings, select \"Don't change\" from here."
+msgstr ""
+
+#: views/partials/_disable.php:530
+msgid "Disable Comments With API"
+msgstr ""
+
+#: views/partials/_disable.php:533
+msgid ""
+"You can disable comments made on your website using WordPress "
+"specifications."
+msgstr ""
+
+#: views/partials/_disable.php:550
+msgid "Disable Comments via XML-RPC"
+msgstr ""
+
+#: views/partials/_disable.php:566
+msgid "Disable Comments via REST API"
+msgstr ""
+
+#: views/partials/_disable.php:573
+msgid ""
+"Toggle XML-RPC comments. When enabled, this will prevent comments from "
+"being submitted through XML-RPC."
+msgstr ""
+
+#: views/partials/_disable.php:576
+msgid ""
+"Toggle REST API comments. When enabled, this will prevent comments from "
+"being submitted through the REST API."
+msgstr ""
+
+#: views/partials/_disable.php:579
+msgid ""
+"Turning on these settings will disable any comments made on your website "
+"via XML-RPC or REST API specifications."
+msgstr ""
+
+#: views/partials/_disable.php:588 views/partials/_settings.php:433
+msgid "Save all disable comments settings"
+msgstr ""
+
+#: views/partials/_disable.php:589 views/partials/_settings.php:434
+msgid "Save Changes"
+msgstr ""
+
+#: views/partials/_menu.php:8
+msgid "About Us"
+msgstr ""
+
+#: views/partials/_menu.php:9
+msgid "All Plugins"
+msgstr ""
+
+#: views/partials/_menu.php:10
+msgid "Support Forum"
+msgstr ""
+
+#: views/partials/_menu.php:11
+msgid "Docs"
+msgstr ""
+
+#: views/partials/_menu.php:17
+msgid "Terms Of Service"
+msgstr ""
+
+#: views/partials/_menu.php:18
+msgid "Privacy"
+msgstr ""
+
+#: views/partials/_settings.php:62
+msgid ""
+"Close or reopen comments on individual posts by category, page template or "
+"age, on top of the settings on the Disable Comments tab."
+msgstr ""
+
+#: views/partials/_settings.php:81
+msgid "Add Conditional Rules"
+msgstr ""
+
+#: views/partials/_settings.php:106
+msgid "For posts in these terms:"
+msgstr ""
+
+#: views/partials/_settings.php:111 views/partials/_settings.php:181
+msgid "Disable comments"
+msgstr ""
+
+#: views/partials/_settings.php:114 views/partials/_settings.php:184
+msgid "Keep comments open (exception)"
+msgstr ""
+
+#: views/partials/_settings.php:119
+msgid "Taxonomy"
+msgstr ""
+
+#: views/partials/_settings.php:122
+msgid "— Select a taxonomy —"
+msgstr ""
+
+#: views/partials/_settings.php:132
+msgid "Terms"
+msgstr ""
+
+#: views/partials/_settings.php:176
+msgid "For content using this page template:"
+msgstr ""
+
+#: views/partials/_settings.php:189
+msgid "Page template"
+msgstr ""
+
+#: views/partials/_settings.php:192
+msgid "— No template rule —"
+msgstr ""
+
+#: views/partials/_settings.php:216
+#. translators: %s: page template file name.
+msgid "%s (not in the active theme)"
+msgstr ""
+
+#: views/partials/_settings.php:226
+msgid "Close comments on content older than"
+msgstr ""
+
+#: views/partials/_settings.php:235
+msgid "days (0 = no age limit)"
+msgstr ""
+
+#: views/partials/_settings.php:241
+msgid ""
+"Rules are applied per post, on top of the settings on the Disable Comments "
+"tab. An exception keeps comments open even where those settings would close "
+"them, and it also survives the age limit."
+msgstr ""
+
+#: views/partials/_settings.php:251
+msgid "Blocked Attempts"
+msgstr ""
+
+#: views/partials/_settings.php:254
+msgid ""
+"How much this plugin has actually turned away, broken down by where the "
+"attempt came from."
+msgstr ""
+
+#: views/partials/_settings.php:263
+#. translators: 1: number of blocked attempts, 2: date counting started.
+msgid "%1$s attempts blocked since %2$s."
+msgstr ""
+
+#: views/partials/_settings.php:282
+msgid ""
+"Comments blocked over XML-RPC are not counted: that method is removed from "
+"the server rather than rejected, so there is no request to observe."
+msgstr ""
+
+#: views/partials/_settings.php:286
+msgid "Reset counters"
+msgstr ""
+
+#: views/partials/_settings.php:296
+msgid "Copy These Settings To Another Site"
+msgstr ""
+
+#: views/partials/_settings.php:299
+msgid ""
+"Download this configuration as a file, then import it on your next site "
+"instead of setting everything up again."
+msgstr ""
+
+#: views/partials/_settings.php:312
+msgid "Export"
+msgstr ""
+
+#: views/partials/_settings.php:315
+msgid "Download settings"
+msgstr ""
+
+#: views/partials/_settings.php:321
+msgid "Import"
+msgstr ""
+
+#: views/partials/_settings.php:324
+msgid "Choose file"
+msgstr ""
+
+#: views/partials/_settings.php:325
+msgid "No file chosen"
+msgstr ""
+
+#: views/partials/_settings.php:334
+msgid "Preview import"
+msgstr ""
+
+#: views/partials/_settings.php:338
+msgid "Apply import"
+msgstr ""
+
+#: views/partials/_settings.php:344
+msgid "Choose a settings file to preview what it would change."
+msgstr ""
+
+#: views/partials/_settings.php:356
+msgid "Still Seeing a Comment Form?"
+msgstr ""
+
+#: views/partials/_settings.php:359
+msgid ""
+"If comments are off but the form is still showing on your site, this checks "
+"a real page and tells you what is putting it there."
+msgstr ""
+
+#: views/partials/_settings.php:365
+msgid "Check my theme"
+msgstr ""
+
+#: views/partials/_settings.php:378
+msgid "Usage Data Sharing"
+msgstr ""
+
+#: views/partials/_settings.php:381
+msgid ""
+"Whether this site shares usage data with WPDeveloper. This shows the choice "
+"saved from the opt-in notice, and you can change it here at any time."
+msgstr ""
+
+#: views/partials/_settings.php:399
+msgid "Share usage data with WPDeveloper"
+msgstr ""
+
+#: views/partials/_settings.php:406
+msgid "Saved setting: On. Usage data is being shared."
+msgstr ""
+
+#: views/partials/_settings.php:407
+msgid "Saved setting: Off. No usage data is sent."
+msgstr ""
+
+#: views/partials/_settings.php:415
+#. translators: 1: service host name, 2: privacy policy link.
+msgid ""
+"When this is on, the plugin sends a report to WPInsight (%1$s), "
+"WPDeveloper's usage-analytics service, once when you turn it on and then "
+"about once a day, and again when the plugin is deactivated. When it is off, "
+"nothing is sent. %2$s"
+msgstr ""
+
+#: views/partials/_settings.php:417
+msgid "Privacy Policy"
+msgstr ""
+
+#: views/partials/_settings.php:423
+msgid "What is sent"
+msgstr ""
+
+#: views/partials/_sidebar.php:8
+msgid "Read Our Tutorials"
+msgstr ""
+
+#: views/partials/_sidebar.php:31
+msgid "What Does This Disable Comments Plugin Do"
+msgstr ""
+
+#: views/partials/_sidebar.php:54
+msgid "How To Use Disable Comments Plugin With WP-CLI"
+msgstr ""
+
+#: views/partials/_sidebar.php:77
+msgid "How to Disable Comments on Specific Types Of Posts"
+msgstr ""
+
+#: views/partials/_sidebar.php:100
+msgid "Disable Comments For Some Particular Post"
+msgstr ""
+
+#: views/partials/_sidebar.php:123
+msgid "Disable Comment For WordPress Media Files"
+msgstr ""
+
+#: views/partials/_sidebar.php:146
+msgid "How To Exclude Disable Comments Settings Based On User Roles"
+msgstr ""
+
+#: views/partials/_sidebar.php:162
+msgid "Disable Comments For WordPress Pages"
+msgstr ""
+
+#: views/partials/_sites.php:14
+msgid "Select or deselect all sites"
+msgstr ""
+
+#: views/partials/_sites.php:18
+msgid "Select All"
+msgstr ""
+
+#: views/partials/_sites.php:20
+msgid "0 selected"
+msgstr ""
+
+#: views/partials/_sites.php:28
+msgid "Search sites"
+msgstr ""
+
+#: views/partials/_sites.php:38
+msgid "Search by domain name..."
+msgstr ""
+
+#: views/partials/_sites.php:48
+msgid "List of available sites"
+msgstr ""
+
+#: views/partials/_sites.php:50
+msgid "No subsite found"
+msgstr ""
+
+#: views/partials/_sites.php:57
+msgid "Show Items:"
+msgstr ""
+
+#: views/partials/_sites.php:64
+msgid "Number of items to display per page"
+msgstr ""
+
+#: views/partials/_sites.php:72
+msgid "Sites pagination"
+msgstr ""
+
+#: views/settings.php:11
+msgid "Version"
+msgstr ""
+
+#. Plugin URI of the plugin/theme
+msgid "https://wordpress.org/plugins/disable-comments/"
+msgstr ""
+
+#. Description of the plugin/theme
+msgid ""
+"Allows administrators to globally disable comments on their site. Comments "
+"can be disabled according to post type. You could bulk delete comments "
+"using Tools."
+msgstr ""
+
+#. Author of the plugin/theme
+msgid "WPDeveloper"
+msgstr ""
+
+#. Author URI of the plugin/theme
+msgid "https://wpdeveloper.com"
+msgstr ""
+
+#: disable-comments.php:3210
+msgctxt "settings menu title"
+msgid "Disable Comments"
+msgstr ""
+
+#: views/settings.php:20
+msgctxt "Tab Name"
+msgid "Disable Comments"
+msgstr ""
+
+#: views/settings.php:30
+msgctxt "Tab Name"
+msgid "Delete Comments"
+msgstr ""
+
+#: views/settings.php:49
+msgctxt "Tab Name"
+msgid "Settings"
+msgstr ""
