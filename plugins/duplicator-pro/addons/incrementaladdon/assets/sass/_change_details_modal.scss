@@ -1,0 +1,212 @@
+$dupli-inc-added: $success-color;
+$dupli-inc-modified: $primary-color;
+$dupli-inc-deleted: get-color('red');
+
+.dupli-inc-change-modal {
+    background: $white;
+    min-width: rem-calc(420);
+    max-width: rem-calc(760);
+    border-radius: $global-radius;
+}
+
+.dupli-inc-change-subtitle {
+    margin: rem-calc(2) 0 rem-calc(14);
+    font-family: $font-family-monospace;
+    font-size: $small-font-size;
+    color: $dark-gray;
+    word-break: break-all;
+}
+
+.dupli-inc-change-message {
+    color: $dark-gray;
+    font-size: $small-font-size;
+}
+
+.dupli-inc-change-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem-calc(8);
+    margin-bottom: rem-calc(14);
+}
+
+.dupli-inc-change-chip {
+    font-size: $xsmall-font-size;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: rem-calc(3) rem-calc(10);
+    background: scale-color($white, $lightness: -3%);
+    border: 1px solid $light-gray;
+    color: $body-font-color;
+    white-space: nowrap;
+
+    &.dupli-inc-chip-added {
+        color: scale-color($dupli-inc-added, $lightness: -20%);
+        border-color: scale-color($dupli-inc-added, $lightness: 60%);
+    }
+
+    &.dupli-inc-chip-modified {
+        color: scale-color($dupli-inc-modified, $lightness: -25%);
+        border-color: scale-color($dupli-inc-modified, $lightness: 60%);
+    }
+
+    &.dupli-inc-chip-deleted {
+        color: scale-color($dupli-inc-deleted, $lightness: -20%);
+        border-color: scale-color($dupli-inc-deleted, $lightness: 60%);
+    }
+}
+
+.dupli-inc-change-truncated {
+    font-size: $small-font-size;
+    color: $dark-gray;
+    background: scale-color($warning-color, $lightness: 85%);
+    border: 1px solid scale-color($warning-color, $lightness: 55%);
+    border-radius: $global-radius;
+    padding: rem-calc(8) rem-calc(12);
+}
+
+.dupli-inc-change-section {
+    margin-top: rem-calc(16);
+    padding-top: rem-calc(16);
+    border-top: 1px solid $light-gray;
+}
+
+.dupli-inc-change-heading {
+    font-size: rem-calc(15);
+    font-weight: 600;
+    color: $black;
+    margin: 0 0 rem-calc(8);
+}
+
+.dupli-inc-tree-section {
+    position: relative;
+    border: 1px solid $light-gray;
+    border-radius: $global-radius;
+    overflow: hidden;
+
+    .tree-nav-bar {
+        line-height: rem-calc(30);
+        background: scale-color($white, $lightness: -4%);
+        border-bottom: 1px solid $light-gray;
+
+        .container {
+            padding: rem-calc(3) rem-calc(30) rem-calc(3) rem-calc(5);
+        }
+
+        .size,
+        .nodes {
+            border: 0 none;
+            font-weight: 600;
+            color: $black;
+        }
+    }
+
+    .tree-nav-bar .size,
+    .tree-nav-bar .nodes,
+    .jstree-anchor .size,
+    .jstree-anchor .nodes {
+        float: right;
+        text-align: right;
+        display: block;
+        min-width: rem-calc(90);
+        border-left: 1px solid $light-gray;
+        padding-left: rem-calc(5);
+        margin-left: rem-calc(5);
+        box-sizing: border-box;
+    }
+
+    .jstree .jstree-node > .jstree-anchor {
+        display: inline-block;
+        width: calc(100% - #{rem-calc(30)});
+    }
+
+    .jstree .info-node > .jstree-anchor {
+        font-weight: 600;
+    }
+}
+
+.dupli-inc-tree-title {
+    font-weight: 600;
+    color: $black;
+    font-size: $small-font-size;
+}
+
+.dupli-inc-tree-wrapper {
+    max-height: min(#{rem-calc(320)}, 36vh);
+    overflow: auto;
+    padding: rem-calc(6) 0;
+}
+
+.dupli-inc-change-modal .dup-inc-dry-run-scroll {
+    max-height: min(#{rem-calc(300)}, 30vh);
+}
+
+.dupli-inc-node-added > .jstree-anchor {
+    color: scale-color($dupli-inc-added, $lightness: -20%);
+}
+
+.dupli-inc-node-modified > .jstree-anchor {
+    color: scale-color($dupli-inc-modified, $lightness: -25%);
+}
+
+.dupli-inc-node-deleted > .jstree-anchor {
+    color: scale-color($dupli-inc-deleted, $lightness: -20%);
+    text-decoration: line-through;
+}
+
+.dupli-inc-change-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem-calc(6) rem-calc(16);
+    margin: rem-calc(10) 0 0;
+    font-size: $small-font-size;
+    color: $dark-gray;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: rem-calc(6);
+        margin: 0;
+    }
+}
+
+.dupli-inc-legend-dot {
+    width: rem-calc(10);
+    height: rem-calc(10);
+    border-radius: 50%;
+    display: inline-block;
+    flex: none;
+
+    &.dupli-inc-node-added {
+        background: $dupli-inc-added;
+    }
+
+    &.dupli-inc-node-modified {
+        background: $dupli-inc-modified;
+    }
+
+    &.dupli-inc-node-deleted {
+        background: $dupli-inc-deleted;
+    }
+}
+
+.dupli-inc-change-chip.dupli-inc-chip-unwatched {
+    color: $dark-gray;
+    font-style: italic;
+}
+
+.dupli-inc-node-unwatched > .jstree-anchor {
+    opacity: 0.65;
+    font-style: italic;
+}
+
+.dupli-inc-legend-dot.dupli-inc-node-unwatched {
+    background: $dark-gray;
+    opacity: 0.5;
+}
+
+.dupli-inc-unwatched-tag {
+    color: $dark-gray;
+    font-size: $xsmall-font-size;
+    font-style: italic;
+    margin-right: rem-calc(4);
+}

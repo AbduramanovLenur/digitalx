@@ -1,0 +1,230 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  // outline: 1px solid red;
+}
+
+html {
+  scroll-behavior: smooth;
+  // margin-right: calc(-1 * (100vw - 100%));
+}
+
+body {
+  font-family: var(--default-ff);
+  font-size: var(--default-fz);
+  font-weight: var(--default-fw);
+  line-height: var(--default-lh);
+  color: var(--default-color);
+  background-color: var(--page-bc);
+  position: relative;
+  transition: opacity 0.5s ease;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  opacity: 0;
+
+  &.is-loaded {
+    overflow-y: auto;
+    opacity: 1;
+  }
+}
+
+li {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+
+input,
+textarea {
+  font-family: inherit;
+  font-weight: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  background-color: #fff;
+
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  &::placeholder {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+    border: none;
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+address {
+  font-style: normal;
+}
+
+a,
+button {
+  display: inline-flex;
+  cursor: pointer;
+  background-color: transparent;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  border: none;
+}
+
+select {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  border: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+select::-ms-expand {
+  display: none;
+}
+
+textarea {
+  resize: none;
+}
+
+main {
+  flex: 1;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: var(--grid-max-width);
+  width: 100%;
+  margin-inline: auto;
+  padding-left: var(--grid-padding);
+  padding-right: var(--grid-padding);
+}
+
+.sr-only {
+  border:0 !important;
+  clip:rect(1px, 1px, 1px, 1px) !important;
+  clip-path:inset(50%) !important;
+  height:1px !important;
+  margin:-1px !important;
+  overflow:hidden !important;
+  padding:0 !important;
+  position:absolute !important;
+  width:1px !important;
+  white-space:nowrap !important
+}
+
+.display-h1 {
+  font-size: var(--fz-display-h1);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-display-h1);
+}
+
+.heading-h2 {
+  font-size: var(--fz-h2);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-h2);
+}
+
+.heading-h3 {
+  font-size: var(--fz-h3);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-h3);
+}
+
+.heading-h4 {
+  font-size: var(--fz-h4);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-h4);
+}
+
+.heading-h5 {
+  font-size: var(--fz-h5);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-h5);
+}
+
+.body-lg {
+  font-size: var(--fz-body-lg);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body-lg);
+}
+
+.body-md {
+  font-size: var(--fz-body-md);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body-md);
+}
+
+.body-sm {
+  font-size: var(--fz-body-sm);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body-sm);
+}
+
+.caption {
+  font-size: var(--fz-caption);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-caption);
+}
+
+.overline {
+  font-size: var(--fz-overline);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-overline);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.label-btn {
+  font-size: var(--fz-label-btn);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-label-btn);
+}
+
+.label-link {
+  font-size: var(--fz-label-link);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-label-link);
+}
+
+.label-nav {
+  font-size: var(--fz-label-nav);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-label-nav);
+}
