@@ -1,4 +1,9 @@
 <?php
+define( 'DIGITALX_SPRITE', get_template_directory_uri() . '/dist/assets/icons/sprite.svg' );
+define( 'DIGITALX_IMAGES', get_template_directory_uri() . '/dist/assets/images/' );
+
+require_once get_template_directory() . '/inc/acf-options.php';
+
 function digitalx_scripts() {
 	if ( is_page_template( 'template-home.php' ) ) {
 		$index_css = get_template_directory() . '/dist/css/pages/index.css';

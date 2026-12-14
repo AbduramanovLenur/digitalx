@@ -4,5 +4,8 @@
 @use "../settings/globals";
 
 // Widgets
-@use "../widgets/header.scss";
+@use "../widgets/header";
 @use "../widgets/footer";
+
+// Modals
+@use "../modals/mobile-menu";
