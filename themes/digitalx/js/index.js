@@ -1,5 +1,6 @@
 import { initLangSwitcher } from './modules/lang-switcher.js';
 import { initMobileMenu } from './modules/mobile-menu.js';
+import { initScrollTop } from './modules/scroll-top.js';
 
 document.addEventListener('DOMContentLoaded', () => {
 	document.body.classList.add('is-loaded');
@@ -17,5 +18,9 @@ document.addEventListener('DOMContentLoaded', () => {
 		modalOpenClass: 'is-open',
 		triggerActiveClass: 'is-active',
 		headerOpenClass: 'is-menu-open',
+	});
+
+	initScrollTop({
+		triggerSelector: '[data-scroll-top]',
 	});
 });
