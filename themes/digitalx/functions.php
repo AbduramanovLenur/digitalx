@@ -1,5 +1,7 @@
 <?php
-define( 'DIGITALX_SPRITE', get_template_directory_uri() . '/dist/assets/icons/sprite.svg' );
+$sprite_path = get_template_directory() . '/dist/assets/icons/sprite.svg';
+$sprite_ver  = file_exists( $sprite_path ) ? '?v=' . filemtime( $sprite_path ) : '';
+define( 'DIGITALX_SPRITE', get_template_directory_uri() . '/dist/assets/icons/sprite.svg' . $sprite_ver );
 define( 'DIGITALX_IMAGES', get_template_directory_uri() . '/dist/assets/images/' );
 
 require_once get_template_directory() . '/inc/acf-options.php';
