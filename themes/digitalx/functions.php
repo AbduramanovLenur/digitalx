@@ -5,6 +5,7 @@ define( 'DIGITALX_SPRITE', get_template_directory_uri() . '/dist/assets/icons/sp
 define( 'DIGITALX_IMAGES', get_template_directory_uri() . '/dist/assets/images/' );
 
 require_once get_template_directory() . '/inc/acf-options.php';
+require_once get_template_directory() . '/inc/acf-home.php';
 
 function digitalx_scripts() {
 	if ( is_page_template( 'template-home.php' ) ) {
