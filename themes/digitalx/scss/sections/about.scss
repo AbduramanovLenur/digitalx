@@ -1,0 +1,222 @@
+.about {
+  &__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 80px;
+    margin-bottom: 32px;
+    @media (max-width: 768px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+  }
+
+  &__overline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary-300);
+    margin-bottom: 16px;
+
+    &::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background-color: var(--primary-500);
+      flex-shrink: 0;
+    }
+  }
+
+  &__title {
+    color: var(--text-primary);
+
+    span {
+      color: var(--primary-500);
+    }
+  }
+
+  &__subtitle {
+    max-width: 440px;
+    color: var(--text-tertiary);
+    text-align: right;
+    @media (max-width: 768px) {
+      text-align: left;
+      max-width: 100%;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    @media (max-width: 768px) {
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+    @media (max-width: 390px) {
+      gap: 16px;
+    }
+  }
+
+  &__card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 396px;
+    padding: 32px;
+    border-radius: 16px;
+    background-color: var(--background-surface);
+    border: 1px solid var(--border-default);
+    transition: background-color 0.35s ease, border-color 0.35s ease;
+
+    @media (max-width: 768px) {
+      min-height: auto;
+    }
+
+    @media (max-width: 480px) {
+      padding: 24px;
+    }
+
+    &-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    &-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background-color: var(--background-icon-container);
+      border: 1px solid #30C7DE40;
+      color: var(--primary-400);
+      flex-shrink: 0;
+      transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+
+      img {
+        width: 22px;
+        height: 22px;
+        object-fit: contain;
+      }
+    }
+
+    &-tag {
+      color: var(--primary-300);
+      transition: color 0.35s ease;
+    }
+
+    &-title {
+      color: var(--text-primary);
+      transition: color 0.35s ease;
+      margin-bottom: 20px;
+    }
+
+    &-text {
+      position: relative;
+      z-index: 1;
+      max-width: 360px;
+      color: var(--text-secondary);
+      transition: color 0.35s ease;
+      margin-bottom: auto;
+      @media (max-width: 768px) {
+        margin-bottom: 48px;
+      }
+    }
+
+    &-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 40px;
+      padding: 12px 0;
+      color: var(--primary-400);
+      transition: color 0.35s ease;
+
+      @media (max-width: 768px) {
+        margin-top: 0;
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+      }
+    }
+
+    &-arrow {
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+
+    &-decor {
+      position: absolute;
+      z-index: 0;
+      right: 32px;
+      bottom: 32px;
+      width: 205px;
+      height: 165px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(16px, 16px) scale(0.95);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+
+      @media (max-width: 1024px) {
+        width: 120px;
+        height: 100px;
+      }
+
+      @media (max-width: 768px) {
+        bottom: 23px;
+        width: 205px;
+        height: 165px;
+      }
+
+      @media (max-width: 600px) {
+        width: 102px;
+        height: 82px;
+        right: 15px;
+        bottom: 15px;
+      }
+    }
+
+    &:hover {
+      background-color: var(--primary-500);
+      border-color: var(--border-default);
+
+      .about {
+        &__card {
+          &-tag,
+          &-title {
+            color: var(--text-on-primary);
+          }
+
+          &-text {
+            color: var(--primary-500);
+            mix-blend-mode: difference;
+          }
+
+          &-link {
+            color: var(--background-base);
+          }
+
+          &-arrow {
+            transform: translate(2px, -2px);
+          }
+
+          &-decor {
+            opacity: 1;
+            transform: translate(0, 0) scale(1);
+          }
+        }
+      }
+    }
+  }
+}
