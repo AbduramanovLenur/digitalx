@@ -17,24 +17,24 @@ if ( '' === $title && '' === $title_accent && empty( $acf_cards ) ) {
 
 <section<?php echo '' !== $anchor_id ? ' id="' . esc_attr( $anchor_id ) . '"' : ''; ?> class="about">
 	<div class="container about__inner section-inner">
-		<div class="about__head">
-			<div class="about__head-left">
-				<?php if ( '' !== $overline ) : ?>
-					<p class="about__overline overline"><?php echo esc_html( $overline ); ?></p>
+		<div class="section-head">
+			<div class="section-head__left">
+				<?php if ( ! empty( $overline ) ) : ?>
+					<p class="section-head__overline overline"><?php echo esc_html( $overline ); ?></p>
 				<?php endif; ?>
 
-				<?php if ( '' !== $title || '' !== $title_accent ) : ?>
-					<h2 class="about__title heading-h2">
+				<?php if ( ! empty( $title ) || ! empty( $title_accent ) ) : ?>
+					<h2 class="section-head__title heading-h2">
 						<?php echo esc_html( $title ); ?>
-						<?php if ( '' !== $title_accent ) : ?>
+						<?php if ( ! empty( $title_accent ) ) : ?>
 							<span><?php echo esc_html( $title_accent ); ?></span>
 						<?php endif; ?>
 					</h2>
 				<?php endif; ?>
 			</div>
 
-			<?php if ( '' !== $subtitle ) : ?>
-				<p class="about__subtitle body-md">
+			<?php if ( ! empty( $subtitle ) ) : ?>
+				<p class="section-head__subtitle body-md">
 					<?php echo esc_html( $subtitle ); ?>
 				</p>
 			<?php endif; ?>

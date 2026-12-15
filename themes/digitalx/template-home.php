@@ -7,5 +7,6 @@ get_header();
 
 get_template_part( 'template-parts/sections/highlights' );
 get_template_part( 'template-parts/sections/about' );
+get_template_part( 'template-parts/sections/services' );
 
 get_footer();
