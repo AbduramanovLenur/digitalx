@@ -4,6 +4,7 @@ import { initScrollTop } from './modules/scroll-top.js';
 import { initAccordion } from './modules/accordion.js';
 import { initFileDropzone } from './modules/file-dropzone.js';
 import { initContactSubmit } from './modules/contact-submit.js';
+import { initProcessScroll } from './modules/process-scroll.js';
 
 document.addEventListener('DOMContentLoaded', () => {
 	document.body.classList.add('is-loaded');
@@ -55,5 +56,13 @@ document.addEventListener('DOMContentLoaded', () => {
 		loadingClass: 'is-loading',
 		successClass: 'is-success',
 		errorClass: 'is-error',
+	});
+
+	initProcessScroll({
+		sectionSelector: '[data-process]',
+		stickySelector: '.process__sticky',
+		itemSelector: '[data-process-item]',
+		activeClass: 'is-active',
+		progressVar: '--process-progress',
 	});
 });
