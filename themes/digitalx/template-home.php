@@ -10,5 +10,6 @@ get_template_part( 'template-parts/sections/highlights' );
 get_template_part( 'template-parts/sections/about' );
 get_template_part( 'template-parts/sections/services' );
 get_template_part( 'template-parts/sections/manifesto' );
+get_template_part( 'template-parts/sections/contact' );
 
 get_footer();

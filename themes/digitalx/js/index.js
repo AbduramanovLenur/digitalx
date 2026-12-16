@@ -2,6 +2,7 @@ import { initLangSwitcher } from './modules/lang-switcher.js';
 import { initMobileMenu } from './modules/mobile-menu.js';
 import { initScrollTop } from './modules/scroll-top.js';
 import { initAccordion } from './modules/accordion.js';
+import { initFileDropzone } from './modules/file-dropzone.js';
 
 document.addEventListener('DOMContentLoaded', () => {
 	document.body.classList.add('is-loaded');
@@ -32,5 +33,15 @@ document.addEventListener('DOMContentLoaded', () => {
 		panelSelector: '.services__panel',
 		openClass: 'is-open',
 		singleOpen: true,
+	});
+
+	initFileDropzone({
+		dropzoneSelector: '[data-contact-dropzone]',
+		fileInputSelector: '[data-contact-file-input]',
+		fileTitleSelector: '[data-contact-file-title]',
+		fileHintSelector: '[data-contact-file-hint]',
+		fileRemoveSelector: '[data-contact-file-remove]',
+		dragOverClass: 'is-dragover',
+		hasFileClass: 'has-file',
 	});
 });
