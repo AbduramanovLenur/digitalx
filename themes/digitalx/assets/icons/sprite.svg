@@ -2,6 +2,9 @@
 	<symbol id="icon-arrow-up-right" viewBox="0 0 16 16" fill="none">
 		<path d="M4.66699 11.3334L11.3337 4.66675M11.3337 10.6667V4.66675H5.33366" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
 	</symbol>
+	<symbol id="icon-arrow-right" viewBox="0 0 16 16" fill="none">
+		<path d="M3.33301 8H12.6663M12.6663 8L8.66634 4M12.6663 8L8.66634 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+	</symbol>
 	<symbol id="icon-chevron-down" viewBox="0 0 14 14" fill="none">
 		<path d="M3.5 5.25L7 8.75L10.5 5.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
 	</symbol>
