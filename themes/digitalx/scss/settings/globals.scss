@@ -19,7 +19,7 @@ body {
   background-color: var(--page-bc);
   position: relative;
   transition: opacity 0.5s ease;
-  overflow-x: hidden;
+  overflow-x: clip;
   overflow-y: hidden;
   opacity: 0;
 
