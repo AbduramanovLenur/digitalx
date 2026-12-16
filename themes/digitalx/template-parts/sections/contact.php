@@ -106,7 +106,21 @@ if ( empty( $title ) && empty( $submit_label ) ) {
 			</div>
 
 			<div class="contact__form-wrap">
-				<form class="contact__form" data-contact-form>
+				<form
+					class="contact__form"
+					action="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>"
+					method="post"
+					enctype="multipart/form-data"
+					data-contact-form
+				>
+					<?php $form_ts = time(); ?>
+					<input type="hidden" name="action" value="digitalx_send_contact">
+					<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'digitalx_contact_nonce' ) ); ?>">
+					<input type="hidden" name="post_id" value="<?php echo esc_attr( (string) $post_id ); ?>">
+					<input type="hidden" name="lang" value="<?php echo esc_attr( function_exists( 'digitalx_get_lang' ) ? digitalx_get_lang() : 'ru' ); ?>">
+					<input type="hidden" name="form_ts" value="<?php echo esc_attr( (string) $form_ts ); ?>">
+					<input type="hidden" name="form_sig" value="<?php echo esc_attr( function_exists( 'digitalx_contact_sign_timestamp' ) ? digitalx_contact_sign_timestamp( $form_ts ) : '' ); ?>">
+					<input class="contact__hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 					<div class="contact__row">
 						<div class="contact__field">
 							<?php if ( ! empty( $name_label ) ) : ?>
@@ -332,13 +346,15 @@ if ( empty( $title ) && empty( $submit_label ) ) {
 					<?php endif; ?>
 
 					<?php if ( ! empty( $submit_label ) ) : ?>
-						<button class="contact__submit label-btn" type="submit">
+						<button class="contact__submit label-btn" type="submit" data-contact-submit>
 							<span><?php echo esc_html( $submit_label ); ?></span>
 							<svg class="contact__submit-icon" width="16" height="16" aria-hidden="true">
 								<use href="<?php echo esc_url( DIGITALX_SPRITE . '#icon-send' ); ?>"></use>
 							</svg>
 						</button>
 					<?php endif; ?>
+
+					<p class="contact__status body-sm" data-contact-status role="status" aria-live="polite"></p>
 				</form>
 			</div>
 		</div>
