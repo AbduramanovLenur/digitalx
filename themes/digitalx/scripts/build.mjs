@@ -107,40 +107,76 @@ async function buildJs() {
 	}
 }
 
-async function processAsset(srcFile) {
+const activeAssets = new Map();
+
+function writeAtomically(destFile, writeFn) {
+	const tmpFile = `${destFile}.${process.pid}.${Date.now()}.tmp`;
+	return writeFn(tmpFile)
+		.then(() => {
+			fs.renameSync(tmpFile, destFile);
+		})
+		.catch((err) => {
+			if (fs.existsSync(tmpFile)) {
+				fs.rmSync(tmpFile, { force: true });
+			}
+			throw err;
+		});
+}
+
+function getAssetDestPath(srcFile) {
 	const rel = path.relative(DIRS.assets, srcFile);
 	const ext = path.extname(srcFile).toLowerCase();
 	const destFile = path.join(DIRS.distAssets, rel);
-	ensureDir(path.dirname(destFile));
 
+	if (RASTER_EXTS.has(ext) && !isIconPath(rel)) {
+		return destFile.replace(/\.(png|jpe?g)$/i, '.webp');
+	}
+
+	return destFile;
+}
+
+function removeEmptyDirs(dir) {
+	if (!fs.existsSync(dir)) return;
+	for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+		if (!entry.isDirectory()) continue;
+		const fullPath = path.join(dir, entry.name);
+		removeEmptyDirs(fullPath);
+		if (fs.readdirSync(fullPath).length === 0) {
+			fs.rmdirSync(fullPath);
+		}
+	}
+}
+
+async function processAssetNow(srcFile) {
+	if (!fs.existsSync(srcFile) || !fs.statSync(srcFile).isFile()) return;
+
+	const rel = path.relative(DIRS.assets, srcFile);
+	const ext = path.extname(srcFile).toLowerCase();
 	const icon = isIconPath(rel);
+	const destFile = getAssetDestPath(srcFile);
+	ensureDir(path.dirname(destFile));
 
 	if (RASTER_EXTS.has(ext)) {
 		try {
-			// 1. Сжатие исходного формата без потери качества
-			const pipeline = sharp(srcFile);
-			if (ext === '.png') {
-				await pipeline
-					.clone()
-					.png({ compressionLevel: 9, effort: 10 })
-					.toFile(destFile);
-			} else {
-				await pipeline
-					.clone()
-					.jpeg({ quality: 100, mozjpeg: true })
-					.toFile(destFile);
-			}
+			const input = fs.readFileSync(srcFile);
 
-			// 2. Конвертация в lossless WebP для всех картинок, кроме иконок
 			if (!icon) {
-				const webpDest = destFile.replace(/\.(png|jpe?g)$/i, '.webp');
-				await pipeline
-					.clone()
-					.webp({ lossless: true })
-					.toFile(webpDest);
-				console.log(`[asset] ${rel} -> compressed + webp`);
+				await writeAtomically(destFile, (tmpFile) =>
+					sharp(input).webp({ lossless: true }).toFile(tmpFile)
+				);
+				console.log(`[asset] ${rel} -> ${path.relative(DIRS.distAssets, destFile)}`);
 			} else {
-				console.log(`[icon] ${rel} -> compressed (no webp)`);
+				await writeAtomically(destFile, (tmpFile) => {
+					if (ext === '.png') {
+						return sharp(input)
+							.png({ compressionLevel: 9, effort: 10 })
+							.toFile(tmpFile);
+					}
+					return sharp(input)
+						.jpeg({ quality: 100, mozjpeg: true })
+						.toFile(tmpFile);
+				});
+				console.log(`[icon] ${rel} -> compressed`);
 			}
 			return;
 		} catch (err) {
@@ -151,6 +187,44 @@ async function processAsset(srcFile) {
 	// SVG, ICO и остальные файлы просто переносим без искажений
 	fs.copyFileSync(srcFile, destFile);
 	console.log(`[asset] ${rel} -> copied`);
+}
+
+function processAsset(srcFile) {
+	const prev = activeAssets.get(srcFile) || Promise.resolve();
+	const next = prev
+		.catch(() => {})
+		.then(() => processAssetNow(srcFile))
+		.finally(() => {
+			if (activeAssets.get(srcFile) === next) {
+				activeAssets.delete(srcFile);
+			}
+		});
+	activeAssets.set(srcFile, next);
+	return next;
+}
+
+async function syncAssets(changedFiles = null) {
+	ensureDir(DIRS.distAssets);
+
+	const srcFiles = walkFiles(DIRS.assets);
+	const expectedDests = new Set(srcFiles.map((file) => getAssetDestPath(file)));
+
+	for (const distFile of walkFiles(DIRS.distAssets)) {
+		if (!expectedDests.has(distFile)) {
+			fs.rmSync(distFile, { force: true });
+			console.log(`[asset removed] ${path.relative(DIRS.distAssets, distFile)}`);
+		}
+	}
+	removeEmptyDirs(DIRS.distAssets);
+
+	const toProcess = srcFiles.filter((srcFile) => {
+		const destFile = getAssetDestPath(srcFile);
+		if (!fs.existsSync(destFile)) return true;
+		if (changedFiles && changedFiles.has(srcFile)) return true;
+		return fs.statSync(srcFile).mtimeMs > fs.statSync(destFile).mtimeMs;
+	});
+
+	await Promise.all(toProcess.map((file) => processAsset(file)));
 }
 
 async function buildAssets() {
@@ -164,12 +238,18 @@ async function buildAssets() {
 function watchDir(dir, onChange) {
 	ensureDir(dir);
 	let timer = null;
+	const changed = new Set();
+
 	fs.watch(dir, { recursive: true }, (_event, filename) => {
-		if (!filename || path.basename(filename).startsWith('.')) return;
+		if (filename && !path.basename(filename).startsWith('.')) {
+			changed.add(path.join(dir, filename));
+		}
 		clearTimeout(timer);
 		timer = setTimeout(() => {
-			onChange(filename);
-		}, 120);
+			const batch = new Set(changed);
+			changed.clear();
+			onChange(batch);
+		}, 150);
 	});
 }
 
@@ -188,14 +268,7 @@ async function run() {
 
 	watchDir(DIRS.scss, () => buildScss());
 	watchDir(DIRS.js, () => buildJs());
-	watchDir(DIRS.assets, (filename) => {
-		const fullPath = path.join(DIRS.assets, filename);
-		if (fs.existsSync(fullPath) && fs.statSync(fullPath).isFile()) {
-			processAsset(fullPath);
-		} else {
-			buildAssets();
-		}
-	});
+	watchDir(DIRS.assets, (changedFiles) => syncAssets(changedFiles));
 }
 
 run();
