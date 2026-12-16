@@ -6,6 +6,7 @@ define( 'DIGITALX_IMAGES', get_template_directory_uri() . '/dist/assets/images/'
 
 require_once get_template_directory() . '/inc/acf-options.php';
 require_once get_template_directory() . '/inc/acf-home.php';
+require_once get_template_directory() . '/inc/contact-handler.php';
 
 function digitalx_scripts() {
 	if ( is_page_template( 'template-home.php' ) ) {

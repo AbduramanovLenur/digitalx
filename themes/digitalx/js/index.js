@@ -2,6 +2,8 @@ import { initLangSwitcher } from './modules/lang-switcher.js';
 import { initMobileMenu } from './modules/mobile-menu.js';
 import { initScrollTop } from './modules/scroll-top.js';
 import { initAccordion } from './modules/accordion.js';
+import { initFileDropzone } from './modules/file-dropzone.js';
+import { initContactSubmit } from './modules/contact-submit.js';
 
 document.addEventListener('DOMContentLoaded', () => {
 	document.body.classList.add('is-loaded');
@@ -32,5 +34,26 @@ document.addEventListener('DOMContentLoaded', () => {
 		panelSelector: '.services__panel',
 		openClass: 'is-open',
 		singleOpen: true,
+	});
+
+	initFileDropzone({
+		dropzoneSelector: '[data-contact-dropzone]',
+		fileInputSelector: '[data-contact-file-input]',
+		fileTitleSelector: '[data-contact-file-title]',
+		fileHintSelector: '[data-contact-file-hint]',
+		fileRemoveSelector: '[data-contact-file-remove]',
+		dragOverClass: 'is-dragover',
+		hasFileClass: 'has-file',
+	});
+
+	initContactSubmit({
+		formSelector: '[data-contact-form]',
+		submitSelector: '[data-contact-submit]',
+		statusSelector: '[data-contact-status]',
+		requiredGroupSelector: '[data-contact-required-group]',
+		fileRemoveSelector: '[data-contact-file-remove]',
+		loadingClass: 'is-loading',
+		successClass: 'is-success',
+		errorClass: 'is-error',
 	});
 });
