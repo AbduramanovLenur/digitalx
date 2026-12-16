@@ -1,0 +1,58 @@
+.manifesto {
+  background-color: var(--background-base);
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    max-width: 1340px;
+    @media (max-width: 480px) {
+      gap: 24px;
+    }
+  }
+
+  &__overline {
+    margin-bottom: 0;
+  }
+
+  &__title {
+    font-size: 64px;
+    line-height: 1.125;
+    font-weight: 500;
+    @media (max-width: 768px) {
+      font-size: 52px;
+    }
+    @media (max-width: 480px) {
+      font-size: 36px;
+    }
+  }
+
+  &__part {
+    &--muted {
+      color: var(--text-muted);
+    }
+
+    &--primary {
+      color: var(--text-primary);
+    }
+
+    &--accent {
+      color: var(--primary-500);
+    }
+  }
+
+  &__caption {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--text-tertiary);
+
+    &::before {
+      content: "";
+      width: 48px;
+      height: 1px;
+      background-color: var(--primary-500);
+      flex-shrink: 0;
+    }
+  }
+}
