@@ -157,7 +157,7 @@ $total_display = str_pad( (string) max( $total_slides, 1 ), 2, '0', STR_PAD_LEFT
 										<h3 class="products__card-title heading-h3"><?php echo esc_html( $post_title ); ?></h3>
 
 										<?php if ( ! empty( $category ) ) : ?>
-											<span class="products__card-tag overline"><?php echo esc_html( $category ); ?></span>
+											<span class="card-tag overline"><?php echo esc_html( $category ); ?></span>
 										<?php endif; ?>
 									</div>
 

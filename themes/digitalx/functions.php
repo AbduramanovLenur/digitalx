@@ -6,6 +6,8 @@ define( 'DIGITALX_IMAGES', get_template_directory_uri() . '/dist/assets/images/'
 
 require_once get_template_directory() . '/inc/acf-options.php';
 require_once get_template_directory() . '/inc/cpt-products.php';
+require_once get_template_directory() . '/inc/cpt-blog.php';
+require_once get_template_directory() . '/inc/blocks.php';
 require_once get_template_directory() . '/inc/acf-home.php';
 require_once get_template_directory() . '/inc/contact-handler.php';
 
@@ -48,6 +50,28 @@ function digitalx_scripts() {
 				$index_js['uri'],
 				array(),
 				$index_js['version'],
+				true
+			);
+		}
+	} elseif ( is_singular( 'dx_blog' ) ) {
+		$blog_css = digitalx_get_dist_asset( 'css', 'single-blog' );
+		if ( $blog_css ) {
+			wp_enqueue_style(
+				'digitalx-single-blog',
+				$blog_css['uri'],
+				array(),
+				$blog_css['version'],
+				'all'
+			);
+		}
+
+		$blog_js = digitalx_get_dist_asset( 'js', 'single-blog' );
+		if ( $blog_js ) {
+			wp_enqueue_script(
+				'digitalx-single-blog',
+				$blog_js['uri'],
+				array(),
+				$blog_js['version'],
 				true
 			);
 		}
