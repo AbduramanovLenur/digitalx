@@ -1,7 +1,9 @@
+import './lib/swiper.js';
 import { initLangSwitcher } from './modules/lang-switcher.js';
 import { initMobileMenu } from './modules/mobile-menu.js';
 import { initScrollTop } from './modules/scroll-top.js';
 import { initAccordion } from './modules/accordion.js';
+import { initSectionSlider } from './modules/section-slider.js';
 import { initFileDropzone } from './modules/file-dropzone.js';
 import { initContactSubmit } from './modules/contact-submit.js';
 import { initProcessScroll } from './modules/process-scroll.js';
@@ -35,6 +37,15 @@ document.addEventListener('DOMContentLoaded', () => {
 		panelSelector: '.services__panel',
 		openClass: 'is-open',
 		singleOpen: true,
+	});
+
+	initSectionSlider({
+		sectionSelector: '[data-section-slider]',
+		containerSelector: '[data-slider-container]',
+		prevSelector: '[data-slider-prev]',
+		nextSelector: '[data-slider-next]',
+		counterSelector: '[data-slider-counter]',
+		spaceBetween: 24,
 	});
 
 	initFileDropzone({

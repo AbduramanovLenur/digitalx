@@ -10,6 +10,7 @@ const ROOT = path.resolve(__dirname, '..');
 
 const DIRS = {
 	scss: path.join(ROOT, 'scss'),
+	scssPages: path.join(ROOT, 'scss', 'pages'),
 	js: path.join(ROOT, 'js'),
 	assets: path.join(ROOT, 'assets'),
 	dist: path.join(ROOT, 'dist'),
@@ -49,24 +50,40 @@ function isIconPath(relPath) {
 }
 
 async function buildScss() {
-	if (!fs.existsSync(DIRS.scss)) return;
-	const files = walkFiles(DIRS.scss).filter(
-		(file) => file.endsWith('.scss') && !path.basename(file).startsWith('_')
-	);
+	if (!fs.existsSync(DIRS.scssPages)) return;
+	const files = fs
+		.readdirSync(DIRS.scssPages, { withFileTypes: true })
+		.filter(
+			(entry) =>
+				entry.isFile() &&
+				entry.name.endsWith('.scss') &&
+				!entry.name.startsWith('_')
+		)
+		.map((entry) => path.join(DIRS.scssPages, entry.name));
+
+	const outExt = isDev ? '.css' : '.min.css';
 
 	for (const file of files) {
-		const rel = path.relative(DIRS.scss, file).replace(/\.scss$/, '.css');
-		const outFile = path.join(DIRS.distCss, rel);
+		const outName = `${path.basename(file, '.scss')}${outExt}`;
+		const outFile = path.join(DIRS.distCss, outName);
 		try {
 			const result = sass.compile(file, {
 				style: isDev ? 'expanded' : 'compressed',
 				sourceMap: false,
 			});
-			ensureDir(path.dirname(outFile));
-			fs.writeFileSync(outFile, result.css);
-			console.log(`[css] ${rel} (${isDev ? 'expanded' : 'compressed'})`);
+			const assetsRel = path
+				.relative(path.dirname(outFile), DIRS.distAssets)
+				.split(path.sep)
+				.join('/');
+			const css = result.css.replace(
+				/(url\(\s*['"]?)(?:@assets\/|(?:\.\.\/)+assets\/)/g,
+				`$1${assetsRel}/`
+			);
+			ensureDir(DIRS.distCss);
+			fs.writeFileSync(outFile, css);
+			console.log(`[css] ${outName} (${isDev ? 'expanded' : 'compressed'})`);
 		} catch (err) {
-			console.error(`[css error] ${rel}:\n${err.message}`);
+			console.error(`[css error] ${outName}:\n${err.message}`);
 			if (!isDev) process.exitCode = 1;
 		}
 	}
@@ -88,18 +105,21 @@ async function buildJs() {
 
 	if (entries.length === 0) return;
 
+	const outExt = isDev ? '.js' : '.min.js';
+
 	try {
 		ensureDir(DIRS.distJs);
 		await esbuild.build({
 			entryPoints: entries,
 			outdir: DIRS.distJs,
+			entryNames: isDev ? '[name]' : '[name].min',
 			bundle: true,
 			minify: !isDev,
 			format: 'iife',
 			target: ['es2020'],
 		});
 		console.log(
-			`[js] ${entries.map((e) => path.basename(e)).join(', ')} (${isDev ? 'unminified' : 'minified'})`
+			`[js] ${entries.map((e) => `${path.basename(e, '.js')}${outExt}`).join(', ')} (${isDev ? 'unminified' : 'minified'})`
 		);
 	} catch (err) {
 		console.error(`[js error]:\n${err.message}`);

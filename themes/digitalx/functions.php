@@ -5,29 +5,49 @@ define( 'DIGITALX_SPRITE', get_template_directory_uri() . '/dist/assets/icons/sp
 define( 'DIGITALX_IMAGES', get_template_directory_uri() . '/dist/assets/images/' );
 
 require_once get_template_directory() . '/inc/acf-options.php';
+require_once get_template_directory() . '/inc/cpt-products.php';
 require_once get_template_directory() . '/inc/acf-home.php';
 require_once get_template_directory() . '/inc/contact-handler.php';
 
+function digitalx_get_dist_asset( string $type, string $name ): ?array {
+	$candidates = array(
+		"/dist/{$type}/{$name}.min.{$type}",
+		"/dist/{$type}/{$name}.{$type}",
+	);
+
+	foreach ( $candidates as $rel_path ) {
+		$abs_path = get_template_directory() . $rel_path;
+		if ( file_exists( $abs_path ) ) {
+			return array(
+				'uri'     => get_template_directory_uri() . $rel_path,
+				'version' => filemtime( $abs_path ),
+			);
+		}
+	}
+
+	return null;
+}
+
 function digitalx_scripts() {
 	if ( is_page_template( 'template-home.php' ) ) {
-		$index_css = get_template_directory() . '/dist/css/pages/index.css';
-		if ( file_exists( $index_css ) ) {
+		$index_css = digitalx_get_dist_asset( 'css', 'index' );
+		if ( $index_css ) {
 			wp_enqueue_style(
 				'digitalx-main',
-				get_template_directory_uri() . '/dist/css/pages/index.css',
+				$index_css['uri'],
 				array(),
-				filemtime( $index_css ),
+				$index_css['version'],
 				'all'
 			);
 		}
 
-		$index_js = get_template_directory() . '/dist/js/index.js';
-		if ( file_exists( $index_js ) ) {
+		$index_js = digitalx_get_dist_asset( 'js', 'index' );
+		if ( $index_js ) {
 			wp_enqueue_script(
 				'digitalx-main',
-				get_template_directory_uri() . '/dist/js/index.js',
+				$index_js['uri'],
 				array(),
-				filemtime( $index_js ),
+				$index_js['version'],
 				true
 			);
 		}

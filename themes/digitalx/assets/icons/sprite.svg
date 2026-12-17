@@ -5,6 +5,12 @@
 	<symbol id="icon-arrow-right" viewBox="0 0 16 16" fill="none">
 		<path d="M3.33301 8H12.6663M12.6663 8L8.66634 4M12.6663 8L8.66634 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
 	</symbol>
+	<symbol id="icon-arrow-left" viewBox="0 0 20 20" fill="none">
+		<path d="M15.8335 10L4.16683 10M9.16683 5L4.16683 10L9.16683 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+	</symbol>
+	<symbol id="icon-arrow-right-lg" viewBox="0 0 20 20" fill="none">
+		<path d="M4.1665 10H15.8332M10.8332 15L15.8332 10L10.8332 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+	</symbol>
 	<symbol id="icon-chevron-down" viewBox="0 0 14 14" fill="none">
 		<path d="M3.5 5.25L7 8.75L10.5 5.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
 	</symbol>
