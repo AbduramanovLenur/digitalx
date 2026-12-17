@@ -3,6 +3,9 @@
 @use "../settings/variables";
 @use "../settings/globals";
 
+// Lib
+@use "../lib/swiper";
+
 // Widgets
 @use "../widgets/header";
 @use "../widgets/footer";
@@ -15,6 +18,7 @@
 @use "../sections/highlights";
 @use "../sections/about";
 @use "../sections/services";
+@use "../sections/products";
 @use "../sections/manifesto";
 @use "../sections/process";
 @use "../sections/contact";
