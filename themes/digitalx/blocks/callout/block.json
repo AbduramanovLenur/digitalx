@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "digitalx/callout",
+	"title": "Акцентная цитата",
+	"description": "Выделенный блок с градиентным фоном и бирюзовым акцентом на жирном тексте.",
+	"category": "digitalx",
+	"icon": "format-quote",
+	"keywords": [ "quote", "callout", "цитата", "акцент", "digitalx" ],
+	"acf": {
+		"mode": "preview",
+		"renderTemplate": "render.php"
+	},
+	"supports": {
+		"align": false,
+		"anchor": true,
+		"jsx": false
+	}
+}

@@ -1,14 +1,4 @@
 <?php
-/**
- * Custom Post Type: Products (Наши продукты)
- * Taxonomy: Product Categories (Категории продуктов)
- * Polylang translatable + ACF fields.
- *
- * Single page is disabled for now (public => false, publicly_queryable => false).
- * When a single page is needed later, switch public/publicly_queryable to true
- * and set rewrite => array( 'slug' => 'products' ).
- */
-
 function digitalx_register_products_cpt(): void {
 	$labels = array(
 		'name'                  => 'Продукты',
@@ -83,78 +73,55 @@ function digitalx_register_products_cpt(): void {
 }
 add_action( 'init', 'digitalx_register_products_cpt' );
 
-/**
- * Enable Polylang translation support for dx_product CPT and dx_product_cat taxonomy.
- */
-add_filter(
-	'pll_get_post_types',
-	function ( array $post_types, bool $is_settings ): array {
-		$post_types['dx_product'] = 'dx_product';
-		return $post_types;
-	},
-	10,
-	2
-);
+function digitalx_pll_products_post_types( array $post_types, bool $is_settings ): array {
+	$post_types['dx_product'] = 'dx_product';
+	return $post_types;
+}
+add_filter( 'pll_get_post_types', 'digitalx_pll_products_post_types', 10, 2 );
 
-add_filter(
-	'pll_get_taxonomies',
-	function ( array $taxonomies, bool $is_settings ): array {
-		$taxonomies['dx_product_cat'] = 'dx_product_cat';
-		return $taxonomies;
-	},
-	10,
-	2
-);
+function digitalx_pll_products_taxonomies( array $taxonomies, bool $is_settings ): array {
+	$taxonomies['dx_product_cat'] = 'dx_product_cat';
+	return $taxonomies;
+}
+add_filter( 'pll_get_taxonomies', 'digitalx_pll_products_taxonomies', 10, 2 );
 
-/**
- * Polylang runs set_current_language() on setup_theme (before theme CPT/taxonomy registration on init).
- * Re-run it on dx_product / dx_product_cat admin screens so the category metabox filters terms by the post's language.
- */
-add_action(
-	'init',
-	function (): void {
-		if ( ! is_admin() || ! function_exists( 'PLL' ) ) {
-			return;
+function digitalx_pll_products_sync_admin_lang(): void {
+	if ( ! is_admin() || ! function_exists( 'PLL' ) ) {
+		return;
+	}
+
+	$pll = PLL();
+	if ( ! is_object( $pll ) || ! method_exists( $pll, 'set_current_language' ) ) {
+		return;
+	}
+
+	$pagenow   = $GLOBALS['pagenow'] ?? '';
+	$post_type = isset( $_GET['post_type'] ) ? sanitize_key( wp_unslash( $_GET['post_type'] ) ) : '';
+	$taxonomy  = isset( $_GET['taxonomy'] ) ? sanitize_key( wp_unslash( $_GET['taxonomy'] ) ) : '';
+	$post_id   = isset( $_GET['post'] ) ? (int) $_GET['post'] : 0;
+
+	$is_product_screen = (
+		( 'post-new.php' === $pagenow && 'dx_product' === $post_type ) ||
+		( 'post.php' === $pagenow && $post_id > 0 && 'dx_product' === get_post_type( $post_id ) ) ||
+		( in_array( $pagenow, array( 'edit-tags.php', 'term.php' ), true ) && 'dx_product_cat' === $taxonomy )
+	);
+
+	if ( $is_product_screen ) {
+		if ( isset( $pll->model->cache ) && method_exists( $pll->model->cache, 'clean' ) ) {
+			$pll->model->cache->clean( 'post_types' );
+			$pll->model->cache->clean( 'taxonomies' );
 		}
+		$pll->set_current_language();
+	}
+}
+add_action( 'init', 'digitalx_pll_products_sync_admin_lang', 20 );
 
-		$pll = PLL();
-		if ( ! is_object( $pll ) || ! method_exists( $pll, 'set_current_language' ) ) {
-			return;
-		}
+function digitalx_register_products_fields(): void {
+	if ( ! function_exists( 'acf_add_local_field_group' ) ) {
+		return;
+	}
 
-		$pagenow   = $GLOBALS['pagenow'] ?? '';
-		$post_type = isset( $_GET['post_type'] ) ? sanitize_key( wp_unslash( $_GET['post_type'] ) ) : '';
-		$taxonomy  = isset( $_GET['taxonomy'] ) ? sanitize_key( wp_unslash( $_GET['taxonomy'] ) ) : '';
-		$post_id   = isset( $_GET['post'] ) ? (int) $_GET['post'] : 0;
-
-		$is_product_screen = (
-			( 'post-new.php' === $pagenow && 'dx_product' === $post_type ) ||
-			( 'post.php' === $pagenow && $post_id > 0 && 'dx_product' === get_post_type( $post_id ) ) ||
-			( in_array( $pagenow, array( 'edit-tags.php', 'term.php' ), true ) && 'dx_product_cat' === $taxonomy )
-		);
-
-		if ( $is_product_screen ) {
-			if ( isset( $pll->model->cache ) && method_exists( $pll->model->cache, 'clean' ) ) {
-				$pll->model->cache->clean( 'post_types' );
-				$pll->model->cache->clean( 'taxonomies' );
-			}
-			$pll->set_current_language();
-		}
-	},
-	20
-);
-
-/**
- * Register ACF fields for dx_product CPT.
- */
-add_action(
-	'acf/init',
-	function (): void {
-		if ( ! function_exists( 'acf_add_local_field_group' ) ) {
-			return;
-		}
-
-		acf_add_local_field_group(
+	acf_add_local_field_group(
 			array(
 				'key'                   => 'group_dx_product',
 				'title'                 => 'Данные продукта',
@@ -253,8 +220,8 @@ add_action(
 				'label_placement'       => 'top',
 				'instruction_placement' => 'label',
 				'hide_on_screen'        => array( 'the_content', 'excerpt', 'discussion', 'comments', 'author' ),
-				'active'                => true,
-			)
-		);
-	}
-);
+			'active'                => true,
+		)
+	);
+}
+add_action( 'acf/init', 'digitalx_register_products_fields' );

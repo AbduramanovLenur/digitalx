@@ -350,3 +350,15 @@ main {
     }
   }
 }
+
+.card-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+  height: 24px;
+  border-radius: 999px;
+  background-color: #30C7DE1A;
+  color: var(--primary-300);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

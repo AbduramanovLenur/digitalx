@@ -35,6 +35,7 @@ export function initSectionSlider({
 			slidesPerView: 'auto',
 			spaceBetween,
 			speed: 550,
+			freeMode: true,
 			grabCursor: true,
 			watchOverflow: true,
 			navigation: {

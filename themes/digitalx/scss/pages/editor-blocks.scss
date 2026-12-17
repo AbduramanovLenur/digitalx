@@ -1,0 +1,10 @@
+@use "../settings/variables";
+@use "../blocks/gutenberg-blocks";
+
+.editor-styles-wrapper {
+  .dx-checklist {
+    padding: 20px 24px;
+    border-radius: 14px;
+    background-color: var(--background-base);
+  }
+}

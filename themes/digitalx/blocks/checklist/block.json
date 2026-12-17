@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "digitalx/checklist",
+	"title": "Список с галочками",
+	"description": "Маркированный список с бирюзовыми галочками в стиле DigitalX.",
+	"category": "digitalx",
+	"icon": "yes-alt",
+	"keywords": [ "list", "checklist", "список", "галочки", "digitalx" ],
+	"acf": {
+		"mode": "preview",
+		"renderTemplate": "render.php"
+	},
+	"supports": {
+		"align": false,
+		"anchor": true,
+		"jsx": false
+	}
+}
