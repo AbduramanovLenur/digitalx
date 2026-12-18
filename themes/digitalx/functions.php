@@ -10,6 +10,7 @@ require_once get_template_directory() . '/inc/cpt-products.php';
 require_once get_template_directory() . '/inc/cpt-blog.php';
 require_once get_template_directory() . '/inc/blocks.php';
 require_once get_template_directory() . '/inc/acf-home.php';
+require_once get_template_directory() . '/inc/acf-about.php';
 require_once get_template_directory() . '/inc/contact-handler.php';
 
 function digitalx_get_dist_asset( string $type, string $name ): ?array {
@@ -89,6 +90,28 @@ function digitalx_scripts() {
 				$blog_js['uri'],
 				array(),
 				$blog_js['version'],
+				true
+			);
+		}
+	} elseif ( is_page_template( 'template-about.php' ) ) {
+		$about_css = digitalx_get_dist_asset( 'css', 'about' );
+		if ( $about_css ) {
+			wp_enqueue_style(
+				'digitalx-about',
+				$about_css['uri'],
+				array(),
+				$about_css['version'],
+				'all'
+			);
+		}
+
+		$about_js = digitalx_get_dist_asset( 'js', 'about' );
+		if ( $about_js ) {
+			wp_enqueue_script(
+				'digitalx-about',
+				$about_js['uri'],
+				array(),
+				$about_js['version'],
 				true
 			);
 		}
