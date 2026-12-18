@@ -17,6 +17,7 @@ function digitalx_register_blocks(): void {
 
 	register_block_type( $blocks_dir . '/checklist' );
 	register_block_type( $blocks_dir . '/callout' );
+	register_block_type( $blocks_dir . '/article-section' );
 }
 add_action( 'init', 'digitalx_register_blocks' );
 
@@ -108,6 +109,74 @@ function digitalx_register_blocks_fields(): void {
 						),
 					),
 				),
+			'active'   => true,
+		)
+	);
+
+	acf_add_local_field_group(
+		array(
+			'key'      => 'group_block_dx_article_section',
+			'title'    => 'Текстовый блок',
+			'fields'   => array(
+				array(
+					'key'         => 'field_block_dx_article_heading',
+					'label'       => 'Заголовок (опционально)',
+					'name'        => 'heading',
+					'type'        => 'text',
+					'placeholder' => 'Например: Начните с проблемы, а не с решения',
+					'wrapper'     => array( 'width' => '75' ),
+				),
+				array(
+					'key'           => 'field_block_dx_article_heading_tag',
+					'label'         => 'Тег',
+					'name'          => 'heading_tag',
+					'type'          => 'select',
+					'choices'       => array(
+						'h2' => 'H2',
+						'h3' => 'H3',
+						'h4' => 'H4',
+					),
+					'default_value' => 'h2',
+					'wrapper'       => array( 'width' => '25' ),
+				),
+				array(
+					'key'          => 'field_block_dx_article_text',
+					'label'        => 'Текст (опционально)',
+					'name'         => 'text',
+					'type'         => 'wysiwyg',
+					'tabs'         => 'visual',
+					'toolbar'      => 'basic',
+					'media_upload' => 0,
+					'delay'        => 0,
+				),
+				array(
+					'key'           => 'field_block_dx_article_image',
+					'label'         => 'Изображение (опционально)',
+					'name'          => 'image',
+					'type'          => 'image',
+					'return_format' => 'id',
+					'preview_size'  => 'medium',
+					'library'       => 'all',
+					'wrapper'       => array( 'width' => '50' ),
+				),
+				array(
+					'key'         => 'field_block_dx_article_image_caption',
+					'label'       => 'Подпись под изображением',
+					'name'        => 'image_caption',
+					'type'        => 'text',
+					'placeholder' => 'Необязательно',
+					'wrapper'     => array( 'width' => '50' ),
+				),
+			),
+			'location' => array(
+				array(
+					array(
+						'param'    => 'block',
+						'operator' => '==',
+						'value'    => 'digitalx/article-section',
+					),
+				),
+			),
 			'active'   => true,
 		)
 	);

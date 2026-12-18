@@ -137,7 +137,7 @@ while ( have_posts() ) :
 				</div>
 			</aside>
 
-			<div class="blog-single__content body-md">
+			<div class="blog-single__content">
 				<?php the_content(); ?>
 			</div>
 		</div>
