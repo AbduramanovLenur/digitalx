@@ -1,48 +1,48 @@
 <?php
-if ( ! function_exists( 'get_field' ) ) {
-	return;
-}
+	if ( ! function_exists( 'get_field' ) ) {
+		return;
+	}
 
-$anchor_id          = ltrim( trim( (string) get_field( 'blog_anchor_id' ) ), '#' );
-$overline           = (string) get_field( 'blog_overline' );
-$title              = (string) get_field( 'blog_title' );
-$title_accent       = (string) get_field( 'blog_title_accent' );
-$default_link_label = trim( (string) get_field( 'blog_default_link_label' ) );
-$selected_ids       = get_field( 'blog_items' );
+	$anchor_id          = ltrim( trim( (string) get_field( 'blog_anchor_id' ) ), '#' );
+	$overline           = (string) get_field( 'blog_overline' );
+	$title              = (string) get_field( 'blog_title' );
+	$title_accent       = (string) get_field( 'blog_title_accent' );
+	$default_link_label = trim( (string) get_field( 'blog_default_link_label' ) );
+	$selected_ids       = get_field( 'blog_items' );
 
-$query_args = array(
-	'post_type'      => 'dx_blog',
-	'post_status'    => 'publish',
-	'posts_per_page' => -1,
-);
-
-if ( ! empty( $selected_ids ) && is_array( $selected_ids ) ) {
-	$selected_ids                 = array_map( 'intval', $selected_ids );
-	$query_args['post__in']       = $selected_ids;
-	$query_args['orderby']        = 'post__in';
-	$query_args['posts_per_page'] = count( $selected_ids );
-} else {
-	$query_args['orderby'] = array(
-		'menu_order' => 'ASC',
-		'date'       => 'DESC',
+	$query_args = array(
+		'post_type'      => 'dx_blog',
+		'post_status'    => 'publish',
+		'posts_per_page' => -1,
 	);
 
-	if ( function_exists( 'pll_current_language' ) ) {
-		$current_lang = pll_current_language();
-		if ( ! empty( $current_lang ) ) {
-			$query_args['lang'] = $current_lang;
+	if ( ! empty( $selected_ids ) && is_array( $selected_ids ) ) {
+		$selected_ids                 = array_map( 'intval', $selected_ids );
+		$query_args['post__in']       = $selected_ids;
+		$query_args['orderby']        = 'post__in';
+		$query_args['posts_per_page'] = count( $selected_ids );
+	} else {
+		$query_args['orderby'] = array(
+			'menu_order' => 'ASC',
+			'date'       => 'DESC',
+		);
+
+		if ( function_exists( 'pll_current_language' ) ) {
+			$current_lang = pll_current_language();
+			if ( ! empty( $current_lang ) ) {
+				$query_args['lang'] = $current_lang;
+			}
 		}
 	}
-}
 
-$blog_query = new WP_Query( $query_args );
+	$blog_query = new WP_Query( $query_args );
 
-if ( ! $blog_query->have_posts() && empty( $title ) && empty( $title_accent ) ) {
-	return;
-}
+	if ( ! $blog_query->have_posts() && empty( $title ) && empty( $title_accent ) ) {
+		return;
+	}
 
-$total_slides  = (int) $blog_query->post_count;
-$total_display = str_pad( (string) max( $total_slides, 1 ), 2, '0', STR_PAD_LEFT );
+	$total_slides  = (int) $blog_query->post_count;
+	$total_display = str_pad( (string) max( $total_slides, 1 ), 2, '0', STR_PAD_LEFT );
 ?>
 
 <section<?php echo ! empty( $anchor_id ) ? ' id="' . esc_attr( $anchor_id ) . '"' : ''; ?> class="blog" data-section-slider>
@@ -143,6 +143,8 @@ $total_display = str_pad( (string) max( $total_slides, 1 ), 2, '0', STR_PAD_LEFT
 											src="<?php echo esc_url( $thumb_url ); ?>"
 											alt="<?php echo esc_attr( ! empty( $thumb_alt ) ? $thumb_alt : $post_title ); ?>"
 											loading="lazy"
+											width="384"
+											height="152"
 										>
 									</div>
 								<?php endif; ?>

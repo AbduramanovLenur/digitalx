@@ -28,9 +28,9 @@
 		$class .= ' ' . $block['className'];
 	}
 
-	$has_text = '' !== trim( wp_strip_all_tags( $text ) );
+	$has_text = ! empty( trim( wp_strip_all_tags( $text ) ) );
 
-	if ( '' === $heading && ! $has_text && '' === $image_url ) {
+	if ( empty( $heading ) && ! $has_text && empty( $image_url ) ) {
 		if ( ! empty( $is_preview ) ) {
 			echo '<div class="dx-block-empty">Текстовый блок — заполните текст, заголовок и/или изображение в панели справа.</div>';
 		}
@@ -52,8 +52,8 @@
 	);
 ?>
 
-<div<?php echo '' !== $id ? ' id="' . esc_attr( $id ) . '"' : ''; ?> class="<?php echo esc_attr( $class ); ?>">
-	<?php if ( '' !== $heading ) : ?>
+<div<?php echo ! empty( $id ) ? ' id="' . esc_attr( $id ) . '"' : ''; ?> class="<?php echo esc_attr( $class ); ?>">
+	<?php if ( ! empty( $heading ) ) : ?>
 		<<?php echo esc_attr( $heading_tag ); ?> class="dx-article-block__title <?php echo esc_attr( $heading_class ); ?>">
 			<?php echo esc_html( $heading ); ?>
 		</<?php echo esc_attr( $heading_tag ); ?>>
@@ -65,16 +65,16 @@
 		</div>
 	<?php endif; ?>
 
-	<?php if ( '' !== $image_url ) : ?>
+	<?php if ( ! empty( $image_url ) ) : ?>
 		<figure class="dx-article-block__media">
 			<img
 				src="<?php echo esc_url( $image_url ); ?>"
-				alt="<?php echo esc_attr( '' !== $image_alt ? $image_alt : $heading ); ?>"
+				alt="<?php echo esc_attr( ! empty( $image_alt ) ? $image_alt : ( ! empty( $image_caption ) ? $image_caption : $heading ) ); ?>"
 				loading="lazy"
 				width="880"
 				height="425"
 			>
-			<?php if ( '' !== $image_caption ) : ?>
+			<?php if ( ! empty( $image_caption ) ) : ?>
 				<figcaption class="dx-article-block__caption caption">
 					<?php echo esc_html( $image_caption ); ?>
 				</figcaption>

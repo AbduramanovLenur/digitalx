@@ -1,37 +1,39 @@
 <?php
-if ( ! function_exists( 'get_field' ) ) {
-	return;
-}
+	if ( ! function_exists( 'get_field' ) ) {
+		return;
+	}
 
-$post_id         = get_the_ID();
-$anchor_id       = trim( (string) get_field( 'hero_anchor_id', $post_id ) );
-$overline        = trim( (string) get_field( 'hero_overline', $post_id ) );
-$title_top       = trim( (string) get_field( 'hero_title_top', $post_id ) );
-$title_accent    = trim( (string) get_field( 'hero_title_accent', $post_id ) );
-$title_bottom    = trim( (string) get_field( 'hero_title_bottom', $post_id ) );
-$text            = trim( (string) get_field( 'hero_text', $post_id ) );
-$primary_label   = trim( (string) get_field( 'hero_primary_label', $post_id ) );
-$primary_url     = trim( (string) get_field( 'hero_primary_url', $post_id ) );
-$secondary_label = trim( (string) get_field( 'hero_secondary_label', $post_id ) );
-$secondary_url   = trim( (string) get_field( 'hero_secondary_url', $post_id ) );
+	$post_id         = get_the_ID();
+	$anchor_id       = trim( (string) get_field( 'hero_anchor_id', $post_id ) );
+	$overline        = trim( (string) get_field( 'hero_overline', $post_id ) );
+	$title_top       = trim( (string) get_field( 'hero_title_top', $post_id ) );
+	$title_accent    = trim( (string) get_field( 'hero_title_accent', $post_id ) );
+	$title_bottom    = trim( (string) get_field( 'hero_title_bottom', $post_id ) );
+	$text            = trim( (string) get_field( 'hero_text', $post_id ) );
+	$primary_label   = trim( (string) get_field( 'hero_primary_label', $post_id ) );
+	$primary_url     = trim( (string) get_field( 'hero_primary_url', $post_id ) );
+	$secondary_label = trim( (string) get_field( 'hero_secondary_label', $post_id ) );
+	$secondary_url   = trim( (string) get_field( 'hero_secondary_url', $post_id ) );
 
-if (
-	empty( $overline ) &&
-	empty( $title_top ) &&
-	empty( $title_accent ) &&
-	empty( $title_bottom ) &&
-	empty( $text ) &&
-	empty( $primary_label ) &&
-	empty( $secondary_label )
-) {
-	return;
-}
+	if (
+		empty( $overline ) &&
+		empty( $title_top ) &&
+		empty( $title_accent ) &&
+		empty( $title_bottom ) &&
+		empty( $text ) &&
+		empty( $primary_label ) &&
+		empty( $secondary_label )
+	) {
+		return;
+	}
 ?>
 <section class="hero"<?php echo ! empty( $anchor_id ) ? ' id="' . esc_attr( $anchor_id ) . '"' : ''; ?>>
 	<div class="hero__bg" aria-hidden="true">
 		<img
 			src="<?php echo esc_url( DIGITALX_IMAGES . 'hero/hero-bg.webp' ); ?>"
 			alt=""
+			width="1920"
+			height="904"
 			loading="eager"
 			fetchpriority="high"
 			decoding="async"

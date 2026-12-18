@@ -12,7 +12,7 @@ if ( is_array( $acf_nav ) ) {
 		$label = (string) ( $row[ 'label_' . $lang ] ?? '' );
 		$url   = (string) ( $row[ 'url_' . $lang ] ?? '' );
 
-		if ( '' === $label ) {
+		if ( empty( $label ) ) {
 			continue;
 		}
 
@@ -53,7 +53,7 @@ if ( function_exists( 'pll_the_languages' ) ) {
 		<?php if ( $logo_url ) : ?>
 			<a
 				class="header__logo"
-				href="<?php echo esc_url( home_url( '/' ) ); ?>"
+				href="<?php echo esc_url( function_exists( 'pll_home_url' ) ? pll_home_url() : home_url( '/' ) ); ?>"
 				aria-label="<?php esc_attr_e( 'DigitalX — На главную', 'digitalx' ); ?>"
 			>
 				<img
@@ -78,7 +78,7 @@ if ( function_exists( 'pll_the_languages' ) ) {
 								class="header__menu-link label-nav"
 								href="<?php echo esc_url( $item['url'] ); ?>"
 							>
-								<?php if ( '' !== $item['index'] ) : ?>
+								<?php if ( ! empty( $item['index'] ) ) : ?>
 									<span class="header__menu-index">
 										<?php echo esc_html( $item['index'] ); ?>
 									</span>
@@ -117,6 +117,7 @@ if ( function_exists( 'pll_the_languages' ) ) {
 								<a
 									class="header__lang-option label-nav<?php echo $item['current'] ? ' is-active' : ''; ?>"
 									href="<?php echo esc_url( $item['url'] ); ?>"
+									hreflang="<?php echo esc_attr( strtolower( $item['code'] ) ); ?>"
 									role="option"
 									aria-selected="<?php echo $item['current'] ? 'true' : 'false'; ?>"
 								>
@@ -128,7 +129,7 @@ if ( function_exists( 'pll_the_languages' ) ) {
 				</div>
 			<?php endif; ?>
 
-			<?php if ( '' !== $cta_text ) : ?>
+			<?php if ( ! empty( $cta_text ) ) : ?>
 				<a class="header__cta label-btn" href="<?php echo esc_url( $cta_url ); ?>">
 					<span><?php echo esc_html( $cta_text ); ?></span>
 					<svg class="header__cta-icon" width="16" height="16" aria-hidden="true">

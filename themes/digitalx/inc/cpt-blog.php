@@ -120,13 +120,13 @@ add_action( 'init', 'digitalx_pll_blog_sync_admin_lang', 20 );
 
 function digitalx_get_blog_read_time( int $post_id ): string {
 	$custom = function_exists( 'get_field' ) ? trim( (string) get_field( 'blog_read_time', $post_id ) ) : '';
-	if ( '' !== $custom ) {
+	if ( ! empty( $custom ) ) {
 		return $custom;
 	}
 
 	$content    = (string) get_post_field( 'post_content', $post_id );
 	$plain_text = trim( wp_strip_all_tags( strip_shortcodes( $content ) ) );
-	if ( '' === $plain_text ) {
+	if ( empty( $plain_text ) ) {
 		return '';
 	}
 

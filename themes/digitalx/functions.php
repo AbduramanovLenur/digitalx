@@ -3,6 +3,7 @@ $sprite_path = get_template_directory() . '/dist/assets/icons/sprite.svg';
 $sprite_ver  = file_exists( $sprite_path ) ? '?v=' . filemtime( $sprite_path ) : '';
 define( 'DIGITALX_SPRITE', get_template_directory_uri() . '/dist/assets/icons/sprite.svg' . $sprite_ver );
 define( 'DIGITALX_IMAGES', get_template_directory_uri() . '/dist/assets/images/' );
+define( 'DIGITALX_FONTS', get_template_directory_uri() . '/dist/assets/fonts/' );
 
 require_once get_template_directory() . '/inc/acf-options.php';
 require_once get_template_directory() . '/inc/cpt-products.php';
@@ -29,6 +30,22 @@ function digitalx_get_dist_asset( string $type, string $name ): ?array {
 
 	return null;
 }
+
+function digitalx_preload_fonts(): void {
+	$fonts = array(
+		'GoogleSans-Regular.woff2',
+		'GoogleSans-Medium.woff2',
+		'GoogleSans-Bold.woff2',
+	);
+
+	foreach ( $fonts as $font ) {
+		printf(
+			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin="anonymous">' . "\n",
+			esc_url( DIGITALX_FONTS . $font )
+		);
+	}
+}
+add_action( 'wp_head', 'digitalx_preload_fonts', 1 );
 
 function digitalx_scripts() {
 	if ( is_page_template( 'template-home.php' ) ) {
