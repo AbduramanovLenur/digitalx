@@ -30,6 +30,18 @@
       object-fit: cover;
       object-position: center;
       transform: scale(1.03);
+
+      @media (max-width: 1024px) {
+        object-position: 70% center;
+      }
+
+      @media (max-width: 768px) {
+        object-position: 78% center;
+      }
+
+      @media (max-width: 480px) {
+        object-position: 82% center;
+      }
     }
   }
 

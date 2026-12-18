@@ -5,9 +5,11 @@ function clamp(value, min, max) {
 export function initProcessScroll({
 	sectionSelector,
 	stickySelector,
+	innerSelector,
 	itemSelector,
 	activeClass,
 	progressVar,
+	overflowVar,
 }) {
 	const sections = document.querySelectorAll(sectionSelector);
 	if (!sections.length) return;
@@ -16,6 +18,7 @@ export function initProcessScroll({
 
 	sections.forEach((section) => {
 		const stickyEl = section.querySelector(stickySelector);
+		const innerEl = innerSelector ? section.querySelector(innerSelector) : null;
 		const items = Array.from(section.querySelectorAll(itemSelector));
 		if (!stickyEl || !items.length) return;
 
@@ -23,6 +26,14 @@ export function initProcessScroll({
 			const parsed = Number.parseFloat(item.dataset.threshold || '');
 			return Number.isFinite(parsed) ? parsed : (index + 1) / items.length;
 		});
+
+		const updateOverflow = () => {
+			if (!innerEl || !overflowVar) return;
+			const stickyTop = Number.parseFloat(getComputedStyle(stickyEl).top) || 0;
+			const availableHeight = window.innerHeight - stickyTop;
+			const overflow = Math.max(0, innerEl.offsetHeight - availableHeight);
+			section.style.setProperty(overflowVar, `${overflow}px`);
+		};
 
 		const render = (progress) => {
 			section.style.setProperty(progressVar, progress.toFixed(4));
@@ -69,11 +80,18 @@ export function initProcessScroll({
 			}
 		};
 
+		const onResize = () => {
+			updateOverflow();
+			onScroll();
+		};
+
+		updateOverflow();
 		target = computeTarget();
 		current = target;
 		render(current);
 
 		window.addEventListener('scroll', onScroll, { passive: true });
-		window.addEventListener('resize', onScroll, { passive: true });
+		window.addEventListener('resize', onResize, { passive: true });
+		window.addEventListener('load', onResize, { once: true });
 	});
 }
