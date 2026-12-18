@@ -73,9 +73,11 @@ document.addEventListener('DOMContentLoaded', () => {
 	initProcessScroll({
 		sectionSelector: '[data-process]',
 		stickySelector: '.process__sticky',
+		innerSelector: '.process__inner',
 		itemSelector: '[data-process-item]',
 		activeClass: 'is-active',
 		progressVar: '--process-progress',
+		overflowVar: '--process-overflow',
 	});
 
 	initScrollReveal({

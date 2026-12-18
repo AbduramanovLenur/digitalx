@@ -12,6 +12,17 @@
     position: sticky;
     top: var(--header-height);
     overflow: hidden;
+
+    @media (max-width: 600px) {
+      height: calc(100svh - var(--header-height));
+    }
+  }
+
+  &__inner {
+    @media (max-width: 600px) {
+      transform: translateY(calc(var(--process-progress) * var(--process-overflow, 0px) * -1));
+      will-change: transform;
+    }
   }
 
   &__head {
