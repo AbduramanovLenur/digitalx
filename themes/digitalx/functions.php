@@ -115,6 +115,28 @@ function digitalx_scripts() {
 				true
 			);
 		}
+	} elseif ( is_page_template( 'template-privacy.php' ) ) {
+		$privacy_css = digitalx_get_dist_asset( 'css', 'privacy' );
+		if ( $privacy_css ) {
+			wp_enqueue_style(
+				'digitalx-privacy',
+				$privacy_css['uri'],
+				array(),
+				$privacy_css['version'],
+				'all'
+			);
+		}
+
+		$privacy_js = digitalx_get_dist_asset( 'js', 'privacy' );
+		if ( $privacy_js ) {
+			wp_enqueue_script(
+				'digitalx-privacy',
+				$privacy_js['uri'],
+				array(),
+				$privacy_js['version'],
+				true
+			);
+		}
 	}
 }
 add_action( 'wp_enqueue_scripts', 'digitalx_scripts' );
