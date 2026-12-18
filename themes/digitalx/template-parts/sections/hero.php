@@ -29,15 +29,18 @@
 ?>
 <section class="hero"<?php echo ! empty( $anchor_id ) ? ' id="' . esc_attr( $anchor_id ) . '"' : ''; ?>>
 	<div class="hero__bg" aria-hidden="true">
-		<img
-			src="<?php echo esc_url( DIGITALX_IMAGES . 'hero/hero-bg.webp' ); ?>"
-			alt=""
-			width="1920"
-			height="904"
-			loading="eager"
-			fetchpriority="high"
-			decoding="async"
+		<video
+			class="hero__video"
+			autoplay
+			muted
+			loop
+			playsinline
+			preload="auto"
+			poster="<?php echo esc_url( DIGITALX_IMAGES . 'hero/hero-bg.webp' ); ?>"
+			disablepictureinpicture
 		>
+			<source src="<?php echo esc_url( DIGITALX_VIDEOS . 'hero/hero-bg.webm' ); ?>" type="video/webm">
+		</video>
 	</div>
 
 	<div class="container hero__inner">

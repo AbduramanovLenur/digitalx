@@ -7,29 +7,29 @@
   background-color: var(--background-base);
   border-bottom: 1px solid var(--border-default);
 
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background-image:
-      linear-gradient(to right, rgba(48, 199, 223, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(48, 199, 223, 0.05) 1px, transparent 1px);
-    background-size: 72px 72px;
-  }
-
   &__bg {
     position: absolute;
     inset: 0;
     z-index: 0;
+    overflow: hidden;
     pointer-events: none;
 
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-color: rgba(9, 13, 16, 0.3);
+    }
+
+    video,
     img {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: calc(100% + clamp(0px, (1440px - 100vw) * 0.6, 800px)) center;
+      object-position: center;
+      transform: scale(1.03);
     }
   }
 
