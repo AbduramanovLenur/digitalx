@@ -1,4 +1,8 @@
 <?php
+if ( ! function_exists( 'get_field' ) ) {
+	return;
+}
+
 while ( have_posts() ) :
 	the_post();
 
@@ -8,8 +12,8 @@ while ( have_posts() ) :
 	$share_label  = trim( (string) digitalx_get_option( 'blog_share_label' ) );
 	$copied_label = trim( (string) digitalx_get_option( 'blog_copied_label' ) );
 
-	$note_code = function_exists( 'get_field' ) ? trim( (string) get_field( 'blog_note_code', $post_id ) ) : '';
-	$excerpt   = function_exists( 'get_field' ) ? trim( (string) get_field( 'blog_excerpt', $post_id ) ) : '';
+	$note_code = trim( (string) get_field( 'blog_note_code', $post_id ) );
+	$excerpt   = trim( (string) get_field( 'blog_excerpt', $post_id ) );
 	$read_time = function_exists( 'digitalx_get_blog_read_time' ) ? digitalx_get_blog_read_time( $post_id ) : '';
 	$post_date = get_the_date( 'd.m.Y', $post_id );
 
