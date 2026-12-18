@@ -7,6 +7,7 @@ import { initSectionSlider } from './modules/section-slider.js';
 import { initFileDropzone } from './modules/file-dropzone.js';
 import { initContactSubmit } from './modules/contact-submit.js';
 import { initProcessScroll } from './modules/process-scroll.js';
+import { initScrollReveal } from './modules/scroll-reveal.js';
 
 document.addEventListener('DOMContentLoaded', () => {
 	document.body.classList.add('is-loaded');
@@ -75,5 +76,26 @@ document.addEventListener('DOMContentLoaded', () => {
 		itemSelector: '[data-process-item]',
 		activeClass: 'is-active',
 		progressVar: '--process-progress',
+	});
+
+	initScrollReveal({
+		groups: [
+			{ selector: '.highlights__card', stagger: 130 },
+			{ selector: '.about .section-head' },
+			{ selector: '.about__card', stagger: 160 },
+			{ selector: '.services .section-head' },
+			{ selector: '.services__item', stagger: 130 },
+			{ selector: '.products .section-head' },
+			{ selector: '.products__slider' },
+			{ selector: '.manifesto__overline, .manifesto__title, .manifesto__caption', stagger: 150 },
+			{ selector: '.process__head' },
+			{ selector: '.blog .section-head' },
+			{ selector: '.blog__slider' },
+			{ selector: '.contact__card' },
+		],
+		revealClass: 'is-reveal',
+		visibleClass: 'is-visible',
+		doneClass: 'is-reveal-done',
+		delayVar: '--reveal-delay',
 	});
 });

@@ -3,6 +3,7 @@ $sprite_path = get_template_directory() . '/dist/assets/icons/sprite.svg';
 $sprite_ver  = file_exists( $sprite_path ) ? '?v=' . filemtime( $sprite_path ) : '';
 define( 'DIGITALX_SPRITE', get_template_directory_uri() . '/dist/assets/icons/sprite.svg' . $sprite_ver );
 define( 'DIGITALX_IMAGES', get_template_directory_uri() . '/dist/assets/images/' );
+define( 'DIGITALX_VIDEOS', get_template_directory_uri() . '/dist/assets/videos/' );
 define( 'DIGITALX_FONTS', get_template_directory_uri() . '/dist/assets/fonts/' );
 
 require_once get_template_directory() . '/inc/acf-options.php';
