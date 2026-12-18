@@ -4,7 +4,9 @@ function clamp(value, min, max) {
 
 export function initProcessScroll({
 	sectionSelector,
-	stickySelector,
+	pinSelector,
+	pinStickySelector,
+	stageStickySelector,
 	innerSelector,
 	itemSelector,
 	activeClass,
@@ -17,10 +19,12 @@ export function initProcessScroll({
 	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	sections.forEach((section) => {
-		const stickyEl = section.querySelector(stickySelector);
+		const pinEl = (pinSelector && section.closest(pinSelector)) || section;
+		const pinStickyEl = pinStickySelector ? pinEl.querySelector(pinStickySelector) : null;
+		const stageStickyEl = stageStickySelector ? section.querySelector(stageStickySelector) : null;
 		const innerEl = innerSelector ? section.querySelector(innerSelector) : null;
 		const items = Array.from(section.querySelectorAll(itemSelector));
-		if (!stickyEl || !items.length) return;
+		if (!pinStickyEl || !items.length) return;
 
 		const thresholds = items.map((item, index) => {
 			const parsed = Number.parseFloat(item.dataset.threshold || '');
@@ -29,9 +33,8 @@ export function initProcessScroll({
 
 		const updateOverflow = () => {
 			if (!innerEl || !overflowVar) return;
-			const stickyTop = Number.parseFloat(getComputedStyle(stickyEl).top) || 0;
-			const availableHeight = window.innerHeight - stickyTop;
-			const overflow = Math.max(0, innerEl.offsetHeight - availableHeight);
+			const visibleHeight = stageStickyEl ? stageStickyEl.clientHeight : window.innerHeight;
+			const overflow = Math.max(0, innerEl.offsetHeight - visibleHeight);
 			section.style.setProperty(overflowVar, `${overflow}px`);
 		};
 
@@ -43,6 +46,43 @@ export function initProcessScroll({
 			});
 		};
 
+		const scrollToPinnedTarget = (target, behavior = 'smooth') => {
+			const stickyTop = Number.parseFloat(getComputedStyle(pinStickyEl).top) || 0;
+			const pinTop = pinEl.getBoundingClientRect().top + window.scrollY;
+			const scrollable = Math.max(0, pinEl.offsetHeight - pinStickyEl.offsetHeight);
+			const targetOffset = target.getBoundingClientRect().top - pinStickyEl.getBoundingClientRect().top;
+			window.scrollTo({
+				top: pinTop + scrollable + targetOffset - stickyTop,
+				behavior,
+			});
+		};
+
+		const findNestedAnchorTarget = (hash) => {
+			if (!hash || hash.length < 2) return null;
+			const id = decodeURIComponent(hash.slice(1));
+			const target = document.getElementById(id);
+			if (!target) return null;
+			if (!pinStickyEl.contains(target) || section.contains(target)) return null;
+			return target;
+		};
+
+		document.addEventListener('click', (event) => {
+			const link = event.target.closest('a[href*="#"]');
+			if (!link) return;
+			let url;
+			try {
+				url = new URL(link.href, window.location.href);
+			} catch {
+				return;
+			}
+			if (url.origin !== window.location.origin || url.pathname !== window.location.pathname) return;
+			const target = findNestedAnchorTarget(url.hash);
+			if (!target) return;
+			event.preventDefault();
+			history.pushState(null, '', url.hash);
+			scrollToPinnedTarget(target, 'smooth');
+		});
+
 		if (reducedMotion) {
 			render(1);
 			return;
@@ -53,11 +93,11 @@ export function initProcessScroll({
 		let rafId = 0;
 
 		const computeTarget = () => {
-			const stickyTop = Number.parseFloat(getComputedStyle(stickyEl).top) || 0;
-			const rect = section.getBoundingClientRect();
-			const scrollable = section.offsetHeight - stickyEl.offsetHeight;
+			const stickyTop = Number.parseFloat(getComputedStyle(pinStickyEl).top) || 0;
+			const rect = pinEl.getBoundingClientRect();
+			const scrollable = pinEl.offsetHeight - pinStickyEl.offsetHeight;
 			if (scrollable <= 0) return 1;
-			return clamp((stickyTop - rect.top) / scrollable, 0, 1);
+			return clamp((stickyTop - rect.top) / (scrollable * 0.92), 0, 1);
 		};
 
 		const tick = () => {
@@ -92,6 +132,16 @@ export function initProcessScroll({
 
 		window.addEventListener('scroll', onScroll, { passive: true });
 		window.addEventListener('resize', onResize, { passive: true });
-		window.addEventListener('load', onResize, { once: true });
+		window.addEventListener(
+			'load',
+			() => {
+				onResize();
+				const hashTarget = findNestedAnchorTarget(window.location.hash);
+				if (hashTarget) {
+					scrollToPinnedTarget(hashTarget, 'auto');
+				}
+			},
+			{ once: true }
+		);
 	});
 }
