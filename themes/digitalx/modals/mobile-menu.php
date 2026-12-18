@@ -9,7 +9,7 @@ if ( is_array( $acf_nav ) ) {
 		$label = (string) ( $row[ 'label_' . $lang ] ?? '' );
 		$url   = (string) ( $row[ 'url_' . $lang ] ?? '' );
 
-		if ( '' === $label ) {
+		if ( empty( $label ) ) {
 			continue;
 		}
 
@@ -50,12 +50,12 @@ if ( is_array( $acf_socials ) ) {
 		$icon_url = $icon_id ? wp_get_attachment_image_url( $icon_id, 'full' ) : '';
 		$url      = (string) ( $row['url'] ?? '' );
 
-		if ( '' === $icon_url || '' === $url ) {
+		if ( empty( $icon_url ) || empty( $url ) ) {
 			continue;
 		}
 
 		$alt = (string) get_post_meta( $icon_id, '_wp_attachment_image_alt', true );
-		if ( '' === $alt ) {
+		if ( empty( $alt ) ) {
 			$alt = (string) get_the_title( $icon_id );
 		}
 
@@ -79,7 +79,7 @@ if ( is_array( $acf_socials ) ) {
 >
 	<div class="mobile-menu__wrap">
 		<div class="container mobile-menu__body">
-			<?php if ( '' !== $menu_title ) : ?>
+			<?php if ( ! empty( $menu_title ) ) : ?>
 				<p class="mobile-menu__title overline"><?php echo esc_html( $menu_title ); ?></p>
 			<?php endif; ?>
 
@@ -115,6 +115,7 @@ if ( is_array( $acf_socials ) ) {
 							<a
 								class="mobile-menu__lang label-nav<?php echo $item['current'] ? ' is-active' : ''; ?>"
 								href="<?php echo esc_url( $item['url'] ); ?>"
+								hreflang="<?php echo esc_attr( strtolower( $item['code'] ) ); ?>"
 							>
 								<?php echo esc_html( $item['code'] ); ?>
 							</a>
@@ -122,7 +123,7 @@ if ( is_array( $acf_socials ) ) {
 					</div>
 				<?php endif; ?>
 
-				<?php if ( '' !== $cta_text ) : ?>
+				<?php if ( ! empty( $cta_text ) ) : ?>
 					<a class="mobile-menu__cta label-btn" href="<?php echo esc_url( $cta_url ); ?>">
 						<span><?php echo esc_html( $cta_text ); ?></span>
 						<svg class="mobile-menu__cta-icon" width="16" height="16" aria-hidden="true">
@@ -156,7 +157,7 @@ if ( is_array( $acf_socials ) ) {
 						</ul>
 					<?php endif; ?>
 
-					<?php if ( '' !== $copyright ) : ?>
+					<?php if ( ! empty( $copyright ) ) : ?>
 						<p class="mobile-menu__copy caption">
 							<?php echo esc_html( $copyright ); ?>
 						</p>

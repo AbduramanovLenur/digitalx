@@ -41,24 +41,24 @@
 	<div class="container blog-related__inner">
 		<div class="section-head blog-related__head">
 			<div class="section-head__left">
-				<?php if ( '' !== $overline ) : ?>
+				<?php if ( ! empty( $overline ) ) : ?>
 					<p class="section-head__overline overline"><?php echo esc_html( $overline ); ?></p>
 				<?php endif; ?>
 
-				<?php if ( '' !== $title || '' !== $title_accent ) : ?>
+				<?php if ( ! empty( $title ) || ! empty( $title_accent ) ) : ?>
 					<h2 class="section-head__title heading-h2">
 						<?php echo esc_html( $title ); ?>
-						<?php if ( '' !== $title_accent ) : ?>
+						<?php if ( ! empty( $title_accent ) ) : ?>
 							<span><?php echo esc_html( $title_accent ); ?></span>
 						<?php endif; ?>
 					</h2>
 				<?php endif; ?>
 			</div>
 
-			<?php if ( '' !== $btn_label ) : ?>
+			<?php if ( ! empty( $btn_label ) ) : ?>
 				<a
 					class="blog-related__all label-btn"
-					href="<?php echo esc_url( '' !== $btn_url ? $btn_url : '#' ); ?>"
+					href="<?php echo esc_url( ! empty( $btn_url ) ? $btn_url : '#' ); ?>"
 				>
 					<span><?php echo esc_html( $btn_label ); ?></span>
 					<svg class="blog-related__all-icon" width="16" height="16" aria-hidden="true">
@@ -79,8 +79,8 @@
 				$excerpt    = trim( (string) get_field( 'blog_excerpt', $post_id ) );
 				$link_label = trim( (string) get_field( 'blog_read_more_label', $post_id ) );
 
-				if ( '' === $link_label ) {
-					$link_label = '' !== $default_link ? $default_link : 'Читать заметку';
+				if ( empty( $link_label ) ) {
+					$link_label = ! empty( $default_link ) ? $default_link : 'Читать заметку';
 				}
 
 				$terms    = get_the_terms( $post_id, 'dx_blog_cat' );
@@ -91,18 +91,20 @@
 				$thumb_alt = $thumb_id ? (string) get_post_meta( $thumb_id, '_wp_attachment_image_alt', true ) : '';
 				?>
 				<article class="blog-related__card">
-					<?php if ( '' !== $thumb_url ) : ?>
+					<?php if ( ! empty( $thumb_url ) ) : ?>
 						<div class="blog-related__card-media">
 							<img
 								src="<?php echo esc_url( $thumb_url ); ?>"
-								alt="<?php echo esc_attr( '' !== $thumb_alt ? $thumb_alt : $post_title ); ?>"
+								alt="<?php echo esc_attr( ! empty( $thumb_alt ) ? $thumb_alt : $post_title ); ?>"
 								loading="lazy"
+								height="200"
+								width="240"
 							>
 						</div>
 					<?php endif; ?>
 
 					<div class="blog-related__card-body">
-						<?php if ( '' !== $category ) : ?>
+						<?php if ( ! empty( $category ) ) : ?>
 							<div class="blog-related__card-top">
 								<span class="card-tag overline"><?php echo esc_html( $category ); ?></span>
 							</div>
@@ -110,7 +112,7 @@
 
 						<h3 class="blog-related__card-title heading-h4"><?php echo esc_html( $post_title ); ?></h3>
 
-						<?php if ( '' !== $excerpt ) : ?>
+						<?php if ( ! empty( $excerpt ) ) : ?>
 							<p class="blog-related__card-desc body-sm"><?php echo esc_html( $excerpt ); ?></p>
 						<?php endif; ?>
 

@@ -7,7 +7,7 @@ if ( ! empty( $block['className'] ) ) {
 	$class .= ' ' . $block['className'];
 }
 
-if ( '' === trim( wp_strip_all_tags( $text ) ) ) {
+if ( empty( trim( wp_strip_all_tags( $text ) ) ) ) {
 	if ( ! empty( $is_preview ) ) {
 		echo '<div class="dx-block-empty">Акцентная цитата — введите текст в панели справа. Выделите слова жирным для бирюзового акцента.</div>';
 	}
@@ -24,7 +24,7 @@ $allowed_html = array(
 );
 ?>
 
-<blockquote<?php echo '' !== $id ? ' id="' . esc_attr( $id ) . '"' : ''; ?> class="<?php echo esc_attr( $class ); ?>">
+<blockquote<?php echo ! empty( $id ) ? ' id="' . esc_attr( $id ) . '"' : ''; ?> class="<?php echo esc_attr( $class ); ?>">
 	<div class="dx-callout__text heading-h3">
 		<?php echo wp_kses( $text, $allowed_html ); ?>
 	</div>

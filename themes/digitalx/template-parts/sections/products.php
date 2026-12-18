@@ -1,48 +1,48 @@
 <?php
-if ( ! function_exists( 'get_field' ) ) {
-	return;
-}
+	if ( ! function_exists( 'get_field' ) ) {
+		return;
+	}
 
-$anchor_id          = ltrim( trim( (string) get_field( 'products_anchor_id' ) ), '#' );
-$overline           = (string) get_field( 'products_overline' );
-$title              = (string) get_field( 'products_title' );
-$title_accent       = (string) get_field( 'products_title_accent' );
-$default_link_label = (string) get_field( 'products_default_link_label' );
-$selected_ids       = get_field( 'products_items' );
+	$anchor_id          = ltrim( trim( (string) get_field( 'products_anchor_id' ) ), '#' );
+	$overline           = (string) get_field( 'products_overline' );
+	$title              = (string) get_field( 'products_title' );
+	$title_accent       = (string) get_field( 'products_title_accent' );
+	$default_link_label = (string) get_field( 'products_default_link_label' );
+	$selected_ids       = get_field( 'products_items' );
 
-$query_args = array(
-	'post_type'      => 'dx_product',
-	'post_status'    => 'publish',
-	'posts_per_page' => -1,
-);
-
-if ( ! empty( $selected_ids ) && is_array( $selected_ids ) ) {
-	$selected_ids                 = array_map( 'intval', $selected_ids );
-	$query_args['post__in']       = $selected_ids;
-	$query_args['orderby']        = 'post__in';
-	$query_args['posts_per_page'] = count( $selected_ids );
-} else {
-	$query_args['orderby'] = array(
-		'menu_order' => 'ASC',
-		'date'       => 'DESC',
+	$query_args = array(
+		'post_type'      => 'dx_product',
+		'post_status'    => 'publish',
+		'posts_per_page' => -1,
 	);
 
-	if ( function_exists( 'pll_current_language' ) ) {
-		$current_lang = pll_current_language();
-		if ( ! empty( $current_lang ) ) {
-			$query_args['lang'] = $current_lang;
+	if ( ! empty( $selected_ids ) && is_array( $selected_ids ) ) {
+		$selected_ids                 = array_map( 'intval', $selected_ids );
+		$query_args['post__in']       = $selected_ids;
+		$query_args['orderby']        = 'post__in';
+		$query_args['posts_per_page'] = count( $selected_ids );
+	} else {
+		$query_args['orderby'] = array(
+			'menu_order' => 'ASC',
+			'date'       => 'DESC',
+		);
+
+		if ( function_exists( 'pll_current_language' ) ) {
+			$current_lang = pll_current_language();
+			if ( ! empty( $current_lang ) ) {
+				$query_args['lang'] = $current_lang;
+			}
 		}
 	}
-}
 
-$products_query = new WP_Query( $query_args );
+	$products_query = new WP_Query( $query_args );
 
-if ( ! $products_query->have_posts() && empty( $title ) && empty( $title_accent ) ) {
-	return;
-}
+	if ( ! $products_query->have_posts() && empty( $title ) && empty( $title_accent ) ) {
+		return;
+	}
 
-$total_slides  = (int) $products_query->post_count;
-$total_display = str_pad( (string) max( $total_slides, 1 ), 2, '0', STR_PAD_LEFT );
+	$total_slides  = (int) $products_query->post_count;
+	$total_display = str_pad( (string) max( $total_slides, 1 ), 2, '0', STR_PAD_LEFT );
 ?>
 
 <section<?php echo ! empty( $anchor_id ) ? ' id="' . esc_attr( $anchor_id ) . '"' : ''; ?> class="products" data-section-slider>

@@ -1,18 +1,18 @@
 <?php
-if ( ! function_exists( 'get_field' ) ) {
-	return;
-}
+	if ( ! function_exists( 'get_field' ) ) {
+		return;
+	}
 
-$anchor_id    = ltrim( trim( (string) get_field( 'services_anchor_id' ) ), '#' );
-$overline     = (string) get_field( 'services_overline' );
-$title        = (string) get_field( 'services_title' );
-$title_accent = (string) get_field( 'services_title_accent' );
-$subtitle     = (string) get_field( 'services_subtitle' );
-$items        = get_field( 'services_items' );
+	$anchor_id    = ltrim( trim( (string) get_field( 'services_anchor_id' ) ), '#' );
+	$overline     = (string) get_field( 'services_overline' );
+	$title        = (string) get_field( 'services_title' );
+	$title_accent = (string) get_field( 'services_title_accent' );
+	$subtitle     = (string) get_field( 'services_subtitle' );
+	$items        = get_field( 'services_items' );
 
-if ( empty( $title ) && empty( $title_accent ) && empty( $items ) ) {
-	return;
-}
+	if ( empty( $title ) && empty( $title_accent ) && empty( $items ) ) {
+		return;
+	}
 ?>
 
 <section<?php echo ! empty( $anchor_id ) ? ' id="' . esc_attr( $anchor_id ) . '"' : ''; ?> class="services">
@@ -130,6 +130,8 @@ if ( empty( $title ) && empty( $title_accent ) && empty( $items ) ) {
 												src="<?php echo esc_url( $image_url ); ?>"
 												alt="<?php echo esc_attr( ! empty( $image_alt ) ? $image_alt : $item_title ); ?>"
 												loading="lazy"
+												width="424"
+												height="240"
 											>
 										</div>
 									<?php endif; ?>

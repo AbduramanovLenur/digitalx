@@ -1,27 +1,27 @@
 <?php
-if ( ! function_exists( 'get_field' ) ) {
-	return;
-}
+	if ( ! function_exists( 'get_field' ) ) {
+		return;
+	}
 
-$post_id   = get_the_ID();
-$anchor_id = ltrim( trim( (string) get_field( 'manifesto_anchor_id', $post_id ) ), '#' );
-$overline  = trim( (string) get_field( 'manifesto_overline', $post_id ) );
-$part_1    = trim( (string) get_field( 'manifesto_part_1', $post_id ) );
-$part_2    = trim( (string) get_field( 'manifesto_part_2', $post_id ) );
-$part_3    = trim( (string) get_field( 'manifesto_part_3', $post_id ) );
-$part_4    = trim( (string) get_field( 'manifesto_part_4', $post_id ) );
-$caption   = trim( (string) get_field( 'manifesto_caption', $post_id ) );
+	$post_id   = get_the_ID();
+	$anchor_id = ltrim( trim( (string) get_field( 'manifesto_anchor_id', $post_id ) ), '#' );
+	$overline  = trim( (string) get_field( 'manifesto_overline', $post_id ) );
+	$part_1    = trim( (string) get_field( 'manifesto_part_1', $post_id ) );
+	$part_2    = trim( (string) get_field( 'manifesto_part_2', $post_id ) );
+	$part_3    = trim( (string) get_field( 'manifesto_part_3', $post_id ) );
+	$part_4    = trim( (string) get_field( 'manifesto_part_4', $post_id ) );
+	$caption   = trim( (string) get_field( 'manifesto_caption', $post_id ) );
 
-if (
-	empty( $overline ) &&
-	empty( $part_1 ) &&
-	empty( $part_2 ) &&
-	empty( $part_3 ) &&
-	empty( $part_4 ) &&
-	empty( $caption )
-) {
-	return;
-}
+	if (
+		empty( $overline ) &&
+		empty( $part_1 ) &&
+		empty( $part_2 ) &&
+		empty( $part_3 ) &&
+		empty( $part_4 ) &&
+		empty( $caption )
+	) {
+		return;
+	}
 ?>
 <section class="manifesto"<?php echo ! empty( $anchor_id ) ? ' id="' . esc_attr( $anchor_id ) . '"' : ''; ?>>
 	<div class="container manifesto__inner section-inner">

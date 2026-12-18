@@ -15,10 +15,10 @@ if ( empty( $items ) || ! is_array( $items ) ) {
 }
 ?>
 
-<ul<?php echo '' !== $id ? ' id="' . esc_attr( $id ) . '"' : ''; ?> class="<?php echo esc_attr( $class ); ?>">
+<ul<?php echo ! empty( $id ) ? ' id="' . esc_attr( $id ) . '"' : ''; ?> class="<?php echo esc_attr( $class ); ?>">
 	<?php foreach ( $items as $row ) : ?>
 		<?php $text = trim( (string) ( $row['text'] ?? '' ) ); ?>
-		<?php if ( '' === $text ) : ?>
+		<?php if ( empty( $text ) ) : ?>
 			<?php continue; ?>
 		<?php endif; ?>
 		<li class="dx-checklist__item">

@@ -1,20 +1,20 @@
 <?php
-if ( ! function_exists( 'get_field' ) ) {
-	return;
-}
+	if ( ! function_exists( 'get_field' ) ) {
+		return;
+	}
 
-$post_id      = get_the_ID();
-$anchor_id    = ltrim( trim( (string) get_field( 'process_anchor_id', $post_id ) ), '#' );
-$overline     = trim( (string) get_field( 'process_overline', $post_id ) );
-$title        = trim( (string) get_field( 'process_title', $post_id ) );
-$title_accent = trim( (string) get_field( 'process_title_accent', $post_id ) );
-$steps        = get_field( 'process_steps', $post_id );
+	$post_id      = get_the_ID();
+	$anchor_id    = ltrim( trim( (string) get_field( 'process_anchor_id', $post_id ) ), '#' );
+	$overline     = trim( (string) get_field( 'process_overline', $post_id ) );
+	$title        = trim( (string) get_field( 'process_title', $post_id ) );
+	$title_accent = trim( (string) get_field( 'process_title_accent', $post_id ) );
+	$steps        = get_field( 'process_steps', $post_id );
 
-if ( empty( $title ) && empty( $title_accent ) && empty( $steps ) ) {
-	return;
-}
+	if ( empty( $title ) && empty( $title_accent ) && empty( $steps ) ) {
+		return;
+	}
 
-$thresholds = array( 0.10, 0.35, 0.60, 0.80 );
+	$thresholds = array( 0.10, 0.35, 0.60, 0.80 );
 ?>
 <section
 	class="process"

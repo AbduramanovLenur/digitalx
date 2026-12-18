@@ -14,12 +14,12 @@ if ( is_array( $acf_socials ) ) {
 		$icon_url = $icon_id ? wp_get_attachment_image_url( $icon_id, 'full' ) : '';
 		$url      = (string) ( $row['url'] ?? '' );
 
-		if ( '' === $icon_url || '' === $url ) {
+		if ( empty( $icon_url ) || empty( $url ) ) {
 			continue;
 		}
 
 		$alt = (string) get_post_meta( $icon_id, '_wp_attachment_image_alt', true );
-		if ( '' === $alt ) {
+		if ( empty( $alt ) ) {
 			$alt = (string) get_the_title( $icon_id );
 		}
 
@@ -44,7 +44,7 @@ if ( is_array( $acf_cols ) ) {
 				$label = (string) ( $link[ 'label_' . $lang ] ?? '' );
 				$url   = (string) ( $link[ 'url_' . $lang ] ?? '' );
 
-				if ( '' === $label ) {
+				if ( empty( $label ) ) {
 					continue;
 				}
 
@@ -56,7 +56,7 @@ if ( is_array( $acf_cols ) ) {
 			}
 		}
 
-		if ( '' === $title && empty( $links ) ) {
+		if ( empty( $title ) && empty( $links ) ) {
 			continue;
 		}
 
@@ -72,7 +72,7 @@ if ( is_array( $acf_cols ) ) {
 	<div class="container footer__inner">
 		<div class="footer__top">
 			<div class="footer__info">
-				<?php if ( '' !== $desc ) : ?>
+				<?php if ( ! empty( $desc ) ) : ?>
 					<p class="footer__desc heading-h5">
 						<?php echo esc_html( $desc ); ?>
 					</p>
@@ -107,7 +107,7 @@ if ( is_array( $acf_cols ) ) {
 				<div class="footer__cols">
 					<?php foreach ( $columns as $col ) : ?>
 						<div class="footer__col">
-							<?php if ( '' !== $col['title'] ) : ?>
+							<?php if ( ! empty( $col['title'] ) ) : ?>
 								<div class="footer__col-title overline">
 									<?php echo esc_html( $col['title'] ); ?>
 								</div>
@@ -141,13 +141,13 @@ if ( is_array( $acf_cols ) ) {
 		</div>
 
 		<div class="footer__bar">
-			<?php if ( '' !== $copyright ) : ?>
+			<?php if ( ! empty( $copyright ) ) : ?>
 				<p class="footer__copy caption">
 					<?php echo esc_html( $copyright ); ?>
 				</p>
 			<?php endif; ?>
 
-			<?php if ( '' !== $top_text ) : ?>
+			<?php if ( ! empty( $top_text ) ) : ?>
 				<button class="footer__top-btn body-sm" type="button" data-scroll-top>
 					<span><?php echo esc_html( $top_text ); ?></span>
 					<svg class="footer__top-icon" width="24" height="24" aria-hidden="true">

@@ -1,59 +1,59 @@
 <?php
-if ( ! function_exists( 'get_field' ) ) {
-	return;
-}
+	if ( ! function_exists( 'get_field' ) ) {
+		return;
+	}
 
-$post_id             = get_the_ID();
-$anchor_id           = ltrim( trim( (string) get_field( 'contact_anchor_id', $post_id ) ), '#' );
-$overline            = trim( (string) get_field( 'contact_overline', $post_id ) );
-$title               = trim( (string) get_field( 'contact_title', $post_id ) );
-$subtitle            = trim( (string) get_field( 'contact_subtitle', $post_id ) );
-$steps_title         = trim( (string) get_field( 'contact_steps_title', $post_id ) );
-$steps               = get_field( 'contact_steps', $post_id );
-$name_label          = trim( (string) get_field( 'contact_name_label', $post_id ) );
-$name_placeholder    = trim( (string) get_field( 'contact_name_placeholder', $post_id ) );
-$name_required       = (bool) get_field( 'contact_name_required', $post_id );
-$company_label       = trim( (string) get_field( 'contact_company_label', $post_id ) );
-$company_placeholder = trim( (string) get_field( 'contact_company_placeholder', $post_id ) );
-$company_required    = (bool) get_field( 'contact_company_required', $post_id );
-$phone_label         = trim( (string) get_field( 'contact_phone_label', $post_id ) );
-$phone_placeholder   = trim( (string) get_field( 'contact_phone_placeholder', $post_id ) );
-$phone_required      = (bool) get_field( 'contact_phone_required', $post_id );
-$email_label         = trim( (string) get_field( 'contact_email_label', $post_id ) );
-$email_placeholder   = trim( (string) get_field( 'contact_email_placeholder', $post_id ) );
-$email_required      = (bool) get_field( 'contact_email_required', $post_id );
-$type_label          = trim( (string) get_field( 'contact_type_label', $post_id ) );
-$type_required       = (bool) get_field( 'contact_type_required', $post_id );
-$project_types       = get_field( 'contact_project_types', $post_id );
-$budget_label        = trim( (string) get_field( 'contact_budget_label', $post_id ) );
-$budget_placeholder  = trim( (string) get_field( 'contact_budget_placeholder', $post_id ) );
-$budget_required     = (bool) get_field( 'contact_budget_required', $post_id );
-$budgets             = get_field( 'contact_budgets', $post_id );
-$message_label       = trim( (string) get_field( 'contact_message_label', $post_id ) );
-$message_placeholder = trim( (string) get_field( 'contact_message_placeholder', $post_id ) );
-$message_required    = (bool) get_field( 'contact_message_required', $post_id );
-$file_title          = trim( (string) get_field( 'contact_file_title', $post_id ) );
-$file_hint           = trim( (string) get_field( 'contact_file_hint', $post_id ) );
-$file_required       = (bool) get_field( 'contact_file_required', $post_id );
-$consent             = trim( (string) get_field( 'contact_consent', $post_id ) );
-$submit_label        = trim( (string) get_field( 'contact_submit_label', $post_id ) );
-$consent_allowed     = array(
-	'a'      => array(
-		'href'   => true,
-		'target' => true,
-		'rel'    => true,
-	),
-	'strong' => array(),
-	'b'      => array(),
-	'em'     => array(),
-	'i'      => array(),
-	'br'     => array(),
-	'span'   => array(),
-);
+	$post_id             = get_the_ID();
+	$anchor_id           = ltrim( trim( (string) get_field( 'contact_anchor_id', $post_id ) ), '#' );
+	$overline            = trim( (string) get_field( 'contact_overline', $post_id ) );
+	$title               = trim( (string) get_field( 'contact_title', $post_id ) );
+	$subtitle            = trim( (string) get_field( 'contact_subtitle', $post_id ) );
+	$steps_title         = trim( (string) get_field( 'contact_steps_title', $post_id ) );
+	$steps               = get_field( 'contact_steps', $post_id );
+	$name_label          = trim( (string) get_field( 'contact_name_label', $post_id ) );
+	$name_placeholder    = trim( (string) get_field( 'contact_name_placeholder', $post_id ) );
+	$name_required       = (bool) get_field( 'contact_name_required', $post_id );
+	$company_label       = trim( (string) get_field( 'contact_company_label', $post_id ) );
+	$company_placeholder = trim( (string) get_field( 'contact_company_placeholder', $post_id ) );
+	$company_required    = (bool) get_field( 'contact_company_required', $post_id );
+	$phone_label         = trim( (string) get_field( 'contact_phone_label', $post_id ) );
+	$phone_placeholder   = trim( (string) get_field( 'contact_phone_placeholder', $post_id ) );
+	$phone_required      = (bool) get_field( 'contact_phone_required', $post_id );
+	$email_label         = trim( (string) get_field( 'contact_email_label', $post_id ) );
+	$email_placeholder   = trim( (string) get_field( 'contact_email_placeholder', $post_id ) );
+	$email_required      = (bool) get_field( 'contact_email_required', $post_id );
+	$type_label          = trim( (string) get_field( 'contact_type_label', $post_id ) );
+	$type_required       = (bool) get_field( 'contact_type_required', $post_id );
+	$project_types       = get_field( 'contact_project_types', $post_id );
+	$budget_label        = trim( (string) get_field( 'contact_budget_label', $post_id ) );
+	$budget_placeholder  = trim( (string) get_field( 'contact_budget_placeholder', $post_id ) );
+	$budget_required     = (bool) get_field( 'contact_budget_required', $post_id );
+	$budgets             = get_field( 'contact_budgets', $post_id );
+	$message_label       = trim( (string) get_field( 'contact_message_label', $post_id ) );
+	$message_placeholder = trim( (string) get_field( 'contact_message_placeholder', $post_id ) );
+	$message_required    = (bool) get_field( 'contact_message_required', $post_id );
+	$file_title          = trim( (string) get_field( 'contact_file_title', $post_id ) );
+	$file_hint           = trim( (string) get_field( 'contact_file_hint', $post_id ) );
+	$file_required       = (bool) get_field( 'contact_file_required', $post_id );
+	$consent             = trim( (string) get_field( 'contact_consent', $post_id ) );
+	$submit_label        = trim( (string) get_field( 'contact_submit_label', $post_id ) );
+	$consent_allowed     = array(
+		'a'      => array(
+			'href'   => true,
+			'target' => true,
+			'rel'    => true,
+		),
+		'strong' => array(),
+		'b'      => array(),
+		'em'     => array(),
+		'i'      => array(),
+		'br'     => array(),
+		'span'   => array(),
+	);
 
-if ( empty( $title ) && empty( $submit_label ) ) {
-	return;
-}
+	if ( empty( $title ) && empty( $submit_label ) ) {
+		return;
+	}
 ?>
 <section class="contact"<?php echo ! empty( $anchor_id ) ? ' id="' . esc_attr( $anchor_id ) . '"' : ''; ?>>
 	<div class="container contact__inner section-inner">

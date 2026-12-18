@@ -1,21 +1,21 @@
 <?php
-if ( ! function_exists( 'get_field' ) ) {
-	return;
-}
+	if ( ! function_exists( 'get_field' ) ) {
+		return;
+	}
 
-$anchor_id    = ltrim( trim( (string) get_field( 'about_anchor_id' ) ), '#' );
-$overline     = (string) get_field( 'about_overline' );
-$title        = (string) get_field( 'about_title' );
-$title_accent = (string) get_field( 'about_title_accent' );
-$subtitle     = (string) get_field( 'about_subtitle' );
-$acf_cards    = get_field( 'about_cards' );
+	$anchor_id    = ltrim( trim( (string) get_field( 'about_anchor_id' ) ), '#' );
+	$overline     = (string) get_field( 'about_overline' );
+	$title        = (string) get_field( 'about_title' );
+	$title_accent = (string) get_field( 'about_title_accent' );
+	$subtitle     = (string) get_field( 'about_subtitle' );
+	$acf_cards    = get_field( 'about_cards' );
 
-if ( '' === $title && '' === $title_accent && empty( $acf_cards ) ) {
-	return;
-}
+	if ( empty( $title ) && empty( $title_accent ) && empty( $acf_cards ) ) {
+		return;
+	}
 ?>
 
-<section<?php echo '' !== $anchor_id ? ' id="' . esc_attr( $anchor_id ) . '"' : ''; ?> class="about">
+<section<?php echo ! empty( $anchor_id ) ? ' id="' . esc_attr( $anchor_id ) . '"' : ''; ?> class="about">
 	<div class="container about__inner section-inner">
 		<div class="section-head">
 			<div class="section-head__left">
@@ -67,26 +67,26 @@ if ( '' === $title && '' === $title_accent && empty( $acf_cards ) ) {
 								</span>
 							<?php endif; ?>
 
-							<?php if ( '' !== $tag ) : ?>
+							<?php if ( ! empty( $tag ) ) : ?>
 								<span class="about__card-tag overline">
 									<?php echo esc_html( $tag ); ?>
 								</span>
 							<?php endif; ?>
 						</div>
 
-						<?php if ( '' !== $card_title ) : ?>
+						<?php if ( ! empty( $card_title ) ) : ?>
 							<h3 class="about__card-title heading-h4">
 								<?php echo esc_html( $card_title ); ?>
 							</h3>
 						<?php endif; ?>
 
-						<?php if ( '' !== $card_text ) : ?>
+						<?php if ( ! empty( $card_text ) ) : ?>
 							<p class="about__card-text body-sm">
 								<?php echo esc_html( $card_text ); ?>
 							</p>
 						<?php endif; ?>
 
-						<?php if ( '' !== $link_label ) : ?>
+						<?php if ( ! empty( $link_label ) ) : ?>
 							<a class="about__card-link label-link" href="<?php echo esc_url( $link_url ); ?>">
 								<span><?php echo esc_html( $link_label ); ?></span>
 								<svg class="about__card-arrow" width="16" height="16" aria-hidden="true">
@@ -98,7 +98,7 @@ if ( '' === $title && '' === $title_accent && empty( $acf_cards ) ) {
 						<img
 							class="about__card-decor"
 							src="<?php echo esc_url( DIGITALX_IMAGES . 'about/target-decor.svg' ); ?>"
-							alt="decor"
+							alt=""
 							width="205"
 							height="165"
 							loading="lazy"

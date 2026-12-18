@@ -1,44 +1,52 @@
 <?php
-if ( ! function_exists( 'get_field' ) ) {
-	return;
-}
+	if ( ! function_exists( 'get_field' ) ) {
+		return;
+	}
 
-while ( have_posts() ) :
-	the_post();
+	while ( have_posts() ) :
+		the_post();
 
-	$post_id      = get_the_ID();
-	$post_title   = get_the_title();
-	$permalink    = get_permalink( $post_id );
-	$share_label  = trim( (string) digitalx_get_option( 'blog_share_label' ) );
-	$copied_label = trim( (string) digitalx_get_option( 'blog_copied_label' ) );
+		$post_id      = get_the_ID();
+		$post_title   = get_the_title();
+		$permalink    = get_permalink( $post_id );
+		$share_label  = trim( (string) digitalx_get_option( 'blog_share_label' ) );
+		$copied_label = trim( (string) digitalx_get_option( 'blog_copied_label' ) );
 
-	$note_code = trim( (string) get_field( 'blog_note_code', $post_id ) );
-	$excerpt   = trim( (string) get_field( 'blog_excerpt', $post_id ) );
-	$read_time = function_exists( 'digitalx_get_blog_read_time' ) ? digitalx_get_blog_read_time( $post_id ) : '';
-	$post_date = get_the_date( 'd.m.Y', $post_id );
+		$note_code = trim( (string) get_field( 'blog_note_code', $post_id ) );
+		$excerpt   = trim( (string) get_field( 'blog_excerpt', $post_id ) );
+		$read_time = function_exists( 'digitalx_get_blog_read_time' ) ? digitalx_get_blog_read_time( $post_id ) : '';
+		$post_date = get_the_date( 'd.m.Y', $post_id );
+		$post_iso  = get_the_date( 'c', $post_id );
 
-	$terms    = get_the_terms( $post_id, 'dx_blog_cat' );
-	$category = ( ! is_wp_error( $terms ) && ! empty( $terms ) ) ? $terms[0]->name : '';
+		$terms    = get_the_terms( $post_id, 'dx_blog_cat' );
+		$category = ( ! is_wp_error( $terms ) && ! empty( $terms ) ) ? $terms[0]->name : '';
 
-	$meta_parts = array_filter(
-		array(
-			$note_code,
-			$post_date,
-			$read_time,
-		)
-	);
+		$meta_items = array();
+		if ( ! empty( $note_code ) ) {
+			$meta_items[] = esc_html( $note_code );
+		}
+		if ( ! empty( $post_date ) ) {
+			$meta_items[] = sprintf(
+				'<time datetime="%s">%s</time>',
+				esc_attr( $post_iso ),
+				esc_html( $post_date )
+			);
+		}
+		if ( ! empty( $read_time ) ) {
+			$meta_items[] = esc_html( $read_time );
+		}
 
-	$thumb_id  = get_post_thumbnail_id( $post_id );
-	$thumb_url = $thumb_id ? wp_get_attachment_image_url( $thumb_id, 'full' ) : '';
-	$thumb_alt = $thumb_id ? (string) get_post_meta( $thumb_id, '_wp_attachment_image_alt', true ) : '';
+		$thumb_id  = get_post_thumbnail_id( $post_id );
+		$thumb_url = $thumb_id ? wp_get_attachment_image_url( $thumb_id, 'full' ) : '';
+		$thumb_alt = $thumb_id ? (string) get_post_meta( $thumb_id, '_wp_attachment_image_alt', true ) : '';
 
-	$encoded_url   = rawurlencode( $permalink );
-	$encoded_title = rawurlencode( $post_title );
-	$share_links   = array(
-		'linkedin' => 'https://www.linkedin.com/sharing/share-offsite/?url=' . $encoded_url,
-		'telegram' => 'https://t.me/share/url?url=' . $encoded_url . '&text=' . $encoded_title,
-		'facebook' => 'https://www.facebook.com/sharer/sharer.php?u=' . $encoded_url,
-	);
+		$encoded_url   = rawurlencode( $permalink );
+		$encoded_title = rawurlencode( $post_title );
+		$share_links   = array(
+			'linkedin' => 'https://www.linkedin.com/sharing/share-offsite/?url=' . $encoded_url,
+			'telegram' => 'https://t.me/share/url?url=' . $encoded_url . '&text=' . $encoded_title,
+			'facebook' => 'https://www.facebook.com/sharer/sharer.php?u=' . $encoded_url,
+		);
 ?>
 
 <article class="blog-single">
@@ -50,15 +58,15 @@ while ( have_posts() ) :
 				}
 			?>
 
-			<?php if ( ! empty( $category ) || ! empty( $meta_parts ) ) : ?>
+			<?php if ( ! empty( $category ) || ! empty( $meta_items ) ) : ?>
 				<div class="blog-single__meta">
 					<?php if ( ! empty( $category ) ) : ?>
 						<span class="card-tag overline"><?php echo esc_html( $category ); ?></span>
 					<?php endif; ?>
 
-					<?php if ( ! empty( $meta_parts ) ) : ?>
+					<?php if ( ! empty( $meta_items ) ) : ?>
 						<span class="blog-single__meta-info caption">
-							<?php echo esc_html( implode( ' · ', $meta_parts ) ); ?>
+							<?php echo wp_kses( implode( ' · ', $meta_items ), array( 'time' => array( 'datetime' => array() ) ) ); ?>
 						</span>
 					<?php endif; ?>
 				</div>
@@ -76,6 +84,10 @@ while ( have_posts() ) :
 				<img
 					src="<?php echo esc_url( $thumb_url ); ?>"
 					alt="<?php echo esc_attr( ! empty( $thumb_alt ) ? $thumb_alt : $post_title ); ?>"
+					width="1440"
+					height="640"
+					fetchpriority="high"
+					decoding="async"
 				>
 			</div>
 		<?php endif; ?>
@@ -83,7 +95,7 @@ while ( have_posts() ) :
 		<div class="blog-single__layout">
 			<aside class="blog-single__aside">
 				<div class="blog-single__share">
-					<?php if ( '' !== $share_label ) : ?>
+					<?php if ( ! empty( $share_label ) ) : ?>
 						<span class="blog-single__share-label overline"><?php echo esc_html( $share_label ); ?></span>
 					<?php endif; ?>
 

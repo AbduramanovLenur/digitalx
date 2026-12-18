@@ -92,7 +92,7 @@ function digitalx_handle_contact_form(): void {
 	}
 
 	$honeypot = isset( $_POST['website'] ) ? trim( (string) wp_unslash( $_POST['website'] ) ) : '';
-	if ( '' !== $honeypot ) {
+	if ( ! empty( $honeypot ) ) {
 		wp_send_json_success( array( 'message' => $success_msg ) );
 	}
 
@@ -146,14 +146,14 @@ function digitalx_handle_contact_form(): void {
 
 	if (
 		! $consent ||
-		( $name_required && '' === $name ) ||
-		( $company_required && '' === $company ) ||
-		( $phone_required && '' === $phone ) ||
-		( $email_required && '' === $email ) ||
-		( '' !== $email && ! is_email( $email ) ) ||
+		( $name_required && empty( $name ) ) ||
+		( $company_required && empty( $company ) ) ||
+		( $phone_required && empty( $phone ) ) ||
+		( $email_required && empty( $email ) ) ||
+		( ! empty( $email ) && ! is_email( $email ) ) ||
 		( $type_required && empty( $project_types ) ) ||
-		( $budget_required && '' === $budget ) ||
-		( $message_required && '' === $comment )
+		( $budget_required && empty( $budget ) ) ||
+		( $message_required && empty( $comment ) )
 	) {
 		wp_send_json_error( array( 'message' => $error_msg ), 400 );
 	}
@@ -242,7 +242,7 @@ function digitalx_handle_contact_form(): void {
 	);
 
 	foreach ( $rows as $label => $value ) {
-		if ( '' === $value ) {
+		if ( empty( $value ) ) {
 			continue;
 		}
 		$body_lines[] = sprintf(
@@ -256,9 +256,9 @@ function digitalx_handle_contact_form(): void {
 	$body         = implode( "\n", $body_lines );
 
 	$headers = array( 'Content-Type: text/html; charset=UTF-8' );
-	if ( '' !== $email && is_email( $email ) ) {
+	if ( ! empty( $email ) && is_email( $email ) ) {
 		$safe_reply_name = preg_replace( '/[\r\n<>"]+/', '', $name );
-		$headers[]       = '' !== $safe_reply_name
+		$headers[]       = ! empty( $safe_reply_name )
 			? sprintf( 'Reply-To: %s <%s>', $safe_reply_name, $email )
 			: sprintf( 'Reply-To: %s', $email );
 	}
