@@ -1,20 +1,32 @@
-.process {
-  --process-progress: 0;
+.process-pin {
   position: relative;
-  min-height: 280vh;
-  background-color: var(--background-base);
 
-  @media (max-width: 1024px) {
-    min-height: 220vh;
+  &:has(.process)::after {
+    content: "";
+    display: block;
+    height: 180vh;
+
+    @media (max-width: 1024px) {
+      height: 140vh;
+    }
   }
 
   &__sticky {
     position: sticky;
     top: var(--header-height);
+  }
+}
+
+.process {
+  --process-progress: 0;
+  position: relative;
+  background-color: var(--background-base);
+
+  &__sticky {
     overflow: hidden;
 
     @media (max-width: 600px) {
-      height: calc(100svh - var(--header-height));
+      max-height: calc(100svh - var(--header-height));
     }
   }
 

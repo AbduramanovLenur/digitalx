@@ -72,7 +72,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
 	initProcessScroll({
 		sectionSelector: '[data-process]',
-		stickySelector: '.process__sticky',
+		pinSelector: '[data-process-pin]',
+		pinStickySelector: '.process-pin__sticky',
+		stageStickySelector: '.process__sticky',
 		innerSelector: '.process__inner',
 		itemSelector: '[data-process-item]',
 		activeClass: 'is-active',
