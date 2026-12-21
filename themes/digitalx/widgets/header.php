@@ -17,7 +17,6 @@ if ( is_array( $acf_nav ) ) {
 		}
 
 		$nav_items[] = array(
-			'index' => sprintf( '[%02d]', count( $nav_items ) + 1 ),
 			'label' => $label,
 			'url'   => $url,
 		);
@@ -78,11 +77,6 @@ if ( function_exists( 'pll_the_languages' ) ) {
 								class="header__menu-link label-nav"
 								href="<?php echo esc_url( $item['url'] ); ?>"
 							>
-								<?php if ( ! empty( $item['index'] ) ) : ?>
-									<span class="header__menu-index">
-										<?php echo esc_html( $item['index'] ); ?>
-									</span>
-								<?php endif; ?>
 								<span class="header__menu-text">
 									<?php echo esc_html( $item['label'] ); ?>
 								</span>

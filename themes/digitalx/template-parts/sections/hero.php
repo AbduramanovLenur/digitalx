@@ -50,7 +50,7 @@
 			<?php endif; ?>
 
 			<?php if ( ! empty( $title_top ) || ! empty( $title_accent ) || ! empty( $title_bottom ) ) : ?>
-				<h1 class="hero__title">
+				<h1 class="hero__title display-h1">
 					<?php if ( ! empty( $title_top ) ) : ?>
 						<span class="hero__title-line"><?php echo esc_html( $title_top ); ?></span>
 					<?php endif; ?>
@@ -64,7 +64,7 @@
 			<?php endif; ?>
 
 			<?php if ( ! empty( $text ) ) : ?>
-				<p class="hero__text body-md"><?php echo esc_html( $text ); ?></p>
+				<p class="hero__text body-lg"><?php echo esc_html( $text ); ?></p>
 			<?php endif; ?>
 
 			<?php if ( ( ! empty( $primary_label ) && ! empty( $primary_url ) ) || ( ! empty( $secondary_label ) && ! empty( $secondary_url ) ) ) : ?>

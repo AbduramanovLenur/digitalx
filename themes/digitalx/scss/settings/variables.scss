@@ -80,15 +80,15 @@
     --lh-h3: 1.33;
   }
 
-  --fz-h4: 22px;
-  --lh-h4: 1.36;
+  --fz-h4: 24px;
+  --lh-h4: 1.33;
   @media (max-width: 480px) {
     --fz-h4: 20px;
     --lh-h4: 1.4;
   }
 
-  --fz-h5: 18px;
-  --lh-h5: 1.44;
+  --fz-h5: 20px;
+  --lh-h5: 1.2;
 
   /* Typography — Body */
   --fz-body-lg: 18px;
@@ -105,20 +105,20 @@
   --lh-body-sm: 1.57;
 
   /* Typography — Caption, Overline & Labels */
-  --fz-caption: 12px;
-  --lh-caption: 1.5;
+  --fz-caption: 14px;
+  --lh-caption: 1.14;
 
-  --fz-overline: 12px;
-  --lh-overline: 1.33;
+  --fz-overline: 14px;
+  --lh-overline: 1.14;
 
   --fz-label-btn: 15px;
   --lh-label-btn: 1.33;
 
-  --fz-label-link: 14px;
-  --lh-label-link: 1.43;
+  --fz-label-link: 16px;
+  --lh-label-link: 1.25;
 
-  --fz-label-nav: 14px;
-  --lh-label-nav: 1.43;
+  --fz-label-nav: 16px;
+  --lh-label-nav: 1.25;
 
   /* Icons */
   --icon-size: 24px;

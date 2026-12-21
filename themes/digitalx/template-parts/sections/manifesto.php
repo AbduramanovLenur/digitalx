@@ -48,7 +48,7 @@
 			<?php endif; ?>
 
 			<?php if ( ! empty( $caption ) ) : ?>
-				<p class="manifesto__caption caption"><?php echo esc_html( $caption ); ?></p>
+				<p class="manifesto__caption body-md"><?php echo esc_html( $caption ); ?></p>
 			<?php endif; ?>
 		</div>
 	</div>

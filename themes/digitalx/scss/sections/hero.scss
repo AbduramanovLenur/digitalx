@@ -78,22 +78,7 @@
   }
 
   &__title {
-    font-size: 56px;
-    line-height: 1.07;
-    font-weight: 500;
     color: var(--text-primary);
-
-    @media (max-width: 768px) {
-      font-size: 52px;
-    }
-
-    @media (max-width: 390px) {
-      font-size: 36px;
-    }
-
-    @media (max-width: 384px) {
-      font-size: 32px;
-    }
 
     &-line {
       display: block;

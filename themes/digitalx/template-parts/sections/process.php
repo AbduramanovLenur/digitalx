@@ -75,7 +75,7 @@
 											<h3 class="process__item-title heading-h5"><?php echo esc_html( $step_title ); ?></h3>
 										<?php endif; ?>
 										<?php if ( ! empty( $step_text ) ) : ?>
-											<p class="process__item-text body-sm"><?php echo esc_html( $step_text ); ?></p>
+											<p class="process__item-text body-md"><?php echo esc_html( $step_text ); ?></p>
 										<?php endif; ?>
 									</div>
 								</div>

@@ -68,7 +68,7 @@
 				<?php endif; ?>
 
 				<?php if ( ! empty( $subtitle ) ) : ?>
-					<p class="contact__subtitle body-md"><?php echo esc_html( $subtitle ); ?></p>
+					<p class="contact__subtitle body-lg"><?php echo esc_html( $subtitle ); ?></p>
 				<?php endif; ?>
 
 				<?php if ( ! empty( $steps_title ) || ( is_array( $steps ) && ! empty( $steps ) ) ) : ?>
@@ -94,7 +94,7 @@
 												<p class="contact__step-title heading-h5"><?php echo esc_html( $step_title ); ?></p>
 											<?php endif; ?>
 											<?php if ( ! empty( $step_text ) ) : ?>
-												<p class="contact__step-text body-sm"><?php echo esc_html( $step_text ); ?></p>
+												<p class="contact__step-text body-md"><?php echo esc_html( $step_text ); ?></p>
 											<?php endif; ?>
 										</div>
 									</li>

@@ -74,10 +74,13 @@
     &-text {
       position: relative;
       z-index: 1;
-      max-width: 360px;
+      max-width: 450px;
       color: var(--text-secondary);
       transition: color 0.35s ease;
       margin-bottom: auto;
+      @media (max-width: 1440px) {
+        max-width: 360px;
+      }
       @media (max-width: 768px) {
         margin-bottom: 48px;
       }

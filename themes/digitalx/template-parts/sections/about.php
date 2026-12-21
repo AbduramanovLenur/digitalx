@@ -81,7 +81,7 @@
 						<?php endif; ?>
 
 						<?php if ( ! empty( $card_text ) ) : ?>
-							<p class="about__card-text body-sm">
+							<p class="about__card-text body-lg">
 								<?php echo esc_html( $card_text ); ?>
 							</p>
 						<?php endif; ?>

@@ -162,7 +162,7 @@
 									</div>
 
 									<?php if ( ! empty( $description ) ) : ?>
-										<p class="products__card-desc body-md"><?php echo esc_html( $description ); ?></p>
+										<p class="products__card-desc body-lg"><?php echo esc_html( $description ); ?></p>
 									<?php endif; ?>
 
 									<?php if ( ! empty( $specs ) && is_array( $specs ) ) : ?>
@@ -174,8 +174,8 @@
 												?>
 												<?php if ( ! empty( $spec_label ) || ! empty( $spec_value ) ) : ?>
 													<div class="products__spec">
-														<dt class="products__spec-label body-sm"><?php echo esc_html( $spec_label ); ?></dt>
-														<dd class="products__spec-value body-sm"><?php echo esc_html( $spec_value ); ?></dd>
+														<dt class="products__spec-label body-md"><?php echo esc_html( $spec_label ); ?></dt>
+														<dd class="products__spec-value body-md"><?php echo esc_html( $spec_value ); ?></dd>
 													</div>
 												<?php endif; ?>
 											<?php endforeach; ?>
