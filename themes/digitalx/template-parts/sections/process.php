@@ -14,7 +14,7 @@
 		return;
 	}
 
-	$thresholds = array( 0.10, 0.35, 0.60, 0.80 );
+	$thresholds = array( 0.09, 0.36, 0.64, 0.91 );
 ?>
 <section
 	class="process"
@@ -47,8 +47,8 @@
 						fill="none"
 						aria-hidden="true"
 					>
-						<path class="process__arc-track" d="M 0 260 Q 620 -20 1200 165" />
-						<path class="process__arc-progress" d="M 0 260 Q 620 -20 1200 165" pathLength="100" />
+						<path class="process__arc-track" d="M 0 230 Q 600 -50 1200 230" />
+						<path class="process__arc-progress" d="M 0 230 Q 600 -50 1200 230" pathLength="100" />
 					</svg>
 
 					<ol class="process__list">
