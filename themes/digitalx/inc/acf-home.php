@@ -302,6 +302,15 @@ function digitalx_register_home_fields(): void {
 							'placeholder' => 'Введите ссылку, например: /about/ или #products',
 							'wrapper'     => array( 'width' => '50' ),
 						),
+						array(
+							'key'           => 'field_about_card_decor',
+							'label'         => 'Декоративная картинка (фон)',
+							'name'          => 'decor',
+							'type'          => 'image',
+							'return_format' => 'id',
+							'preview_size'  => 'thumbnail',
+							'library'       => 'all',
+						),
 					),
 				),
 				array(

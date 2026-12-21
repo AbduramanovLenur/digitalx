@@ -43,7 +43,7 @@
 
   &__stage {
     position: relative;
-    height: 380px;
+    height: 400px;
 
     @media (max-width: 1024px) {
       height: auto;
@@ -124,24 +124,32 @@
     opacity: 0.45;
     transition: opacity 0.35s ease;
 
+    @media (max-width: 1360px) {
+      width: 185px;
+    }
+
+    @media (max-width: 1200px) {
+      width: 160px;
+    }
+
     &--1 {
-      left: 10.3%;
-      top: 209px;
+      left: 8.5%;
+      top: 186px;
     }
 
     &--2 {
-      left: 35.8%;
-      top: 121px;
+      left: 36.17%;
+      top: 101px;
     }
 
     &--3 {
-      left: 60.8%;
-      top: 91px;
+      left: 63.83%;
+      top: 101px;
     }
 
     &--4 {
-      left: 80.5%;
-      top: 110px;
+      left: 91.5%;
+      top: 186px;
     }
 
     &.is-active {
@@ -201,8 +209,8 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-top: 32px;
-    transform: translateX(-16px);
+    margin-top: 52px;
+    transform: translateX(-50%);
 
     @media (max-width: 1024px) {
       margin-top: 0;

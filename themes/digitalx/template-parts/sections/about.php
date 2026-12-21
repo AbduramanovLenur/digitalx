@@ -46,6 +46,8 @@
 					<?php
 						$icon_id    = (int) ( $card['icon'] ?? 0 );
 						$icon_url   = $icon_id ? wp_get_attachment_image_url( $icon_id, 'full' ) : '';
+						$decor_id   = (int) ( $card['decor'] ?? 0 );
+						$decor_url  = $decor_id ? wp_get_attachment_image_url( $decor_id, 'full' ) : '';
 						$tag        = (string) ( $card['tag'] ?? '' );
 						$card_title = (string) ( $card['title'] ?? '' );
 						$card_text  = (string) ( $card['text'] ?? '' );
@@ -81,7 +83,7 @@
 						<?php endif; ?>
 
 						<?php if ( ! empty( $card_text ) ) : ?>
-							<p class="about__card-text body-sm">
+							<p class="about__card-text body-lg">
 								<?php echo esc_html( $card_text ); ?>
 							</p>
 						<?php endif; ?>
@@ -95,15 +97,16 @@
 							</a>
 						<?php endif; ?>
 
-						<img
-							class="about__card-decor"
-							src="<?php echo esc_url( DIGITALX_IMAGES . 'about/target-decor.svg' ); ?>"
-							alt=""
-							width="205"
-							height="165"
-							loading="lazy"
-							aria-hidden="true"
-						>
+						<?php if ( ! empty( $decor_url ) ) : ?>
+							<img
+								class="about__card-decor"
+								src="<?php echo esc_url( $decor_url ); ?>"
+								alt=""
+								width="200"
+								loading="lazy"
+								aria-hidden="true"
+							>
+						<?php endif; ?>
 					</article>
 				<?php endforeach; ?>
 			</div>

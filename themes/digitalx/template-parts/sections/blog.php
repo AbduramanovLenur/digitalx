@@ -153,7 +153,7 @@
 									<h3 class="blog__card-title heading-h4"><?php echo esc_html( $post_title ); ?></h3>
 
 									<?php if ( ! empty( $excerpt ) ) : ?>
-										<p class="blog__card-desc body-sm"><?php echo esc_html( $excerpt ); ?></p>
+										<p class="blog__card-desc body-md"><?php echo esc_html( $excerpt ); ?></p>
 									<?php endif; ?>
 
 									<div class="blog__card-footer">

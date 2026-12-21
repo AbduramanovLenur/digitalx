@@ -74,10 +74,13 @@
     &-text {
       position: relative;
       z-index: 1;
-      max-width: 360px;
+      max-width: 450px;
       color: var(--text-secondary);
       transition: color 0.35s ease;
       margin-bottom: auto;
+      @media (max-width: 1440px) {
+        max-width: 360px;
+      }
       @media (max-width: 768px) {
         margin-bottom: 48px;
       }
@@ -114,8 +117,8 @@
       z-index: 0;
       right: 32px;
       bottom: 32px;
-      width: 205px;
-      height: 165px;
+      width: 200px;
+      height: auto;
       pointer-events: none;
       opacity: 0;
       transform: translate(16px, 16px) scale(0.95);
@@ -123,20 +126,23 @@
 
       @media (max-width: 1024px) {
         width: 120px;
-        height: 100px;
       }
 
       @media (max-width: 768px) {
-        bottom: 23px;
-        width: 205px;
-        height: 165px;
+        bottom: 24px;
+        width: 180px;
       }
 
       @media (max-width: 600px) {
-        width: 102px;
-        height: 82px;
-        right: 15px;
-        bottom: 15px;
+        width: 104px;
+        right: 16px;
+        bottom: 16px;
+      }
+
+      @media (max-width: 480px) {
+        width: 88px;
+        right: 14px;
+        bottom: 14px;
       }
 
       @media (hover: none) {
