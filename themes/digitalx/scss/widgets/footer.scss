@@ -1,0 +1,227 @@
+.footer {
+  background-color: var(--background-base);
+  border-top: 1px solid var(--border-default);
+  overflow: hidden;
+
+  &__inner {
+    padding-top: 80px;
+    @media (max-width: 768px) {
+      padding-top: 72px;
+    }
+    @media (max-width: 390px) {
+      padding-top: 56px;
+    }
+  }
+
+  &__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 48px;
+    padding-bottom: 48px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-default);
+    @media (max-width: 1024px) {
+      flex-direction: column;
+      gap: 32px;
+    }
+    @media (max-width: 768px) {
+      gap: 40px;
+    }
+    @media (max-width: 390px) {
+      gap: 32px;
+      padding-bottom: 32px;
+    }
+  }
+
+  &__info {
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    @media (max-width: 1024px) {
+      max-width: 100%;
+    }
+  }
+
+  &__desc {
+    color: var(--text-primary);
+  }
+
+  &__socials {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  &__social {
+    display: flex;
+    &-link {
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+
+      img {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          opacity: 0.8;
+          transform: translateY(-2px);
+        }
+      }
+    }
+  }
+
+  &__cols {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 48px;
+    @media (max-width: 1350px) {
+      gap: 32px;
+    }
+    @media (max-width: 1024px) {
+      width: 80%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    @media (max-width: 768px) {
+      width: 100%;
+      gap: 40px;
+    }
+    @media (max-width: 640px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @media (max-width: 390px) {
+      grid-template-columns: repeat(1, 1fr);
+      gap: 32px;
+    }
+  }
+
+  &__col {
+    flex: 0 1 225px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    @media (max-width: 1350px) {
+      flex: 0 1 160px;
+    }
+
+    @media (max-width: 1024px) {
+      flex: 1 1 100%;
+    }
+
+    @media (max-width: 768px) {
+      gap: 14px;
+    }
+
+    &-title {
+      color: var(--text-muted);
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  &__link {
+    align-items: flex-end;
+    gap: 4px;
+    color: var(--text-secondary);
+    transition: color 0.25s ease;
+
+    &-icon {
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--text-primary);
+
+        .footer {
+          &__link {
+            &-icon {
+              color: var(--primary-400);
+              transform: translate(2px, -2px);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 48px;
+    @media (max-width: 390px) {
+      margin-bottom: 32px;
+    }
+  }
+
+  &__copy {
+    color: var(--text-muted);
+  }
+
+  &__top-btn {
+    align-items: center;
+    gap: 8px;
+    color: var(--text-tertiary);
+    transition: color 0.25s ease;
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--text-primary);
+
+        .footer {
+          &__top-icon {
+            transform: translateY(-2px);
+          }
+        }
+      }
+    }
+  }
+
+  &__top-icon {
+    color: var(--primary-500);
+    transition: transform 0.25s ease;
+  }
+
+  &__brand {
+    font-size: clamp(70px, 26vw, 400px);
+    font-weight: var(--fw-bold);
+    line-height: 0.88;
+    letter-spacing: -0.05em;
+    padding-top: 0.06em;
+    margin-bottom: -0.14em;
+    text-align: center;
+    white-space: nowrap;
+    user-select: none;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(48, 199, 223, 0.55) 0%,
+      rgba(9, 13, 16, 0) 77%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    @media (max-width: 390px) {
+      font-weight: var(--fw-medium);
+    }
+  }
+}

@@ -1,0 +1,13 @@
+@import "../../../../node_modules/foundation-sites/scss/foundation";
+@import '../../../../assets/sass/settings';
+
+.dup-styles {
+    @import "incremental_page";
+    @import "snapshots_table";
+    @import "template_filters";
+    @import "reset_chain_modal";
+    @import "change_details_modal";
+    @import "sell_up_video_modal";
+}
+
+@import "dry_run_modal";

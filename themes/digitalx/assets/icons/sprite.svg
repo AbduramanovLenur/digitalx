@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+	<symbol id="icon-arrow-up-right" viewBox="0 0 16 16" fill="none">
+		<path d="M4.66699 11.3334L11.3337 4.66675M11.3337 10.6667V4.66675H5.33366" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+	</symbol>
+	<symbol id="icon-arrow-right" viewBox="0 0 16 16" fill="none">
+		<path d="M3.33301 8H12.6663M12.6663 8L8.66634 4M12.6663 8L8.66634 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+	</symbol>
+	<symbol id="icon-arrow-left" viewBox="0 0 20 20" fill="none">
+		<path d="M15.8335 10L4.16683 10M9.16683 5L4.16683 10L9.16683 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+	</symbol>
+	<symbol id="icon-arrow-right-lg" viewBox="0 0 20 20" fill="none">
+		<path d="M4.1665 10H15.8332M10.8332 15L15.8332 10L10.8332 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+	</symbol>
+	<symbol id="icon-chevron-down" viewBox="0 0 14 14" fill="none">
+		<path d="M3.5 5.25L7 8.75L10.5 5.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+	</symbol>
+	<symbol id="icon-chevron-up" viewBox="0 0 24 24" fill="none">
+		<path d="M19.0003 16.0003C18.7443 16.0003 18.4882 15.9023 18.2933 15.7073L12.0003 9.41434L5.70731 15.7073C5.31631 16.0983 4.68425 16.0983 4.29325 15.7073C3.90225 15.3163 3.90225 14.6842 4.29325 14.2933L11.2933 7.29325C11.6842 6.90225 12.3163 6.90225 12.7073 7.29325L19.7073 14.2933C20.0983 14.6842 20.0983 15.3163 19.7073 15.7073C19.5123 15.9023 19.2563 16.0003 19.0003 16.0003Z" fill="currentColor" />
+	</symbol>
+	<symbol id="icon-check" viewBox="0 0 18 18" fill="none">
+		<path d="M3.75 9.375L7.125 12.75L14.25 5.625" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+	</symbol>
+	<symbol id="icon-paperclip" viewBox="0 0 20 20" fill="none">
+		<path d="M16.6666 9.58314L9.99992 16.2498C9.19754 16.8516 8.20501 17.1438 7.20455 17.0727C6.2041 17.0016 5.26286 16.572 4.55365 15.8628C3.84443 15.1535 3.41484 14.2123 3.34374 13.2118C3.27264 12.2114 3.5648 11.2189 4.16659 10.4165L11.2499 3.33314C11.7693 2.81376 12.4737 2.52197 13.2083 2.52197C13.9428 2.52197 14.6472 2.81376 15.1666 3.33314C15.686 3.85252 15.9778 4.55696 15.9778 5.29147C15.9778 6.02599 15.686 6.73043 15.1666 7.24981L8.08326 14.3331C7.8132 14.5731 7.46164 14.7009 7.1005 14.6903C6.73936 14.6796 6.39592 14.5314 6.14045 14.276C5.88497 14.0205 5.73676 13.677 5.72613 13.3159C5.7155 12.9548 5.84325 12.6032 6.08326 12.3331L12.4999 5.83314" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+	</symbol>
+	<symbol id="icon-send" viewBox="0 0 16 16" fill="none">
+		<path d="M14.6667 1.33325L7.33333 8.66659M14.6667 1.33325L10 14.6666L7.33333 8.66659M14.6667 1.33325L1.33333 5.99992L7.33333 8.66659" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+	</symbol>
+	<symbol id="icon-close" viewBox="0 0 16 16" fill="none">
+		<path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+	</symbol>
+	<symbol id="icon-linkedin" viewBox="0 0 20 20" fill="none">
+		<path d="M5.5 7.5V15.5M5.5 4.5V4.51M9.5 15.5V10.5C9.5 9.11929 10.6193 8 12 8C13.3807 8 14.5 9.11929 14.5 10.5V15.5M9.5 7.5V15.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+	</symbol>
+	<symbol id="icon-instagram" viewBox="0 0 20 20" fill="none">
+		<rect x="2.75" y="2.75" width="14.5" height="14.5" rx="4" stroke="currentColor" stroke-width="1.75" />
+		<circle cx="10" cy="10" r="3.25" stroke="currentColor" stroke-width="1.75" />
+		<circle cx="14.25" cy="5.75" r="0.9" fill="currentColor" />
+	</symbol>
+	<symbol id="icon-telegram" viewBox="0 0 20 20" fill="none">
+		<path d="M17.5 3.33337L9.16667 11.6667M17.5 3.33337L12.0833 17.5L9.16667 11.6667L2.5 8.75004L17.5 3.33337Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+	</symbol>
+	<symbol id="icon-facebook" viewBox="0 0 20 20" fill="none">
+		<path d="M14.1667 2.5H11.6667C10.5616 2.5 9.50179 2.93899 8.72039 3.72039C7.93899 4.50179 7.5 5.5616 7.5 6.66667V9.16667H5V12.5H7.5V17.5H10.8333V12.5H13.3333L14.1667 9.16667H10.8333V6.66667C10.8333 6.44565 10.9211 6.23369 11.0774 6.07741C11.2337 5.92113 11.4457 5.83333 11.6667 5.83333H14.1667V2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+	</symbol>
+</svg>

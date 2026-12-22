@@ -1,0 +1,13 @@
+{
+    "slug": "IncrementalAddon",
+    "name": "Incremental Backup",
+    "description": "Incremental backups that only archive changes since the last run.",
+    "version": "1.0.0",
+    "author": "Duplicator",
+    "authorURI": "https://duplicator.com/",
+    "addonURI": "",
+    "requiresWP": "",
+    "requiresPHP": "",
+    "requiresDuplcator": "",
+    "requiresAddons": ["ProBase", "DupCloudAddon", "ScheduleAddon"]
+}

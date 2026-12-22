@@ -1,0 +1,250 @@
+.process-pin {
+  position: relative;
+
+  &:has(.process)::after {
+    content: "";
+    display: block;
+    height: 180vh;
+
+    @media (max-width: 1024px) {
+      height: 140vh;
+    }
+  }
+
+  &__sticky {
+    position: sticky;
+    top: var(--header-height);
+  }
+}
+
+.process {
+  --process-progress: 0;
+  position: relative;
+  background-color: var(--background-base);
+
+  &__sticky {
+    overflow: hidden;
+
+    @media (max-width: 600px) {
+      max-height: calc(100svh - var(--header-height));
+    }
+  }
+
+  &__inner {
+    @media (max-width: 600px) {
+      transform: translateY(calc(var(--process-progress) * var(--process-overflow, 0px) * -1));
+      will-change: transform;
+    }
+  }
+
+  &__head {
+    margin-bottom: 40px;
+  }
+
+  &__stage {
+    position: relative;
+    height: 400px;
+
+    @media (max-width: 1024px) {
+      height: auto;
+    }
+  }
+
+  &__arc {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 320px;
+    overflow: visible;
+    pointer-events: none;
+
+    @media (max-width: 1024px) {
+      display: none;
+    }
+
+    &-track {
+      stroke: rgba(48, 199, 223, 0.2);
+      stroke-width: 1.5;
+      vector-effect: non-scaling-stroke;
+    }
+
+    &-progress {
+      stroke: var(--primary-500);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 100 200;
+      stroke-dashoffset: calc(100 - var(--process-progress) * 100);
+      opacity: min(1, calc(var(--process-progress) * 100));
+      filter: drop-shadow(0 0 6px rgba(48, 199, 223, 0.55));
+      will-change: stroke-dashoffset;
+    }
+  }
+
+  &__list {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+
+    @media (max-width: 1024px) {
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      padding-left: 24px;
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        top: 4px;
+        bottom: 4px;
+        left: 0;
+        width: 2px;
+        border-radius: 999px;
+      }
+
+      &::before {
+        background-color: rgba(48, 199, 223, 0.18);
+      }
+
+      &::after {
+        background-color: var(--primary-500);
+        box-shadow: 0 0 10px rgba(48, 199, 223, 0.5);
+        transform-origin: top center;
+        transform: scaleY(var(--process-progress));
+        will-change: transform;
+      }
+    }
+  }
+
+  &__card {
+    position: absolute;
+    width: 220px;
+    opacity: 0.45;
+    transition: opacity 0.35s ease;
+
+    @media (max-width: 1360px) {
+      width: 185px;
+    }
+
+    @media (max-width: 1200px) {
+      width: 160px;
+    }
+
+    &--1 {
+      left: 8.5%;
+      top: 186px;
+    }
+
+    &--2 {
+      left: 36.17%;
+      top: 101px;
+    }
+
+    &--3 {
+      left: 63.83%;
+      top: 101px;
+    }
+
+    &--4 {
+      left: 91.5%;
+      top: 186px;
+    }
+
+    &.is-active {
+      opacity: 1;
+
+      .process__dot {
+        background-color: #30C7DF2E;
+        box-shadow: 0 0 24px rgba(48, 199, 223, 0.35);
+
+        &::after {
+          background-color: var(--primary-500);
+          border-color: var(--primary-400);
+          box-shadow: 0 0 12px rgba(48, 199, 223, 0.85);
+          transform: scale(1.15);
+        }
+      }
+    }
+
+    @media (max-width: 1024px) {
+      position: static;
+      width: auto;
+      left: auto;
+      top: auto;
+    }
+  }
+
+  &__dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: #30C7DF0F;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.35s ease, box-shadow 0.35s ease;
+
+    &::after {
+      content: "";
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--primary-500);
+      background-color: var(--background-surface);
+      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+    }
+
+    @media (max-width: 1024px) {
+      display: none;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 52px;
+    transform: translateX(-50%);
+
+    @media (max-width: 1024px) {
+      margin-top: 0;
+      transform: none;
+    }
+  }
+
+  &__num {
+    display: block;
+    color: var(--primary-300);
+    font-weight: var(--fw-bold);
+  }
+
+  &__item-title {
+    color: var(--text-primary);
+  }
+
+  &__item-text {
+    color: var(--text-tertiary);
+  }
+
+  &__decor {
+    display: none;
+
+    @media (min-width: 601px) and (max-width: 1024px) {
+      display: block;
+      position: absolute;
+      top: 50%;
+      right: calc(var(--grid-padding) * -1);
+      transform: translateY(-50%);
+      width: 248px;
+      height: 410px;
+      pointer-events: none;
+      z-index: 0;
+    }
+  }
+}

@@ -1,0 +1,121 @@
+.dup-styles .dup-inc-dry-run-modal {
+    background: #fff;
+    min-width: 420px;
+    max-width: 560px;
+    border-radius: 4px;
+}
+
+.dup-styles .dup-inc-dry-run-subtitle,
+.dup-styles .dup-inc-dry-run-message {
+    color: #50575e;
+    font-size: 13px;
+}
+
+.dup-styles .dup-inc-dry-run-scroll {
+    max-height: 340px;
+    overflow-y: auto;
+}
+
+.dup-styles .dup-inc-dry-run-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    table-layout: fixed;
+
+    th,
+    td {
+        padding: 10px 8px;
+        vertical-align: middle;
+        text-align: left;
+        border-bottom: 1px solid #f0f0f1;
+    }
+
+    input[type="checkbox"] {
+        margin: 0;
+    }
+
+    thead th {
+        position: sticky;
+        top: 0;
+        background: #fff;
+        border-bottom: 1px solid #c3c4c7;
+        font-weight: 600;
+        color: #1d2327;
+        font-size: 12px;
+    }
+
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    tbody tr:nth-child(even) td {
+        background: #f9f9f9;
+    }
+
+    code {
+        background: none;
+        border: none;
+        padding: 0;
+        font-size: 13px;
+    }
+}
+
+.dup-styles .dup-inc-col-status {
+    width: 115px;
+}
+
+.dup-styles .dup-inc-col-unwatch {
+    width: 40px;
+    text-align: center;
+}
+
+.dup-styles .dup-inc-status-badge {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.dup-styles .dup-inc-status-modified {
+    color: #996800;
+    background: #fcf0c8;
+}
+
+.dup-styles .dup-inc-status-new {
+    color: #00450c;
+    background: #c8f7c5;
+}
+
+.dup-styles .dup-inc-status-dropped {
+    color: #8a1215;
+    background: #f7d0d1;
+}
+
+.dup-styles .dup-inc-dry-run-actions {
+    align-items: center;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #f0f0f1;
+}
+
+.dup-styles .dup-inc-dry-run-hint {
+    color: #787c82;
+    font-size: 11px;
+}
+
+.dup-styles .dup-inc-dry-run-files-note {
+    color: #787c82;
+    font-size: 11px;
+    margin: 12px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f1;
+}
+
+.dup-styles .dup-inc-status-unwatched {
+    color: #50575e;
+    background: #f0f0f1;
+    margin-left: 6px;
+    font-style: italic;
+}

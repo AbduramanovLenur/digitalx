@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "digitalx/article-section",
+	"title": "Текстовый блок",
+	"description": "Универсальный блок статьи: текст, заголовок + текст или заголовок + текст + изображение.",
+	"category": "digitalx",
+	"icon": "text-page",
+	"keywords": [ "text", "article", "heading", "image", "текст", "заголовок", "картинка", "digitalx" ],
+	"acf": {
+		"mode": "preview",
+		"renderTemplate": "render.php"
+	},
+	"supports": {
+		"align": false,
+		"anchor": true,
+		"jsx": false
+	}
+}

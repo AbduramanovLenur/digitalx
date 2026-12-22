@@ -1,0 +1,802 @@
+$dupli-inc-danger: get-color('red');
+$dupli-inc-panel: scale-color($white, $lightness: -3%);
+$dupli-inc-row-tint: scale-color($white, $lightness: -1%);
+$dupli-inc-primary-tint: scale-color($primary-color, $lightness: 90%);
+$dupli-inc-secondary-tint: scale-color($secondary-color, $lightness: 92%);
+$dupli-inc-secondary-border: scale-color($secondary-color, $lightness: 70%);
+$dupli-inc-danger-tint: scale-color($dupli-inc-danger, $lightness: 85%);
+$dupli-inc-danger-border: scale-color($dupli-inc-danger, $lightness: 62%);
+
+$dupli-inc-control-height: 30px;
+
+$dupli-inc-gap: rem-calc(20);
+$dupli-inc-card-padding: rem-calc(20);
+$dupli-inc-side-col: 340px;
+
+.dupli-inc-page {
+    padding: rem-calc(16) 0 rem-calc(40);
+}
+
+.dupli-inc-card {
+    background: $white;
+    border: 1px solid $light-gray;
+    border-radius: $global-radius;
+}
+
+.dupli-inc-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: rem-calc(12) $dupli-inc-gap;
+    flex-wrap: wrap;
+    padding: rem-calc(14) $dupli-inc-card-padding;
+    border-bottom: 1px solid $light-gray;
+
+    &.dupli-inc-card-head-stacked {
+        display: block;
+    }
+
+    &.dupli-inc-card-head-compact {
+        align-items: center;
+        justify-content: flex-start;
+        gap: rem-calc(14);
+    }
+}
+
+.dupli-inc-card-head-meta {
+    font-size: $small-font-size;
+    color: $dark-gray;
+}
+
+.dupli-inc-card-title-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: rem-calc(10);
+    flex-wrap: wrap;
+}
+
+.dupli-inc-card-title {
+    font-size: rem-calc(18);
+    font-weight: 600;
+    color: $black;
+    margin: 0;
+}
+
+.dupli-inc-card-subtitle {
+    margin: rem-calc(4) 0 0;
+    font-size: $small-font-size;
+    color: $dark-gray;
+    max-width: 80ch;
+}
+
+.dupli-inc-card-section {
+    padding: $dupli-inc-card-padding;
+    border-bottom: 1px solid $light-gray;
+
+    &:last-child {
+        border-bottom: 0 none;
+    }
+}
+
+.dupli-inc-card-foot {
+    display: flex;
+    align-items: center;
+    gap: rem-calc(14);
+    padding: rem-calc(16) $dupli-inc-card-padding;
+    border-top: 1px solid $light-gray;
+    background: $dupli-inc-panel;
+}
+
+.dupli-inc-hr {
+    height: 1px;
+    border: 0 none;
+    background: $light-gray;
+    margin: rem-calc(14) 0;
+}
+
+.dupli-inc-badge {
+    display: inline-block;
+    font-size: $xsmall-font-size;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: $primary-color;
+    background: $dupli-inc-primary-tint;
+    border-radius: 999px;
+    padding: rem-calc(4) rem-calc(10);
+}
+
+.dupli-inc-head-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: rem-calc(14);
+    flex-wrap: wrap;
+}
+
+.dupli-inc-status-pill {
+    display: inline-block;
+    font-size: $xsmall-font-size;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: rem-calc(3) rem-calc(10);
+
+    &.dupli-inc-status-pill-active {
+        color: scale-color($success-color, $lightness: -35%);
+        background: scale-color($success-color, $lightness: 88%);
+    }
+
+    &.dupli-inc-status-pill-inactive {
+        color: scale-color($warning-color, $lightness: -45%);
+        background: scale-color($warning-color, $lightness: 85%);
+    }
+}
+
+.dupli-inc-dashboard-link {
+    display: inline-flex;
+    align-items: center;
+    gap: rem-calc(5);
+    font-size: $small-font-size;
+
+    i {
+        font-size: $xsmall-font-size;
+    }
+}
+
+.dupli-inc-connected {
+    display: inline-flex;
+    align-items: center;
+    gap: rem-calc(7);
+    font-size: $small-font-size;
+    color: $body-font-color;
+}
+
+.dupli-inc-tooltip-wrap {
+    display: inline-flex;
+
+    button:disabled {
+        pointer-events: none;
+    }
+}
+
+.dupli-inc-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $success-color;
+    display: inline-block;
+    flex: none;
+}
+
+.dupli-inc-divider {
+    width: 1px;
+    height: rem-calc(20);
+    background: $light-gray;
+}
+
+.dupli-inc-notice-info {
+    margin-top: $dupli-inc-gap;
+    background: $dupli-inc-secondary-tint;
+    border: 1px solid $dupli-inc-secondary-border;
+    border-radius: $global-radius;
+    padding: rem-calc(14) rem-calc(16);
+    font-size: $small-font-size;
+    color: $black;
+}
+
+.dupli-inc-count-pill {
+    white-space: nowrap;
+    font-size: $small-font-size;
+    color: $body-font-color;
+    background: $dupli-inc-panel;
+    border: 1px solid $light-gray;
+    border-radius: 999px;
+    padding: rem-calc(4) rem-calc(12);
+}
+
+.dupli-inc-meter {
+    height: 8px;
+    border-radius: 999px;
+    background: $light-gray;
+    overflow: hidden;
+
+    &.dupli-inc-meter-thin {
+        height: 6px;
+        margin-top: rem-calc(8);
+    }
+}
+
+.dupli-inc-meter-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+
+    &.dupli-inc-meter-fill-success {
+        background: $success-color;
+    }
+
+    &.dupli-inc-meter-fill-warning {
+        background: $warning-color;
+    }
+
+    &.dupli-inc-meter-fill-danger {
+        background: $dupli-inc-danger;
+    }
+
+    &.dupli-inc-meter-fill-accent {
+        background: $primary-color;
+    }
+
+    &.dupli-inc-meter-fill-neutral {
+        background: $medium-gray;
+    }
+
+    &.dupli-inc-meter-full {
+        width: 100%;
+    }
+
+    &.dupli-inc-meter-sixth {
+        width: 17%;
+    }
+}
+
+.dupli-inc-btn-danger {
+    color: $dupli-inc-danger;
+    border-color: $dupli-inc-danger;
+
+    &:hover,
+    &:focus {
+        color: $dupli-inc-danger;
+        border-color: $dupli-inc-danger;
+        background: $dupli-inc-danger-tint;
+    }
+}
+
+.dupli-inc-btn-danger-solid {
+    background: $dupli-inc-danger;
+    border: 1px solid $dupli-inc-danger;
+    color: $white;
+
+    &:hover,
+    &:focus {
+        background: scale-color($dupli-inc-danger, $lightness: -12%);
+        border-color: scale-color($dupli-inc-danger, $lightness: -12%);
+        color: $white;
+    }
+
+    &:disabled,
+    &.disabled {
+        background: $dupli-inc-danger-border;
+        border-color: $dupli-inc-danger-border;
+        color: $white;
+        cursor: not-allowed;
+    }
+}
+
+.dupli-inc-grid {
+    display: grid;
+    gap: $dupli-inc-gap;
+    align-items: stretch;
+    grid-template-columns: minmax(0, 1fr);
+
+    @include breakpoint(large) {
+        grid-template-columns: minmax(0, 1fr) $dupli-inc-side-col;
+    }
+}
+
+.dupli-inc-stats {
+    display: grid;
+    gap: 1px;
+    background: $light-gray;
+    border-bottom: 1px solid $light-gray;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    @include breakpoint(medium) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.dupli-inc-stat {
+    background: $white;
+    padding: rem-calc(16) $dupli-inc-card-padding;
+}
+
+.dupli-inc-stat-label {
+    font-size: rem-calc(12);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: $dark-gray;
+
+    &.dupli-inc-stat-label-accent {
+        color: $primary-color;
+        font-weight: 600;
+    }
+}
+
+.dupli-inc-stat-value {
+    font-size: rem-calc(20);
+    font-weight: 600;
+    color: $black;
+    margin-top: rem-calc(4);
+    line-height: 1.25;
+}
+
+.dupli-inc-stat-sub {
+    font-size: $small-font-size;
+    font-weight: normal;
+    color: $dark-gray;
+}
+
+.dupli-inc-stat-note {
+    font-size: rem-calc(12);
+    color: $dark-gray;
+    margin-top: rem-calc(6);
+    line-height: 1.35;
+
+    &.dupli-inc-stat-note-warning {
+        color: scale-color($warning-color, $lightness: -25%);
+    }
+
+    &.dupli-inc-stat-note-danger {
+        color: $dupli-inc-danger;
+        font-weight: 600;
+    }
+}
+
+.dupli-inc-schedule-form {
+    margin: 0;
+}
+
+.dupli-inc-schedule-row {
+    display: flex;
+    align-items: center;
+    gap: rem-calc(14);
+    flex-wrap: wrap;
+}
+
+.dupli-inc-schedule-text {
+    font-size: rem-calc(15);
+    color: $black;
+    display: flex;
+    align-items: center;
+    gap: rem-calc(8);
+    flex-wrap: wrap;
+    flex: 1 1 auto;
+    min-width: 0;
+
+    label {
+        margin: 0;
+        font-size: inherit;
+        color: inherit;
+    }
+}
+
+.dupli-inc-hours-select {
+    width: auto;
+    min-width: rem-calc(72);
+    height: $dupli-inc-control-height;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.dupli-inc-max-backups-input {
+    width: rem-calc(72);
+    height: $dupli-inc-control-height;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.dupli-inc-schedule-activate {
+    flex: none;
+    margin-left: auto;
+}
+
+.dupli-inc-schedule-meta {
+    display: flex;
+    gap: rem-calc(18);
+    flex-wrap: wrap;
+    margin-top: rem-calc(12);
+    font-size: $small-font-size;
+    color: $dark-gray;
+
+    strong {
+        color: $body-font-color;
+    }
+}
+
+.dupli-inc-snapshots-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem-calc(12) $dupli-inc-gap;
+    flex-wrap: wrap;
+    margin-bottom: rem-calc(10);
+}
+
+.dupli-inc-snapshots-actions {
+    display: flex;
+    gap: rem-calc(10);
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.dupli-inc-snapshot-filter {
+    display: flex;
+    gap: rem-calc(6);
+    align-items: center;
+}
+
+
+.dupli-inc-changes {
+    display: flex;
+    flex-direction: column;
+
+    .dupli-inc-card-section {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+.dupli-inc-changes-title {
+    font-size: rem-calc(15);
+    font-weight: 600;
+    color: $black;
+}
+
+.dupli-inc-changes-checked {
+    font-size: rem-calc(12);
+    color: $dark-gray;
+    margin-top: rem-calc(2);
+}
+
+.dupli-inc-changes-rows {
+    display: grid;
+    gap: rem-calc(14);
+    flex: 1 1 auto;
+
+    align-content: center;
+}
+
+.dupli-inc-changes-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: rem-calc(10);
+}
+
+.dupli-inc-changes-key {
+    font-size: $small-font-size;
+    color: $body-font-color;
+}
+
+.dupli-inc-changes-val {
+    font-size: rem-calc(14);
+    font-weight: 600;
+    color: $black;
+    text-align: right;
+}
+
+.dupli-inc-changes-hint {
+    margin: rem-calc(8) 0 rem-calc(14);
+    font-size: $small-font-size;
+    color: $dark-gray;
+}
+
+.dupli-inc-changes-actions {
+    display: flex;
+    gap: rem-calc(10);
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.dupli-inc-sellup {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: rem-calc(32);
+    align-items: start;
+    padding: rem-calc(24);
+
+    @include breakpoint(large) {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+        gap: rem-calc(40);
+        padding: rem-calc(32);
+    }
+}
+
+.dupli-inc-sellup-title {
+    font-size: rem-calc(26);
+    line-height: 1.25;
+    font-weight: 600;
+    color: $black;
+    margin: rem-calc(14) 0 rem-calc(10);
+    max-width: 22ch;
+}
+
+.dupli-inc-sellup-intro {
+    margin: 0 0 $dupli-inc-gap;
+    color: $body-font-color;
+    max-width: 56ch;
+}
+
+.dupli-inc-sellup-cta {
+    display: flex;
+    align-items: center;
+    gap: rem-calc(14);
+    flex-wrap: wrap;
+}
+
+.dupli-inc-sellup-side {
+    display: grid;
+    gap: $dupli-inc-gap;
+}
+
+.dupli-inc-video-teaser {
+    display: flex;
+    align-items: center;
+    gap: rem-calc(16);
+    box-sizing: border-box;
+    width: 100%;
+    padding: rem-calc(12);
+    border: 1px solid $light-gray;
+    border-radius: $global-radius;
+    background: $white;
+    color: $body-font-color;
+    font: inherit;
+    line-height: $global-lineheight;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 250ms ease-out;
+
+    &:hover,
+    &:focus-visible {
+        border-color: $medium-gray;
+    }
+}
+
+.dupli-inc-video-thumb {
+    position: relative;
+    flex: none;
+    width: 168px;
+    aspect-ratio: 16 / 9;
+    border-radius: $global-radius;
+    background: $black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dupli-inc-video-logo {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 28px;
+    height: 28px;
+    opacity: .35;
+}
+
+.dupli-inc-video-play {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: $primary-color;
+    color: $white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    i {
+        margin-left: 2px;
+    }
+}
+
+.dupli-inc-video-duration {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: rgba($black, .7);
+    color: $white;
+    font-size: $xsmall-font-size;
+}
+
+.dupli-inc-video-text {
+    display: flex;
+    flex-direction: column;
+    gap: rem-calc(2);
+}
+
+.dupli-inc-video-title {
+    font-weight: 600;
+    color: $black;
+}
+
+.dupli-inc-video-desc {
+    font-size: $small-font-size;
+    color: $dark-gray;
+}
+
+.dupli-inc-steps {
+    display: grid;
+    border: 1px solid $light-gray;
+    border-radius: $global-radius;
+    overflow: hidden;
+    margin-bottom: rem-calc(24);
+}
+
+.dupli-inc-step {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: rem-calc(14);
+    padding: rem-calc(16);
+    background: $white;
+
+    &:nth-child(even) {
+        background: $dupli-inc-panel;
+    }
+
+    & + & {
+        border-top: 1px solid $light-gray;
+    }
+}
+
+.dupli-inc-step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: $black;
+    color: $white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: $small-font-size;
+    font-weight: 600;
+}
+
+.dupli-inc-step-title {
+    font-weight: 600;
+    color: $black;
+}
+
+.dupli-inc-step-text {
+    color: $dark-gray;
+    font-size: $small-font-size;
+}
+
+.dupli-inc-compare {
+    border: 1px solid $light-gray;
+    border-radius: $global-radius;
+    overflow: hidden;
+}
+
+.dupli-inc-compare-head {
+    padding: rem-calc(12) rem-calc(16);
+    background: $dupli-inc-panel;
+    border-bottom: 1px solid $light-gray;
+    font-size: $small-font-size;
+    font-weight: 600;
+    color: $black;
+}
+
+.dupli-inc-compare-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    gap: 1px;
+    background: $light-gray;
+}
+
+.dupli-inc-compare-col {
+    background: $white;
+    padding: rem-calc(16);
+}
+
+.dupli-inc-compare-value {
+    font-size: rem-calc(22);
+    font-weight: 600;
+    color: $black;
+    margin-top: rem-calc(8);
+}
+
+.dupli-inc-compare-unit {
+    font-size: $small-font-size;
+    color: $dark-gray;
+    margin: rem-calc(4) 0 rem-calc(10);
+
+    &:last-child {
+        margin-bottom: 0;
+        margin-top: rem-calc(8);
+    }
+}
+
+.dupli-inc-benefits {
+    margin: 0;
+    padding: rem-calc(16);
+    border-top: 1px solid $light-gray;
+    display: grid;
+    gap: rem-calc(10);
+
+    li {
+        display: flex;
+        gap: rem-calc(10);
+        align-items: flex-start;
+        font-size: $small-font-size;
+        margin: 0;
+    }
+}
+
+.dupli-inc-empty {
+    padding: rem-calc(48) rem-calc(32);
+    text-align: center;
+}
+
+.dupli-inc-empty-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: $global-radius;
+    background: $dupli-inc-panel;
+    border: 1px solid $light-gray;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: rem-calc(16);
+    color: $medium-gray;
+    font-size: rem-calc(20);
+}
+
+.dupli-inc-empty-title {
+    font-size: rem-calc(20);
+    font-weight: 600;
+    color: $black;
+    margin: 0 0 rem-calc(8);
+}
+
+.dupli-inc-empty-text {
+    margin: 0 auto rem-calc(24);
+    color: $dark-gray;
+    max-width: 60ch;
+}
+
+.dupli-inc-empty-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: rem-calc(16);
+    margin: 0 0 rem-calc(28);
+    text-align: left;
+}
+
+.dupli-inc-empty-step {
+    border: 1px solid $light-gray;
+    border-radius: $global-radius;
+    padding: rem-calc(16);
+}
+
+.dupli-inc-empty-step-num {
+    font-size: rem-calc(12);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: $primary-color;
+    font-weight: 600;
+    margin-bottom: rem-calc(6);
+}
+
+.dupli-inc-empty-step-title {
+    font-weight: 600;
+    color: $black;
+    margin-bottom: rem-calc(4);
+}
+
+.dupli-inc-empty-step-text {
+    font-size: $small-font-size;
+    color: $dark-gray;
+}
+
+.dupli-inc-empty-actions {
+    display: flex;
+    gap: rem-calc(12);
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
