@@ -139,6 +139,30 @@ function digitalx_scripts() {
 			);
 		}
 	}
+
+	if ( digitalx_is_snowfall_enabled() ) {
+		$snowfall_css = digitalx_get_dist_asset( 'css', 'snowfall' );
+		if ( $snowfall_css ) {
+			wp_enqueue_style(
+				'digitalx-snowfall',
+				$snowfall_css['uri'],
+				array(),
+				$snowfall_css['version'],
+				'all'
+			);
+		}
+
+		$snowfall_js = digitalx_get_dist_asset( 'js', 'snowfall' );
+		if ( $snowfall_js ) {
+			wp_enqueue_script(
+				'digitalx-snowfall',
+				$snowfall_js['uri'],
+				array(),
+				$snowfall_js['version'],
+				true
+			);
+		}
+	}
 }
 add_action( 'wp_enqueue_scripts', 'digitalx_scripts' );
 
