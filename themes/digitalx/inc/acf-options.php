@@ -22,6 +22,10 @@ function digitalx_get_option( string $field, bool $localized = true ) {
 	return get_field( $key, 'option' );
 }
 
+function digitalx_is_snowfall_enabled(): bool {
+	return ! empty( digitalx_get_option( 'snowfall_enabled', false ) );
+}
+
 function digitalx_register_options_page(): void {
 	if ( ! function_exists( 'acf_add_options_page' ) ) {
 		return;
@@ -899,6 +903,22 @@ function digitalx_register_options_fields(): void {
 					'type'        => 'text',
 					'placeholder' => '/uz/#discuss-project',
 					'wrapper'     => array( 'width' => '34' ),
+				),
+				array(
+					'key'   => 'field_tab_effects',
+					'label' => 'Сезонные эффекты',
+					'type'  => 'tab',
+				),
+				array(
+					'key'           => 'field_snowfall_enabled',
+					'label'         => 'Новогодний снегопад',
+					'name'          => 'snowfall_enabled',
+					'type'          => 'true_false',
+					'instructions'  => 'При отключении CSS, JS и элемент canvas полностью не загружаются на сайте.',
+					'default_value' => 0,
+					'ui'            => 1,
+					'ui_on_text'    => 'Вкл',
+					'ui_off_text'   => 'Выкл',
 				),
 			),
 			'location' => array(
